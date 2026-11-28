@@ -1,0 +1,572 @@
+.home-page .site-header .brand-name small{font-family:'Dancing Script',cursive;font-size:1.25rem}
+/* 24px comes from .nav-wrap gap, so 10px more matches the 34px nav gap. */
+.home-page .nav-wrap{column-gap:24px}
+.home-page .nav-actions{display:flex;gap:8px;align-items:center;margin-left:10px}
+.home-page .cart-icon{display:flex;background:transparent}
+.home-page .nav-wrap{justify-content:flex-start}
+.home-page .main-nav{margin-left:auto;margin-right:0}
+.language-select{width:65px;height:36px;border:1px solid #e7d8df;border-radius:20px;padding:0 5px;background:#fffafc;color:var(--ink);font:500 .8125rem "Manrope","Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.theme-toggle{background:transparent;border:1px solid #cda6b7;width:40px;height:40px}
+.more-toggle{background:transparent;width:30px}
+.more-wrap{position:relative}
+#more-menu{position:absolute;right:0;top:48px;min-width:155px;background:var(--white);padding:8px;border:1px solid var(--pink-light);border-radius:12px;box-shadow:var(--shadow);z-index:510}
+#more-menu button{width:100%;border:0;background:transparent;color:var(--ink);padding:12px;text-align:left;font:inherit;cursor:pointer;border-radius:6px}
+#more-menu button:hover{background:var(--pink-pale)}
+button:focus-visible,select:focus-visible{outline:2px solid #b6648a;outline-offset:3px}
+dialog{border:1px solid var(--pink-light);border-radius:20px;background:var(--white);color:var(--ink);padding:40px 28px 28px;width:min(440px,calc(100% - 32px));box-shadow:var(--shadow)}
+dialog::backdrop{background:#24131d80;backdrop-filter:blur(4px)}
+.dialog-close{position:absolute;top:6px;right:10px;width:36px;height:36px;font-size:26px;background:transparent;color:inherit;border:0;cursor:pointer}
+
+/* ---------- Welcome offer dialog ---------- */
+dialog.welcome-dialog{
+  border-radius:0;
+  border-color:var(--gold);
+  padding:40px 28px 20px;
+  width:min(380px,calc(100% - 32px));
+  text-align:center;
+  position:relative;
+  overflow:visible;
+}
+dialog.welcome-dialog .dialog-close{ top:14px; right:16px; width:34px; height:34px; font-size:22px; border:1px solid var(--pink-light); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.welcome-offer-badge{
+  position:absolute;
+  top:-28px; left:-28px;
+  width:86px; height:86px;
+  border-radius:50%;
+  background:#e2435f;
+  color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:"Jost","Helvetica Neue",Arial,sans-serif;
+  font-weight:700; font-size:1.05rem; line-height:1.1;
+  letter-spacing:.01em;
+  transform:rotate(-10deg);
+  box-shadow:0 10px 26px -6px rgba(226,67,95,.55);
+}
+.welcome-offer-badge br{ display:block; }
+.welcome-logo{
+  display:block; margin:0 auto 8px;
+  width:120px; height:120px;
+}
+.welcome-logo-photo{
+  display:block; width:100%; height:100%;
+}
+.welcome-logo-photo img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  transform:translate(3px,-2px) scale(1.4);
+  /* Fade the source's white margin without clipping the floral logo. */
+  -webkit-mask-image:radial-gradient(ellipse 36% 36% at 48% 51%,#000 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 36% 36% at 48% 51%,#000 78%,transparent 100%);
+}
+.welcome-dialog h2{
+  font-family:var(--ff-head);
+  font-size:clamp(1.15rem,6vw,1.7rem);
+  font-weight:600;
+  color:var(--rose-brown-d);
+  margin:0 0 6px;
+  white-space:nowrap;
+  transform:translateX(-9px);
+}
+.welcome-dialog h2 .niks-word{
+  font-size:.82em;
+  vertical-align:baseline;
+}
+.welcome-sub{
+  font-family:"Jost","Helvetica Neue",Arial,sans-serif;
+  font-weight:600;
+  font-size:1.08rem;
+  letter-spacing:.03em;
+  color:var(--rose-brown-d);
+  margin:0 0 14px;
+}
+.welcome-cta{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--rose-brown-d);
+  color:#fff;
+  padding:14px 32px;
+  border-radius:0;
+  font-family:"Jost","Helvetica Neue",Arial,sans-serif;
+  font-weight:600; font-size:.95rem; letter-spacing:.02em;
+  text-decoration:none;
+  margin-bottom:12px;
+  transition:background .2s ease,transform .2s ease;
+}
+.welcome-cta:hover{ background:#52291a; transform:translateY(-2px); }
+.welcome-later{
+  display:block; margin:0 auto; background:transparent; border:0;
+  font-family:"Jost","Helvetica Neue",Arial,sans-serif;
+  font-size:.85rem; color:var(--ink-soft); text-decoration:underline; cursor:pointer;
+}
+
+/* Mobile only — the welcome/offer card scaled down to fit a phone screen
+   comfortably; desktop keeps the sizes above untouched. */
+@media (max-width:600px){
+  dialog.welcome-dialog{
+    padding:26px 18px 16px;
+    width:min(300px,calc(100% - 40px));
+  }
+  dialog.welcome-dialog .dialog-close{
+    top:10px; right:10px; width:26px; height:26px; font-size:17px;
+  }
+  .welcome-offer-badge{
+    top:-18px; left:-18px; width:62px; height:62px;
+    font-size:.78rem;
+  }
+  .welcome-logo{ width:84px; height:84px; margin-bottom:4px; }
+  .welcome-dialog h2{
+    font-size:clamp(.95rem,5.4vw,1.2rem);
+    transform:translateX(-6px);
+  }
+  .welcome-sub{ font-size:.86rem; margin-bottom:10px; }
+  .welcome-cta{ padding:11px 22px; font-size:.82rem; margin-bottom:9px; }
+  .welcome-later{ font-size:.74rem; }
+}
+.campaign-collection-image{transform:translateY(16px) scale(.9);transform-origin:right bottom}
+/* Keep the product labels intact; clip just the upper edge of the lips. */
+html[data-theme="dark"]{color-scheme:dark;--white:#7c3b52;--cream:#86455c;--pink-pale:#9c5469;--pink-light:#c17a90;--ink:#ffffff;--ink-soft:#ffffff;--rose-brown:#ffffff;--rose-brown-d:#ffffff;--pink-deep:#ffffff}
+html[data-theme="dark"] body{background:#6b2f45;color:var(--ink)}
+html[data-theme="dark"] .home-page .site-header,html[data-theme="dark"] .main-nav{background:#7c3b52;border-color:#c17a90}
+html[data-theme="dark"] .announce{background:#8d4860;color:#ffffff}
+html[data-theme="dark"] .announce-pill-light{background:rgba(255,255,255,.26);color:#ffffff}
+html[data-theme="dark"] .announce-text{color:#ffffff}
+html[data-theme="dark"] .announce-icon{color:#f4d9a0}
+html[data-theme="dark"] .announce-cta{background:#f6e8ef;color:#7a2c52}
+html[data-theme="dark"] .announce-cta:hover{background:#ffffff}
+html[data-theme="dark"] .language-select{background:#9c5469;color:#ffffff;border-color:#d59bae}
+html[data-theme="dark"] .theme-toggle{color:#f4d5a0}
+html[data-theme="dark"] .campaign-hero{background:#7c3b52}
+html[data-theme="dark"] .campaign-hero::after{background:linear-gradient(90deg,#7c3b52 0%,#7c3b52f5 20%,#7c3b5290 38%,transparent 58%)}
+html[data-theme="dark"] .campaign-content h1{color:#ffffff}
+html[data-theme="dark"] .campaign-content h1 em{color:#ffffff}
+html[data-theme="dark"] .campaign-line,html[data-theme="dark"] .campaign-kicker{color:#ffffff}
+html[data-theme="dark"] .campaign-kicker-rule{background:#ffffff}
+html[data-theme="dark"] .page-banner,html[data-theme="dark"] .pink-section,html[data-theme="dark"] .shade-edit{background:#8d4860}
+html[data-theme="dark"] .shade-head h2{color:#ffffff}
+html[data-theme="dark"] .shade-head p{color:#ffffff}
+html[data-theme="dark"] .shipping-note{color:#ffffff}
+html[data-theme="dark"] .cream-section .section-head h2,
+html[data-theme="dark"] #values .section-head h2{color:#ffffff}
+html[data-theme="dark"] .product-card h3{color:#ffffff}
+html[data-theme="dark"] .product-card p{color:#ffffff}
+html[data-theme="dark"] .contact-headline{color:#ffffff}
+html[data-theme="dark"] .contact-sub{color:#ffffff}
+html[data-theme="dark"] .offers-dark{background:#8d4860}
+html[data-theme="dark"] .offers-kicker,html[data-theme="dark"] .offers-kicker i{color:#ffffff}
+html[data-theme="dark"] .offers-dark h2{color:#ffffff}
+html[data-theme="dark"] .offers-sub{color:#ffffff}
+html[data-theme="dark"] .offers-empty{border-top-color:rgba(255,255,255,.3)}
+html[data-theme="dark"] .offers-empty p{color:#ffffff}
+html[data-theme="dark"] .product-card,html[data-theme="dark"] .shade-card,html[data-theme="dark"] .contact-card{background:#7c3b52;color:#ffffff}
+@media(max-width:1100px) and (min-width:861px){.home-page .nav-wrap{padding-inline:20px;gap:12px}.home-page .main-nav{margin-right:0}.home-page .main-nav ul{gap:18px}.home-page .nav-actions{margin-left:6px}}
+@media(max-width:860px){
+ .home-page .nav-wrap{padding:0 10px;gap:4px;min-height:66px}
+ .home-page .site-header .brand{gap:4px}
+ .home-page .header-logo{width:42px;height:46px}
+ .home-page .site-header .header-logo img{width:66px;height:66px;left:-12px;top:-10px}
+ .home-page .site-header .brand-name{font-size:1.05rem;line-height:1.05}
+ .home-page .site-header .brand-name small{display:block;font-size:1rem;line-height:1.15}
+ .home-page .nav-actions{gap:3px;margin-left:auto}
+ .home-page .nav-actions .icon-btn{width:34px;height:36px}
+ .home-page .nav-actions .more-toggle{width:25px}
+ .language-select{width:53px;height:32px;font-size:.75rem;padding-left:3px}
+ .home-page .menu-toggle{padding:6px 2px}
+ .home-page .menu-toggle svg{width:25px}
+ .home-page .main-nav{margin:0}
+ .home-page .cart-count{top:0;right:0;font-size:.6rem;min-width:14px;height:14px}
+ #home,#offers,#shop,#about,#contact{scroll-margin-top:106px}
+}
+@media(max-width:360px){.home-page .nav-wrap{padding-inline:5px}.home-page .header-logo{width:34px}.home-page .site-header .brand-name{font-size:.9rem}.home-page .nav-actions{gap:1px}}
+
+/* Show just the language code while retaining the native full-name picker. */
+/* The visible "EN" reads in the same face, weight and size as the nav links. */
+/* Uppercase "EN" reads larger than sentence-case nav words at the same size, so
+   it sits a little smaller to look level on the header line. */
+.language-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;width:53px;height:36px;flex-shrink:0;border:1px solid #e7d8df;border-radius:20px;background:#fffafc;color:var(--ink);font:500 .8125rem "Manrope","Helvetica Neue",Arial,sans-serif}
+.language-code{pointer-events:none}
+.language-picker .language-select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.language-picker:focus-within{outline:2px solid #b6648a;outline-offset:3px}
+html[data-theme="dark"] .language-picker{background:#9c5469;color:#ffffff;border-color:#d59bae}
+.home-page .header-logo{border-radius:50%;clip-path:circle(50%);flex-shrink:0}
+.home-page .site-header{border-bottom:0;box-shadow:none}
+.home-page .main-nav a.active{color:#b6648a}
+html[data-theme="dark"] .home-page .main-nav a.active{color:#ffffff}
+@media(max-width:860px){.home-page .header-logo{height:42px}.language-picker{width:48px;height:32px;font-size:.75rem}}
+@media(max-width:360px){.home-page .header-logo{height:34px}}
+
+/* Use the actual reference artwork wherever the hero displays the brand. */
+.home-page .site-header .brand .header-wordmark{position:static;width:130px;height:70px;max-width:none;object-fit:contain;border-radius:0}
+.niks-wordmark{display:inline-block;object-fit:contain}
+.headline-wordmark{width:2.2em;height:1.5em;vertical-align:-.22em;margin-top:-.3em}
+.tagline-wordmark{width:74px;height:52px;vertical-align:middle;margin-left:4px}
+html[data-theme="dark"] .niks-wordmark{filter:brightness(0) saturate(100%) invert(83%) sepia(20%) saturate(615%) hue-rotate(292deg) brightness(99%) contrast(90%)}
+@media(max-width:860px){.home-page .site-header .brand .header-wordmark{width:76px;height:48px}.headline-wordmark{width:2.05em;height:1.4em}.tagline-wordmark{width:64px;height:45px}}
+@media(max-width:360px){.home-page .site-header .brand .header-wordmark{width:62px}}
+/* Lettering-only wordmark, aligned with the surrounding text. */
+.headline-wordmark{width:1.85em;height:.8em;vertical-align:baseline;margin-top:0}
+.tagline-wordmark{width:48px;height:20px;vertical-align:-3px}
+.home-page .site-header .brand .header-wordmark{width:84px;height:35px}
+@media(max-width:860px){.home-page .site-header .brand .header-wordmark{width:70px;height:30px}.headline-wordmark{width:1.85em;height:.8em}.tagline-wordmark{width:43px;height:18px}}
+@media(max-width:360px){.home-page .site-header .brand .header-wordmark{width:60px}}
+
+@font-face{
+ font-family:'Brittany Signature';
+ src:local('Brittany Signature'),local('BrittanySignature');
+ font-weight:400;
+ font-style:normal;
+ font-display:swap;
+}
+.home-page .site-header .header-brandtext{display:flex;flex-direction:column;align-items:flex-start;line-height:1;white-space:nowrap}
+.home-page .site-header .header-brandname{font-family:"Cormorant Garamond","Georgia",serif;font-style:italic;font-weight:600;font-size:1.55rem;letter-spacing:.01em;color:#6b3820}
+.home-page .site-header .header-cosmetics{font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:#a0687c;margin-top:3px;align-self:flex-start}
+html[data-theme="dark"] .home-page .site-header .header-brandname{color:#ffffff}
+html[data-theme="dark"] .home-page .site-header .header-cosmetics{color:#ffffff}
+@media(max-width:860px){.home-page .site-header .header-brandname{font-size:1.25rem}.home-page .site-header .header-cosmetics{font-size:.85rem}}
+@media(max-width:390px){.home-page .site-header .header-brandname{font-size:1.1rem}.home-page .site-header .header-cosmetics{font-size:.75rem;margin-top:-1px}.home-page .site-header .brand{gap:8px}}
+
+/* ---- Header logo: same circular badge treatment as the contact-section logo ---- */
+.home-page .site-header .header-logo{
+  position:relative;
+  border-radius:50%;
+  overflow:visible;
+  mix-blend-mode:multiply;
+  transition:filter .3s ease;
+}
+.home-page .site-header .header-logo-photo{
+  position:relative;
+  display:block;
+  width:100%; height:100%;
+  border-radius:50%;
+  overflow:hidden;
+}
+.home-page .site-header .header-logo img{
+  display:block;
+  position:static;
+  width:100%; height:100%;
+  max-width:none;
+  object-fit:contain;
+  border-radius:0;
+  transform:translate(4px, -2px) scale(1.4);
+}
+html[data-theme="dark"] .home-page .site-header .header-logo{
+  mix-blend-mode:normal;
+}
+html[data-theme="dark"] .home-page .site-header .header-logo-photo{
+  background:radial-gradient(circle, rgba(255,245,248,.95) 58%, rgba(255,245,248,.55) 100%);
+}
+.home-page .site-header .brand:hover .header-logo,
+.home-page .site-header .brand:focus-visible .header-logo,
+.home-page .site-header .brand:active .header-logo{
+  filter:drop-shadow(0 0 10px rgba(237,169,194,.75));
+}
+
+/* Clip sideways overflow without making body a separate scroll container. */
+body.home-page{overflow-x:clip}
+.home-page .site-header{position:relative;z-index:500}
+#home,#offers,#shop,#ingredients,#about,#contact,#values,#faq{scroll-margin-top:122px}
+@media(max-width:860px){
+ #home,#offers,#shop,#ingredients,#about,#contact,#values,#faq{scroll-margin-top:106px}
+}
+
+/* A little breathing room before the softly lit benefits ribbon. */
+.home-page .marquee-strip{
+ margin-top:24px;
+ padding:19px 0;
+ background:var(--white);
+ border-top:none;
+ border-bottom:none;
+}
+.home-page .marquee-track{gap:0;animation-duration:32s}
+.home-page .marquee-track > span{
+ display:inline-flex;align-items:center;gap:14px;padding-right:56px;
+ font-family:var(--ff-body);font-style:normal;font-weight:500;
+ font-size:1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--rose-brown-d);
+}
+.tag-sparkle{
+ position:relative;display:inline-block;font-style:normal;font-size:1.1rem;
+ color:var(--rose-brown);
+ animation:tag-sparkle-twinkle 1.8s ease-in-out infinite;
+}
+@keyframes tag-sparkle-twinkle{
+ 0%,100%{ opacity:.5; transform:scale(.8); text-shadow:none; }
+ 50%{ opacity:1; transform:scale(1.25); text-shadow:0 0 9px rgba(217,120,159,.75); }
+}
+.marquee-track span:nth-child(2) .tag-sparkle{ animation-delay:.25s; }
+.marquee-track span:nth-child(3) .tag-sparkle{ animation-delay:.5s; }
+.marquee-track span:nth-child(4) .tag-sparkle{ animation-delay:.75s; }
+.marquee-track span:nth-child(5) .tag-sparkle{ animation-delay:1s; }
+@media(prefers-reduced-motion:reduce){ .tag-sparkle{ animation:none; } }
+html[data-theme="dark"] .home-page .marquee-strip{background:var(--white)}
+html[data-theme="dark"] footer{background:#8d4860}
+html[data-theme="dark"] .footer-grid{border-bottom-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .insta-card{background:#7a2c52}
+html[data-theme="dark"] .ingredient-chip.featured,
+html[data-theme="dark"] .ingredient-chip.featured:hover{background:#7a2c52;border-color:#7a2c52}
+html[data-theme="dark"] .product-card .badge{background:#7a2c52}
+html[data-theme="dark"] .testi-dots button.active{background:#7a2c52}
+html[data-theme="dark"] #toast{background:#7a2c52}
+html[data-theme="dark"] .filter-btn.active, html[data-theme="dark"] .filter-btn:hover{background:#7a2c52;border-color:#7a2c52}
+html[data-theme="dark"] .timeline .t-item::before{background:#7a2c52;box-shadow:0 0 0 4px #c17a90}
+html[data-theme="dark"] .contact-badge{mix-blend-mode:normal;box-shadow:0 0 0 1px rgba(255,245,248,.18), 0 0 0 6px rgba(255,245,248,.06)}
+html[data-theme="dark"] .contact-badge-photo{background:radial-gradient(circle, rgba(255,245,248,.95) 58%, rgba(255,245,248,.55) 100%)}
+html[data-theme="dark"] .home-page .marquee-track > span{color:#ffffff}
+html[data-theme="dark"] .tag-sparkle{color:var(--rose-brown)}
+html[data-theme="dark"] .shade-type{color:#ffffff}
+html[data-theme="dark"] .shade-info h3{color:#ffffff}
+html[data-theme="dark"] .shade-meta{color:#ffffff}
+html[data-theme="dark"] .shade-link{color:#ffffff}
+html[data-theme="dark"] .shade-link:focus-visible{outline-color:#ffffff}
+html[data-theme="dark"] .footer-credit-pill{color:#ffffff !important;border-color:#ffffff}
+html[data-theme="dark"] .footer-credit-pill:hover{background:#ffffff;color:#7a2c52 !important}
+html[data-theme="dark"] .footer-credit-sub a{color:#ffffff}
+html[data-theme="dark"] .shade-type{color:#ffffff}
+html[data-theme="dark"] .shade-info h3{color:#ffffff}
+html[data-theme="dark"] .shade-price{color:#ffffff}
+html[data-theme="dark"] .shade-add-btn{border-color:#ffffff;color:#ffffff}
+html[data-theme="dark"] .shade-add-btn:hover{background:#ffffff;color:#7a2c52}
+@media(max-width:860px){
+ .home-page .marquee-strip{margin-top:16px;padding:13px 0}
+ .home-page .marquee-track > span{font-size:.74rem;padding-right:30px;gap:10px}
+}
+
+/* ---------- Welcome dialog — dark mode ---------- */
+html[data-theme="dark"] dialog.welcome-dialog{background:#9c5469}
+html[data-theme="dark"] .welcome-dialog h2{color:#ffffff}
+html[data-theme="dark"] .welcome-sub{color:#ffffff}
+html[data-theme="dark"] .welcome-later{color:#ffffff}
+html[data-theme="dark"] .welcome-cta{background:#f6e8ef;color:#7a2c52}
+html[data-theme="dark"] .welcome-cta:hover{background:#ffffff;color:#7a2c52}
+html[data-theme="dark"] dialog.welcome-dialog .dialog-close{border-color:rgba(255,255,255,.4);color:#ffffff}
+
+/* Shared reference artwork: no surrounding white disc or font substitution. */
+.home-page .site-header .brand .brand-signature,
+footer .brand .brand-signature{
+ width:220px;height:auto;max-width:none;border-radius:0;object-fit:contain;
+}
+.brand-niks{display:inline-block;position:relative;width:2.04em;height:1em;overflow:hidden;vertical-align:-.08em;font-style:normal}
+.brand-niks img{position:absolute;display:block;width:255.53%;height:172.38%;max-width:none;left:-5.29%;top:-34.52%;object-fit:fill;border-radius:0}
+html[data-theme="dark"] .brand-signature,
+html[data-theme="dark"] .brand-niks,
+footer .brand-signature{filter:brightness(0) saturate(100%) invert(91%) sepia(12%) saturate(512%) hue-rotate(291deg)}
+.home-page .site-header .header-logo,
+html[data-theme="dark"] .home-page .site-header .header-logo,
+.contact-badge{mix-blend-mode:normal;box-shadow:none}
+.home-page .site-header .header-logo-photo,
+html[data-theme="dark"] .home-page .site-header .header-logo-photo,
+.contact-badge-photo,.welcome-logo,.welcome-logo-photo{
+ background:transparent;border:0;border-radius:50%;overflow:hidden;box-shadow:none;
+}
+.home-page .site-header .header-logo img,
+.contact-badge-photo img,.welcome-logo-photo img,
+footer .brand > img:not(.brand-signature){
+ width:100%;height:100%;object-fit:contain;transform:scale(1.025);
+ border-radius:50%;mask-image:none;-webkit-mask-image:none;
+}
+footer .brand > img:not(.brand-signature){width:52px;height:52px}
+@media(max-width:1100px){
+ .home-page .site-header .brand .brand-signature{width:175px}
+}
+@media(max-width:860px){
+ .home-page .site-header .brand .brand-signature{width:126px}
+ .home-page .site-header .brand{gap:6px}
+}
+@media(max-width:390px){
+ .home-page .site-header .brand .brand-signature{width:104px}
+}
+
+/* Inline artwork takes the same ink as adjacent text. */
+.brand-niks,
+html[data-theme="dark"] .brand-niks{color:inherit;filter:none}
+.brand-niks img{opacity:0}
+.brand-niks::before{
+ content:"";position:absolute;width:255.53%;height:172.38%;left:-5.29%;top:-34.52%;
+ background:currentColor;
+ -webkit-mask:url('../assets/niks-signature-transparent.png') center / 100% 100% no-repeat;
+ mask:url('../assets/niks-signature-transparent.png') center / 100% 100% no-repeat;
+}
+html[data-theme="dark"] .brand-niks{color:#fff}
+html[data-theme="dark"] .brand-signature,
+footer .brand-signature{filter:brightness(0) invert(1)}
+.home-page .site-header .brand .brand-signature{width:90px}
+.home-page .site-header .header-logo{width:54px;height:54px;margin-left:16px}
+.home-page .site-header .brand{gap:8px}
+html:not([data-theme="dark"]) .announce-pill-light,
+html:not([data-theme="dark"]) .announce-pill-accent,
+html:not([data-theme="dark"]) .announce-text{color:#fff}
+@media(max-width:1100px){.home-page .site-header .brand .brand-signature{width:78px}}
+@media(max-width:860px){
+ .home-page .site-header .brand .brand-signature{width:68px}
+ .home-page .site-header .header-logo{width:38px;height:38px}
+}
+@media(max-width:390px){
+ .home-page .site-header .brand .brand-signature{width:58px}
+ .home-page .site-header .header-logo{width:32px;height:32px}
+}
+
+/* Preserve the supplied light-mode wordmark color and fine black butterfly. */
+html:not([data-theme="dark"]) .home-page .site-header .brand-signature{filter:none}
+/* Square, non-shrinking frames crop only the uneven outermost badge edge. */
+.home-page .site-header .header-logo,
+.home-page .site-header .header-logo-photo,
+.welcome-logo,.welcome-logo-photo,.contact-badge,.contact-badge-photo{
+ aspect-ratio:1;flex-shrink:0;border-radius:50%;clip-path:circle(50% at 50% 50%);
+}
+.home-page .site-header .header-logo img,
+.welcome-logo-photo img,.contact-badge-photo img,
+footer .brand > img:not(.brand-signature){
+ transform:scale(1.06);object-fit:cover;aspect-ratio:1;flex-shrink:0;
+}
+footer .brand > img:not(.brand-signature){
+ transform:none;clip-path:circle(47% at 50% 50%);
+}
+
+/* ---------- Header search ---------- */
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-toggle{background:transparent;width:20px;height:36px;display:grid;place-items:center;border:0;color:#8d4f67;cursor:pointer;padding:0}
+.search-toggle svg{width:20px;height:20px}
+html[data-theme="dark"] .search-toggle{color:#ffffff}
+.search-panel{position:absolute;top:46px;right:0;z-index:600;width:min(360px,calc(100vw - 24px));background:#fffafc;border:1px solid #e7d8df;border-radius:14px;box-shadow:0 20px 44px -22px rgba(107,56,32,.45);padding:10px;text-align:left}
+.search-panel[hidden]{display:none}
+.search-field{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid #e7d8df;border-radius:10px;background:#fff}
+.search-field-icon{width:16px;height:16px;flex-shrink:0;color:#b78b9d}
+.search-input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:10px 0;font:400 .9rem 'Jost','Helvetica Neue',Arial,sans-serif;color:#5a3a44;-webkit-appearance:none;appearance:none}
+.search-input::placeholder{color:#b78b9d}
+.search-input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search-results{margin-top:6px;max-height:min(60vh,340px);overflow-y:auto}
+.search-results[hidden]{display:none}
+.search-result{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:8px;text-decoration:none;color:#5a3a44}
+.search-result:hover,.search-result:focus-visible{background:#fbe3ec;outline:none}
+.search-result-name{font:600 .92rem 'Jost','Helvetica Neue',Arial,sans-serif;color:#7a2c52}
+.search-result-meta{font:400 .78rem 'Montserrat',Arial,sans-serif;color:#a0687c}
+.search-result-price{font-family:var(--ff-price,'Jost','Helvetica Neue',Arial,sans-serif);font-weight:600;letter-spacing:.01em}
+.search-empty{margin:0;padding:10px;font:400 .82rem 'Montserrat',Arial,sans-serif;color:#a0687c;line-height:1.5}
+html[data-theme="dark"] .search-panel{background:#7c3b52;border-color:#c17a90}
+html[data-theme="dark"] .search-field{background:#8d4860;border-color:#c17a90}
+html[data-theme="dark"] .search-input{color:#ffffff}
+html[data-theme="dark"] .search-input::placeholder,html[data-theme="dark"] .search-field-icon{color:#ffffff}
+html[data-theme="dark"] .search-result{color:#ffffff}
+html[data-theme="dark"] .search-result:hover,html[data-theme="dark"] .search-result:focus-visible{background:#9c5469}
+html[data-theme="dark"] .search-result-name{color:#ffffff}
+html[data-theme="dark"] .search-result-meta{color:#ffffff}
+@media(max-width:860px){.search-toggle{width:20px;height:32px}.search-toggle svg{width:18px;height:18px}.search-wrap{position:static}.search-panel{top:calc(100% + 6px);left:12px;right:12px;width:auto}}
+
+/* One nav typeface from Home to Contact, on the main page and inside product pages. */
+.home-page .main-nav a,
+.home-page .main-nav a.active{
+ font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+ font-size:15px;
+ font-weight:500;
+ letter-spacing:0;
+}
+
+/* Dark mode: every word is white, so surfaces that used the light ink tokens
+   as a fill keep an explicit dark brand colour instead. */
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .product-card .badge,
+html[data-theme="dark"] .ingredient-chip.featured,
+html[data-theme="dark"] .ingredient-chip.featured:hover,
+html[data-theme="dark"] .insta-card,
+html[data-theme="dark"] #toast,
+html[data-theme="dark"] .cart-toast,
+html[data-theme="dark"] .welcome-cta,
+html[data-theme="dark"] .filter-btn.active,
+html[data-theme="dark"] .filter-btn:hover,
+html[data-theme="dark"] .timeline .t-item::before,
+html[data-theme="dark"] .testi-dots button.active,
+html[data-theme="dark"] .ing-dots button[aria-pressed="true"]::before,
+html[data-theme="dark"] .offers-kicker i{ background-color:#6b3820; border-color:#6b3820; color:#ffffff; }
+html[data-theme="dark"] .cart-count,
+html[data-theme="dark"] .social-row a:hover{ background:#b6315a; color:#ffffff; }
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .cart-checkout,
+html[data-theme="dark"] .account-submit{ background:linear-gradient(135deg,#b6315a,#8d4860); color:#ffffff; }
+html[data-theme="dark"] .btn-light{ background:#8d4860; color:#ffffff; }
+html[data-theme="dark"] footer,
+html[data-theme="dark"] footer p,
+html[data-theme="dark"] footer a,
+html[data-theme="dark"] footer .footer-bottom,
+html[data-theme="dark"] footer h4{ color:#ffffff; }
+
+/* ---------- Mobile only: move Dark Mode / Language / Admin login into the
+   nav drawer as words, under Contact. Desktop header is untouched. ---------- */
+.mobile-nav-extra{ display:none; }
+@media(max-width:860px){
+  .home-page .nav-actions .theme-toggle,
+  .home-page .nav-actions .language-picker,
+  .home-page .nav-actions .more-wrap{ display:none; }
+
+  .mobile-nav-extra{
+    display:block; width:100%; padding-top:8px; margin-top:-10px;
+    border-top:1px solid var(--pink-light);
+  }
+  .mobile-theme-proxy,
+  .mobile-admin-proxy{
+    background:none; border:0; padding:0; width:100%; text-align:left; cursor:pointer;
+    font-family:"Poppins","Helvetica Neue",Arial,sans-serif; font-size:.82rem; font-weight:500;
+    color:var(--ink);
+  }
+  .mobile-theme-proxy:hover,
+  .mobile-admin-proxy:hover{ color:var(--rose-brown-d); }
+  .mobile-lang-proxy{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:"Poppins","Helvetica Neue",Arial,sans-serif; font-size:.82rem; font-weight:500;
+    color:var(--ink); cursor:pointer;
+  }
+  .mobile-language-select{
+    border:1px solid #e7d8df; border-radius:20px; padding:3px 8px; background:#fffafc;
+    color:var(--ink); font:500 .74rem "Manrope","Helvetica Neue",Arial,sans-serif; cursor:pointer;
+  }
+  html[data-theme="dark"] .mobile-theme-proxy,
+  html[data-theme="dark"] .mobile-admin-proxy,
+  html[data-theme="dark"] .mobile-lang-proxy{ color:#ffffff; }
+  html[data-theme="dark"] .mobile-language-select{ background:#9c5469; color:#ffffff; border-color:#d59bae; }
+}
+
+/* Footer brand block: smaller + centered on mobile (overrides the 220px/52px desktop sizing above). */
+@media (max-width:600px){
+  footer .brand .brand-signature{ width:140px; }
+  footer .brand > img:not(.brand-signature){ width:38px; height:38px; }
+}
+
+/* Mobile hero: reserve the left for copy and show the complete product group
+   at a smaller size on the right, with the blend ending before the products. */
+@media(max-width:860px){
+ .home-page .campaign-hero{aspect-ratio:1600/865;min-height:0}
+ .home-page .campaign-hero .campaign-product-photo{position:absolute;inset:0 0 0 auto;width:63%;height:100%;aspect-ratio:auto;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 27%);mask-image:linear-gradient(90deg,transparent,#000 27%)}
+ .home-page .campaign-hero .campaign-collection-image{width:100%;height:100%;object-fit:contain;object-position:right center;transform:translateY(4px)}
+ html:not([data-theme="dark"]) .home-page .campaign-hero::after,
+ html[data-theme="dark"] .home-page .campaign-hero::after{background:none}
+}
+
+/* Blend the actual photo edges, rather than its taller contain box. */
+@media(max-width:860px){
+ .home-page .campaign-hero .campaign-collection-image{position:absolute;top:50%;right:0;height:auto;transform:translateY(calc(-50% + 4px));-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 94%,transparent 100%)}
+}
+
+/* Full-height light left side blending into the deeper pink product side. */
+@media(max-width:860px){
+ html:not([data-theme="dark"]) .home-page .campaign-hero{background:linear-gradient(90deg,#faeee9 0%,#faeee9 28%,#f1d6ce 46%,#e4bdb5 62%,#e4bdb5 100%)}
+}
+
+/* Use the same canvas, photo feather and overlay as desktop dark mode.
+   Only the existing mobile picture size and position differ. */
+@media(max-width:860px){
+ html[data-theme="dark"] .home-page .campaign-hero{background:#e4bdb5}
+ html[data-theme="dark"] .home-page .campaign-hero .campaign-product-photo{background:none;-webkit-mask-image:none;mask-image:none}
+ html[data-theme="dark"] .home-page .campaign-hero .campaign-collection-image{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#00000020 10%,#00000080 22%,#000000e6 34%,#000 44%),linear-gradient(180deg,transparent 0%,#00000040 4%,#000000bf 9%,#000 15%,#000 85%,#000000bf 91%,#00000040 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#00000020 10%,#00000080 22%,#000000e6 34%,#000 44%),linear-gradient(180deg,transparent 0%,#00000040 4%,#000000bf 9%,#000 15%,#000 85%,#000000bf 91%,#00000040 96%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ html[data-theme="dark"] .home-page .campaign-hero::after{background:linear-gradient(90deg,#7c3b52 0%,#7c3b52 20%,#7c3b52f2 30%,#7c3b52c7 40%,#7c3b5280 50%,#7c3b5238 60%,#7c3b520d 70%,#7c3b5200 80%)}
+}
+
+/* Desktop reference: smaller product group, right-aligned and vertically centred. */
+@media(min-width:861px){
+ .home-page .campaign-hero .campaign-collection-image{transform:scale(.78);transform-origin:right center}
+}
+
+/* Desktop: one shared pink canvas, then one continuous colour overlay.
+   Feather the smaller photo into that canvas before applying the theme fade. */
+@media(min-width:861px){
+ .home-page .campaign-hero,
+ html[data-theme="dark"] .home-page .campaign-hero{background:#e4bdb5}
+ .home-page .campaign-hero .campaign-product-photo{background:none;-webkit-mask-image:none;mask-image:none}
+ .home-page .campaign-hero .campaign-collection-image{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#00000020 10%,#00000080 22%,#000000e6 34%,#000 44%),linear-gradient(180deg,transparent 0%,#00000040 4%,#000000bf 9%,#000 15%,#000 85%,#000000bf 91%,#00000040 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#00000020 10%,#00000080 22%,#000000e6 34%,#000 44%),linear-gradient(180deg,transparent 0%,#00000040 4%,#000000bf 9%,#000 15%,#000 85%,#000000bf 91%,#00000040 96%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+ .home-page .campaign-hero::after{background:linear-gradient(90deg,#fffafd 0%,#fffafd 20%,#fffafdf2 30%,#fffafdc7 40%,#fffafd80 50%,#fffafd38 60%,#fffafd0d 70%,#fffafd00 80%)}
+ html[data-theme="dark"] .home-page .campaign-hero::after{background:linear-gradient(90deg,#7c3b52 0%,#7c3b52 20%,#7c3b52f2 30%,#7c3b52c7 40%,#7c3b5280 50%,#7c3b5238 60%,#7c3b520d 70%,#7c3b5200 80%)}
+}

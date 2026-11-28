@@ -1,0 +1,43 @@
+# Debug / working files - not needed in repo
+.preview/
+backup-before-sync-2026-11-27/
+backup-multipage/
+__pycache__/
+*.pyc
+.freebuff/
+
+# Logs
+*.log
+
+# Design/reference screenshots used during chat, not live site assets
+nav-actions-zoom.png
+nav-and-search.png
+nav-font-manrope.png
+nav-font-zoom.png
+nav-gap-search.png
+nav-right-end.png
+rating-stars.png
+shipping-note.png
+shipping-note-2.png
+shipping-note-3.png
+shipping-note-4.png
+sim_centered_crop.png
+screenshot.png
+Claude outputs/
+
+# Env / secrets (for when the backend is added)
+.env
+node_modules/
+
+# Temporary attachments and backup files
+.cloud-attachments/
+*.bak
+
+# Backend credentials
+.env.*
+!.env.example
+*service-account*.json
+'*.pem'
+'*.key'
+*.pem
+*.key

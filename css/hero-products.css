@@ -1,0 +1,114 @@
+/* Reference composition: clean navigation above a full-height pink campaign. */
+.home-page .announce{}
+.home-page .nav-wrap{max-width:1200px;min-height:100px;padding:0 24px}
+.home-page .header-logo{width:116px;height:94px}
+.home-page .site-header .header-logo img{top:-26px}
+.home-page .cart-icon{display:none}
+@media(min-width:861px){
+ .home-page .main-nav{margin-left:auto;margin-right:26%}
+ .home-page .nav-actions{display:none}
+}
+.campaign-hero{
+ display:flex;align-items:center;padding:40px 5%;gap:0;
+ min-height:600px;height:calc(100svh - 100px);max-height:900px;
+ background:#fffafd;
+}
+.campaign-hero::before{content:none}
+.campaign-hero::after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:linear-gradient(90deg,#fff 0%,#fffafd 12%,#fffafd80 28%,transparent 46%);
+}
+.campaign-hero .campaign-product-photo{
+ position:absolute;inset:0 0 0 auto;width:85%;height:100%;max-height:none;
+ margin:0;aspect-ratio:auto;z-index:1;display:block;
+ background:none;overflow:hidden;border:0;border-radius:0;box-shadow:none;
+ -webkit-mask-image:none;mask-image:none;
+}
+.campaign-collection-image{
+ display:block;width:100%;height:100%;max-width:none;
+ object-fit:cover;object-position:right center;
+ -webkit-mask-image:none;mask-image:none;
+}
+.campaign-hero .campaign-content{width:48%;max-width:680px;padding:0;z-index:3;margin-top:-110px}
+.campaign-kicker{display:flex;align-items:center;gap:16px;font-family:"Montserrat",Arial,sans-serif;font-weight:300;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;margin-bottom:30px;color:#87747c}
+.campaign-kicker-rule{display:inline-block;flex:0 0 110px;width:110px;height:1px;background:#87747c}
+.campaign-content h1{
+ font-family:"Cormorant Garamond","Georgia",serif;
+ font-size:clamp(2.7rem,4.9vw,4.9rem);font-weight:500;line-height:1.1;
+ letter-spacing:-.01em;text-wrap:initial;color:#73342a;margin-bottom:30px;animation:none;
+}
+.campaign-content h1 em{color:#73342a;font-weight:500;font-style:italic;white-space:nowrap}
+.campaign-line{font-size:clamp(1rem,1.5vw,1.375rem);line-height:1.65;color:#85737a;margin-bottom:12px;animation:none}
+.campaign-shop{margin-top:8px;padding:17px 29px;border-radius:3px;background:#8d4f67;font-size:.85rem;animation:none}
+.campaign-product-photo:focus-visible{outline:3px solid #8d4f67;outline-offset:-6px}
+@media(min-width:861px) and (max-width:1100px){
+ .campaign-hero{min-height:560px}
+ .campaign-hero .campaign-content{width:53%}
+ .campaign-hero .campaign-product-photo{width:88%}
+}
+@media(max-width:860px){
+ .home-page .nav-wrap{min-height:86px;padding:0 24px}
+ .home-page .header-logo{height:84px}
+ .campaign-hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:0;background:#fff7fa;position:relative}
+ .campaign-hero::after{content:"";background:linear-gradient(90deg,#fff 0%,#fffafd 16%,#fffafde6 30%,#fffafd99 42%,transparent 60%)}
+ .campaign-hero .campaign-product-photo{position:relative;inset:auto;order:0;width:100%;height:auto;aspect-ratio:1600/865;margin:0}
+ .campaign-collection-image{height:auto;object-fit:contain}
+ .campaign-hero .campaign-content{position:absolute;left:20px;top:50%;transform:translateY(-50%);order:0;width:44%;max-width:340px;padding:0;text-align:left;margin-top:0;z-index:3}
+ .campaign-kicker{font-size:.55rem;letter-spacing:.16em;gap:8px;margin-bottom:8px}
+ .campaign-kicker-rule{flex:0 0 30px;width:30px}
+ .campaign-content h1{font-size:clamp(1rem,4.4vw,1.5rem);line-height:1.2;margin-bottom:10px;letter-spacing:0}
+ .campaign-shop{margin-top:0;padding:5px 7px;font-size:.45rem;letter-spacing:.04em;gap:4px;border-radius:2px;white-space:nowrap}
+ .campaign-shop-arrow{font-size:1.1em}
+ .campaign-line{font-size:1rem;margin-bottom:8px}
+ .campaign-shop{margin-top:4px}
+}
+
+/* Compact brand header and continuous section navigation. */
+.home-page .nav-wrap{max-width:none;min-height:76px;padding:0 4%;gap:24px}
+.home-page .site-header .brand{gap:10px;flex-shrink:0}
+.home-page .header-logo{width:52px;height:52px}
+.home-page .site-header .brand-name{font-family:Georgia,serif;font-size:1.6rem;letter-spacing:.045em;white-space:nowrap}
+.home-page .site-header .brand-name small{display:inline;font-family:'Lora',Georgia,serif;font-size:1rem;letter-spacing:0;font-weight:400}
+.home-page .main-nav a{font-family:'Manrope',Arial,sans-serif;font-size:.9375rem;font-weight:500;letter-spacing:0}
+.campaign-line{font-family:'Lora',Georgia,serif;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.8;color:#78616b}
+.line-three{font-style:italic}
+#home,#offers,#shop,#about,#contact,#values,#faq{scroll-margin-top:122px}
+@media(min-width:861px){
+ .home-page .main-nav{margin-left:auto;margin-right:6%}
+ .campaign-hero{height:clamp(540px,min(calc(100svh - 128px),calc((100vw - 17px)*0.5405)),880px);min-height:0;max-height:none;padding-top:20px;padding-bottom:20px}
+ /* Fade from the photo's own left edge: its desktop position varies with
+    viewport proportions, so a hero-wide overlay alone can expose a seam. */
+ .campaign-hero .campaign-product-photo{width:auto;max-width:100%;aspect-ratio:1600/865;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 30%);mask-image:linear-gradient(to right,transparent 0%,#000 30%)}
+ .campaign-collection-image{object-fit:contain}
+ .campaign-hero .campaign-content{width:49%;max-width:740px;margin-top:0}
+ .campaign-content h1{font-size:clamp(2.4rem,4.1vw,4.3rem)}
+}
+@media(max-width:860px){
+ .home-page .nav-wrap{min-height:70px;padding:0 20px;gap:10px}
+ .home-page .header-logo{width:60px;height:60px}
+ .home-page .site-header .header-logo img{width:88px;height:88px;left:-14px;top:-14px}
+ .home-page .site-header .brand-name{font-size:1.3rem}
+ .home-page .site-header .brand-name small{font-size:.875rem}
+ .home-page .nav-actions{z-index:1}
+ #home,#offers,#shop,#about,#contact,#values,#faq{scroll-margin-top:110px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Hero copy: the serif capitals and the italic second line carry different left
+   side bearings at display size, so nudge each line so all of them — kicker,
+   both heading lines and the button — start on the same vertical edge. */
+.campaign-content h1{ margin-left:-.04em; }
+.campaign-content h1 em{ margin-left:.03em; }
+.campaign-kicker-text{ margin-left:-.13em; }
+
+/* Light mobile hero: a warm blush blend and legible copy over the photo. */
+@media(max-width:860px){
+ html:not([data-theme="dark"]) .campaign-hero{background:#faeee9}
+ html:not([data-theme="dark"]) .campaign-hero::after{background:linear-gradient(90deg,#faeee9 0%,#faeee9fa 20%,#faeee9e6 32%,#faeee980 45%,#faeee926 54%,transparent 64%)}
+ html:not([data-theme="dark"]) .campaign-kicker{color:#845566;font-weight:600;font-size:clamp(.5rem,1.8vw,.625rem);letter-spacing:.12em;gap:6px}
+ html:not([data-theme="dark"]) .campaign-kicker-rule{background:#a97483;flex-basis:20px;width:20px}
+ html:not([data-theme="dark"]) .campaign-content h1{color:#683548;font-weight:600}
+ html:not([data-theme="dark"]) .campaign-content h1 em{color:#683548;font-weight:500}
+ html:not([data-theme="dark"]) .campaign-shop{background:#87435e;border-color:#87435e;color:#fff;padding:8px 9px;font-size:clamp(.5rem,1.8vw,.625rem);letter-spacing:.035em}
+ html:not([data-theme="dark"]) .campaign-shop:hover{background:#70364e;border-color:#70364e}
+}

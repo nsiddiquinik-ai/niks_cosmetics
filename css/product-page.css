@@ -1,0 +1,408 @@
+/* ===== Product detail page (products/<slug>.html) ===== */
+body.product-page{background:var(--pink-pale,#fdf1f2)}
+
+.pdp-crumb{display:block;padding:18px 0 0;font-size:.92rem;color:#8a5a68}
+.pdp-crumb a{color:#8a5a68;text-decoration:none}
+.pdp-crumb a:hover{text-decoration:underline}
+.pdp-crumb [aria-current="page"]{color:#5a2b3c;font-weight:600}
+
+.product-detail{display:flex;gap:56px;align-items:flex-start;padding:28px 0 70px;flex-wrap:wrap}
+.pdp-gallery-col{flex:1 1 440px;max-width:520px}
+.pdp-gallery-col .hue-gallery{position:relative}
+.pdp-gallery-col .hue-viewport{aspect-ratio:1;box-shadow:0 20px 40px -24px #9d466e55}
+
+.pdp-info-col{flex:1 1 360px;min-width:280px;padding-top:6px}
+.pdp-info-col h1{font-family:var(--shade-name-font);font-weight:var(--shade-name-weight);font-size:1.9rem;letter-spacing:normal;margin:6px 0 6px;color:var(--shade-name-color)}
+.pdp-info-col .shade-type{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#a3677c}
+.pdp-size{display:block;font-size:.95rem;color:#5a3a44;margin:10px 0 2px}
+.pdp-size strong{font-weight:700;color:#5a2b3c}
+.pdp-info-col .shade-price{display:block;font-size:1.5rem;font-weight:700;color:#7a2c52;margin:4px 0 2px}
+.pdp-tax-note{display:block;font-size:.85rem;color:#a3677c;margin-bottom:12px}
+.pdp-rating{display:flex;align-items:center;gap:6px;margin:2px 0 6px}
+.pdp-stars{font-size:1.05rem;letter-spacing:2px;color:#4a3a40;line-height:1}
+.pdp-rating-value{font-size:.82rem;color:#7d5b66}
+.pdp-placeholder{border:1px dashed #d8aebd;border-radius:12px;padding:18px 20px;color:#8a5a68;font-size:.95rem;background:#fff8fa;margin-bottom:26px}
+.pdp-info-col .shade-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pdp-info-col .shade-actions .shade-add-btn,.pdp-info-col .shade-actions .shade-buy-btn{flex:0 0 auto;padding:12px 26px}
+.pdp-qty-stepper{display:flex;align-items:center;gap:0;border:1px solid #d8aebd;border-radius:999px;overflow:hidden}
+.pdp-qty-stepper button{width:38px;height:44px;border:0;background:#fff8fa;color:#7a2c52;font-size:1.1rem;cursor:pointer;line-height:1}
+.pdp-qty-stepper button:hover{background:#fbe7ee}
+.pdp-qty-stepper .pdp-qty-value{min-width:30px;text-align:center;font-weight:600;color:#5a2b3c;font-size:.98rem}
+.pdp-shipping-note{display:flex;align-items:center;justify-content:flex-start;flex:0 0 100%;margin:22px 0 0;font-size:1.05rem;color:#5a3a44;text-align:left}
+.pdp-shipping-note span{position:relative;display:inline-block;padding:0 14px;max-width:100%;line-height:1.5}
+.pdp-shipping-note span::before,.pdp-shipping-note span::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:1px;height:1.65em;background:#a57f48}
+.pdp-shipping-note span::before{left:0}
+.pdp-shipping-note span::after{right:0}
+
+html[data-theme="dark"] .pdp-size{color:#ffffff}
+html[data-theme="dark"] .pdp-size strong{color:#fff}
+html[data-theme="dark"] .pdp-tax-note{color:#ffffff}
+html[data-theme="dark"] .pdp-stars{color:#ffffff}
+html[data-theme="dark"] .pdp-rating-value{color:#ffffff}
+html[data-theme="dark"] .pdp-qty-stepper{border-color:#cd9daf}
+html[data-theme="dark"] .pdp-qty-stepper button{background:#7c3b52;color:#fff}
+html[data-theme="dark"] .pdp-qty-stepper button:hover{background:#9c5469}
+html[data-theme="dark"] .pdp-qty-stepper .pdp-qty-value{color:#fff}
+html[data-theme="dark"] .pdp-shipping-note{color:#ffffff}
+html[data-theme="dark"] .pdp-shipping-note span::before,html[data-theme="dark"] .pdp-shipping-note span::after{background:#e6cba0}
+
+@media(max-width:480px){
+  .pdp-info-col .shade-actions .shade-add-btn,.pdp-info-col .shade-actions .shade-buy-btn{flex:1 1 auto;padding:12px 10px}
+}
+
+/* ---- Horizontal thumbnail strip under the main image, product-page only ---- */
+.hue-dots.pdp-thumbs{display:flex;justify-content:flex-start;gap:8px;padding-top:12px}
+.hue-dots.pdp-thumbs button{display:block;width:56px;height:56px;padding:0;border:2px solid transparent;border-radius:10px;background:transparent;cursor:pointer;overflow:hidden;flex:0 0 auto;transition:border-color .2s,opacity .2s}
+.hue-dots.pdp-thumbs button img{display:block;width:100%;height:100%;object-fit:cover;opacity:.65;transition:opacity .2s}
+.hue-dots.pdp-thumbs button[aria-pressed="true"]{border-color:#7a2c52}
+.hue-dots.pdp-thumbs button[aria-pressed="true"] img{opacity:1}
+.hue-dots.pdp-thumbs button:hover img{opacity:1}
+html[data-theme="dark"] .hue-dots.pdp-thumbs button[aria-pressed="true"]{border-color:#ffffff}
+
+
+@media(max-width:480px){
+  .hue-dots.pdp-thumbs{gap:6px}
+  .hue-dots.pdp-thumbs button{width:44px;height:44px}
+}
+
+/* ===== Product Details (stacked sections) + Customers also Viewed ===== */
+.pdp-extra{padding:0 0 70px}
+.pdp-extra>h2{font-family:var(--font-display,'Playfair Display',serif);font-size:clamp(1.4rem,2.4vw,1.8rem);color:#5a2b3c;margin:0 0 18px}
+.pdp-details{background:#fff;border-radius:0;box-shadow:0 10px 30px -18px #9d466e40;padding:0 28px 26px;margin-bottom:46px}
+.pdp-tabs{display:flex;gap:30px;border-bottom:1px solid #f0dde4;flex-wrap:wrap}
+.pdp-tab{background:none;border:0;padding:18px 0;font:600 1.05rem 'Poppins','Montserrat',sans-serif;color:#8a5a68;cursor:pointer;position:relative;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pdp-tab[aria-selected="true"]{color:#b6315a;border-bottom-color:#b6315a}
+.pdp-tab-panel{padding:22px 0 4px}
+.pdp-tab-panel[hidden]{display:none}
+.pdp-tab-panel p{margin:0;font-size:1.05rem;line-height:1.7;color:#5a3a44}
+.pdp-tab-panel ul{margin:0;padding-left:20px;font-size:1.05rem;line-height:1.7;color:#5a3a44;list-style:disc}
+.pdp-tab-panel li{margin-bottom:8px;display:list-item}
+.pdp-tab-panel li::marker{color:#b6315a}
+
+.pdp-related-row{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.pdp-related-card{flex:0 0 180px;text-decoration:none;color:inherit;display:block}
+/* Show each product photo whole so the printed "SHADE: <name>" line is never cut;
+   every card keeps the same square frame, so the row stays evenly sized. */
+.pdp-related-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:0;background:#fbe3ec}
+html[data-theme="dark"] .pdp-related-card img{background:transparent}
+.pdp-related-card .pdp-related-name{display:block;margin-top:10px;font:600 .92rem 'Poppins','Montserrat',sans-serif;color:#5a2b3c}
+.pdp-related-card .pdp-related-price{display:block;margin-top:2px;font-weight:600;color:var(--shade-price-color)}
+
+html[data-theme="dark"] .pdp-details{background:#7c3b52}
+html[data-theme="dark"] .pdp-tabs{border-color:#9c5469}
+html[data-theme="dark"] .pdp-tab{color:#ffffff}
+html[data-theme="dark"] .pdp-tab[aria-selected="true"]{color:#fff;border-bottom-color:#fff}
+html[data-theme="dark"] .pdp-tab-panel p,html[data-theme="dark"] .pdp-tab-panel ul{color:#ffffff}
+html[data-theme="dark"] .pdp-tab-panel li::marker{color:#ffffff}
+html[data-theme="dark"] .pdp-extra>h2{color:#fff}
+html[data-theme="dark"] .pdp-related-card .pdp-related-name,
+html[data-theme="dark"] .pdp-related-card .pdp-related-price{color:#fff}
+
+@media(max-width:480px){
+  .pdp-tabs{gap:18px}
+}
+@media(max-width:480px){
+  .pdp-details{padding:16px 16px}
+  .pdp-related-card{flex-basis:140px}
+}
+
+/* ===== Typography: keep the product page on the site type system =====
+   Every text block here states its font explicitly, so nothing falls back to a
+   browser serif if the shared variables or a webfont are slow to load. */
+
+.product-detail,
+.pdp-extra,
+.pdp-crumb{ font-family:var(--ff-body); }
+
+/* Breadcrumb sits in the geometric sans of the body copy. Jost's x-height is
+   smaller than Manrope's, so the size is nudged up to keep it optically level
+   with the navigation. */
+.pdp-crumb{
+  font-family:"Jost","Futura","Helvetica Neue",Arial,sans-serif;
+  font-weight:500;
+  font-size:1rem;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.pdp-crumb a{ color:var(--ink); }
+.pdp-crumb [aria-current="page"]{ color:var(--rose-brown-d); font-weight:500; }
+
+.pdp-extra>h2{
+  font-family:var(--ff-head);
+  letter-spacing:-.01em;
+}
+
+.pdp-info-col .shade-type{
+  font-family:var(--shade-type-font);
+  font-weight:var(--shade-type-weight);
+  font-size:var(--shade-type-size);
+  letter-spacing:var(--shade-type-spacing);
+  text-transform:uppercase;
+  color:var(--shade-type-color);
+}
+
+.pdp-size{
+  font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+  font-size:.92rem;
+  font-weight:400;
+  letter-spacing:.01em;
+  color:var(--ink-soft);
+  margin:12px 0 4px;
+}
+.pdp-size strong{ font-weight:600; color:var(--ink); }
+
+/* Prices stay in the same face as the shade cards on the home page. */
+.pdp-info-col .shade-price{
+  font-family:var(--ff-price);
+  font-weight:600;
+  font-size:var(--shade-price-size);
+  letter-spacing:normal;
+  color:var(--shade-price-color);
+  margin:2px 0 4px;
+}
+
+.pdp-tax-note{
+  font-family:"Cormorant Garamond","Georgia",serif;
+  font-style:italic;
+  font-size:.88rem;
+  letter-spacing:.02em;
+  color:#a3677c;
+}
+
+/* Star row under the Add to Cart / Buy Now buttons, styled exactly like the
+   star row on the home-page shade cards. */
+.pdp-rating{ display:flex; flex:0 0 100%; align-items:center; gap:6px; margin:12px 0 0; }
+.pdp-stars{ font-size:1.05rem; letter-spacing:2px; color:#4a3a40; line-height:1; }
+.pdp-rating-value{
+  font-family:var(--ff-body);
+  font-size:.82rem;
+  letter-spacing:.02em;
+  color:#7d5b66;
+}
+
+.pdp-qty-stepper button,
+.pdp-qty-stepper .pdp-qty-value{ font-family:var(--ff-body); }
+
+.pdp-shipping-note{
+  font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  font-size:.95rem;
+  letter-spacing:.01em;
+  color:var(--ink-soft);
+}
+
+/* Tabs read in the same face as the main navigation. */
+.pdp-tab{
+  font-family:"Manrope","Helvetica Neue",Arial,sans-serif;
+  font-weight:600;
+  font-size:1.05rem;
+  letter-spacing:0;
+  color:#8a5a68;
+}
+.pdp-tab[aria-selected="true"]{ font-weight:700; }
+
+.pdp-tab-panel p,
+.pdp-tab-panel ul{
+  font-family:var(--ff-body);
+  font-size:.98rem;
+  line-height:1.8;
+  letter-spacing:.01em;
+  color:#5a3a44;
+}
+.pdp-tab-panel li{ margin-bottom:9px; }
+
+/* Same face, weight and colour as the shade name and price elsewhere on the
+   page; only the size stays smaller to fit the tiles. */
+.pdp-related-card .pdp-related-name{
+  font-family:var(--shade-name-font);
+  font-weight:var(--shade-name-weight);
+  font-size:.88rem;
+  letter-spacing:normal;
+  color:var(--shade-name-color);
+}
+.pdp-related-card .pdp-related-price{
+  font-family:var(--ff-price);
+  font-weight:600;
+  font-size:.88rem;
+  color:var(--shade-price-color);
+}
+
+/* ===== Ratings & Reviews =====
+   Placeholder content, laid out the way review rows are expected to arrive from
+   a spreadsheet export (name, rating, date, verified flag, text). Swapping the
+   markup for a generated list later is a drop-in change. */
+.pdp-reviews{
+  font-family:var(--ff-body);
+  background:#fff;
+  border-radius:0;
+  box-shadow:0 10px 30px -18px #9d466e40;
+  padding:26px 28px;
+  margin-bottom:46px;
+}
+.pdp-review-summary{
+  display:flex;
+  gap:38px;
+  flex-wrap:wrap;
+  align-items:center;
+  padding-bottom:22px;
+  border-bottom:1px solid #f0dde4;
+}
+.pdp-review-score{display:flex;flex-direction:column;gap:5px;min-width:150px}
+.pdp-review-score strong{font-size:2.6rem;line-height:1;font-weight:600;color:#5a2b3c}
+.pdp-review-stars{color:#b6315a;letter-spacing:3px;font-size:.95rem;line-height:1}
+.pdp-review-count{font-size:.8rem;letter-spacing:.02em;color:#8a5a68}
+.pdp-review-bars{list-style:none;margin:0;padding:0;display:grid;gap:9px;flex:1 1 250px;max-width:340px}
+.pdp-review-bars li{display:flex;align-items:center;gap:10px;font-size:.78rem;color:#8a5a68}
+.pdp-review-bars li>span:first-child{width:22px;text-align:right}
+.pdp-review-bars li>span:last-child{width:20px;text-align:right}
+.pdp-review-bar{position:relative;flex:1;height:6px;border-radius:999px;background:#f3dfe6;overflow:hidden}
+.pdp-review-bar::after{content:"";position:absolute;inset:0;width:var(--fill,0%);border-radius:999px;background:#b6315a}
+.pdp-review-list{list-style:none;margin:0;padding:0}
+.pdp-review{padding:20px 0;border-bottom:1px solid #f0dde4}
+.pdp-review:last-child{border-bottom:0;padding-bottom:2px}
+.pdp-review-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.pdp-review-name{font-weight:600;font-size:.94rem;letter-spacing:.01em;color:#5a2b3c}
+.pdp-review-badge{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#1f7a4d;background:#e4f5ec;border-radius:0;padding:3px 9px}
+.pdp-review-date{font-size:.76rem;color:#8a5a68;margin-left:auto}
+.pdp-review p{margin:9px 0 0;font-size:.94rem;line-height:1.75;letter-spacing:.01em;color:#5a3a44}
+
+/* Product name goes white in dark mode, like the other headings on the page. */
+html[data-theme="dark"] .pdp-info-col h1{color:#fff}
+
+html[data-theme="dark"] .pdp-reviews{background:#7c3b52}
+html[data-theme="dark"] .pdp-review-summary,
+html[data-theme="dark"] .pdp-review{border-color:#9c5469}
+html[data-theme="dark"] .pdp-review-score strong,
+html[data-theme="dark"] .pdp-review-name{color:#fff}
+html[data-theme="dark"] .pdp-review-stars{color:#ffffff}
+html[data-theme="dark"] .pdp-review-count,
+html[data-theme="dark"] .pdp-review-bars li,
+html[data-theme="dark"] .pdp-review-date{color:#ffffff}
+html[data-theme="dark"] .pdp-review-bar{background:#9c5469}
+html[data-theme="dark"] .pdp-review-bar::after{background:#f3d7e2}
+html[data-theme="dark"] .pdp-review-badge{color:#123522;background:#c3e8d3}
+html[data-theme="dark"] .pdp-review p{color:#ffffff}
+
+@media(max-width:760px){
+  .pdp-reviews{padding:22px 18px}
+  .pdp-review-summary{gap:20px}
+  .pdp-review-bars{max-width:none}
+  .pdp-review-date{margin-left:0;flex-basis:100%}
+}
+
+/* ---- Empty state + "write a review" form ---- */
+.pdp-review-list:empty{display:none}
+.pdp-review-empty{margin:0;padding:24px 4px 4px;text-align:center;font-size:.93rem;color:#8a5a68}
+@media(max-width:760px){
+  .pdp-review-empty{font-size:.52rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:18px 4px 4px}
+}
+.pdp-review-empty[hidden]{display:none}
+.pdp-review-form{margin-top:24px;padding-top:22px;border-top:1px solid #f0dde4}
+.pdp-review-form-title{margin:0 0 6px;font-family:var(--ff-head);font-size:1.05rem;font-weight:600;letter-spacing:-.01em;color:#5a2b3c}
+.pdp-review-gate{margin:0 0 14px;font-size:.82rem;letter-spacing:.01em;color:#8a5a68}
+.pdp-rating-input{display:flex;gap:2px;margin:0 0 14px}
+.pdp-rating-input button{border:0;background:none;padding:0 3px;font-size:1.65rem;line-height:1;color:#e3c3cf;cursor:pointer;transition:color .15s,transform .15s}
+.pdp-rating-input button:hover,.pdp-rating-input button.is-on{color:#b6315a}
+.pdp-rating-input button:hover{transform:translateY(-1px)}
+.pdp-rating-input button:focus-visible{outline:2px solid #b6315a;outline-offset:2px;border-radius:4px}
+.pdp-review-label{display:block;margin-bottom:6px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#8a5a68}
+.pdp-review-text{width:100%;box-sizing:border-box;min-height:90px;padding:12px 14px;border:1px solid #e6c6d2;border-radius:0;background:#fff8fa;font-family:var(--ff-body);font-size:.95rem;line-height:1.6;color:#5a3a44;resize:vertical}
+.pdp-review-text:focus{outline:2px solid #b6315a;outline-offset:1px;border-color:#b6315a}
+.pdp-review-error{margin:8px 0 0;font-size:.82rem;color:#b6315a}
+.pdp-review-error[hidden]{display:none}
+.pdp-review-submit{margin-top:14px;border:0;border-radius:0;padding:12px 28px;background:#7a2c52;color:#fff;font-family:var(--ff-body);font-weight:600;font-size:.96rem;letter-spacing:.05em;cursor:pointer;transition:background .2s}
+.pdp-review-submit:hover{background:#b6315a}
+
+html[data-theme="dark"] .pdp-review-empty,
+html[data-theme="dark"] .pdp-review-gate,
+html[data-theme="dark"] .pdp-review-label{color:#ffffff}
+html[data-theme="dark"] .pdp-review-form{border-color:#9c5469}
+html[data-theme="dark"] .pdp-review-form-title{color:#fff}
+html[data-theme="dark"] .pdp-rating-input button{color:#9c5469}
+html[data-theme="dark"] .pdp-rating-input button:hover,
+html[data-theme="dark"] .pdp-rating-input button.is-on{color:#ffffff}
+html[data-theme="dark"] .pdp-review-text{background:#6d3147;border-color:#9c5469;color:#ffffff}
+html[data-theme="dark"] .pdp-review-error{color:#ffc9d6}
+html[data-theme="dark"] .pdp-review-submit{background:#f3d7e2;color:#5a1f36}
+html[data-theme="dark"] .pdp-review-submit:hover{background:#fff}
+
+/* Short shade description under the product name, set in the same face and size
+   as the bullet points in the Benefits panel. */
+.pdp-shade-desc{
+  font-family:"Lora","Georgia",serif;
+  font-size:.98rem;
+  font-weight:400;
+  line-height:1.8;
+  letter-spacing:.01em;
+  color:#5a3a44;
+  margin:0 0 14px;
+}
+html[data-theme="dark"] .pdp-shade-desc{ color:#ffffff; }
+
+/* Mobile overrides re-asserted at the end of the file so they reliably
+   win the cascade over the unconditional desktop rules above (several of
+   which redeclare font-size with no media query, same specificity, later
+   in source order — which otherwise silently cancels an earlier mobile
+   override). Keep any future mobile tweak for this page here, at the end. */
+@media(max-width:760px){
+  .product-detail{gap:28px;padding:18px 0 0}
+  .pdp-gallery-col{max-width:280px;width:100%;margin:0 auto}
+  .pdp-crumb{padding-bottom:14px; font-size:.85rem}
+  .pdp-info-col h1{font-size:1.4rem}
+  .pdp-info-col .shade-type{font-size:.72rem}
+  .pdp-shade-desc{font-size:.72rem;line-height:1.5}
+  .pdp-size{font-size:.8rem}
+  .pdp-info-col .shade-price{font-size:1.15rem}
+  .pdp-tax-note{font-size:.72rem}
+  .pdp-qty-stepper button{font-size:.95rem}
+  .pdp-qty-stepper .pdp-qty-value{font-size:.85rem}
+  .pdp-info-col .shade-actions .shade-add-btn,
+  .pdp-info-col .shade-actions .shade-buy-btn{font-size:.78rem}
+  .pdp-stars{font-size:.92rem}
+  .pdp-rating-value{font-size:.7rem}
+  .pdp-shipping-note{font-size:.6rem;white-space:nowrap}
+  .pdp-shipping-note span{padding:0 8px;white-space:nowrap}
+  .pdp-extra>h2{font-size:1.05rem}
+  .pdp-details{padding:14px 16px}
+  .pdp-tabs{gap:14px}
+  .pdp-tab{font-size:.82rem;padding:14px 0}
+  .pdp-tab-panel{padding:16px 0 4px}
+  .pdp-tab-panel p,
+  .pdp-tab-panel ul{font-size:.8rem;line-height:1.6}
+  .pdp-tab-panel li{margin-bottom:6px}
+  body.product-page .container{padding-left:28px; padding-right:28px}
+
+  /* Tap-to-expand accordion for Product Details / Ratings & Reviews.
+     Desktop never sees .pdp-accordion-head/.pdp-accordion-body affect
+     layout — this whole block is mobile-only. */
+  .pdp-extra>h2.pdp-accordion-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; cursor:pointer; user-select:none; margin:0 0 0;
+    padding:16px 0; border-top:1px solid rgba(90,43,60,.12);
+  }
+  .pdp-extra>h2.pdp-accordion-head::after{
+    content:""; flex-shrink:0; width:9px; height:9px;
+    border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+    transform:rotate(45deg); transition:transform .25s ease;
+  }
+  .pdp-extra>h2.pdp-accordion-head.is-open::after{ transform:rotate(-135deg); }
+  /* Collapsed: zero out the section's own padding/margin too — max-height:0
+     alone still leaves the padding visible, which was the "too much gap"
+     between the header and the next one. Restored below only when open. */
+  .pdp-accordion-body{
+    overflow:hidden; max-height:0; opacity:0;
+    padding-top:0 !important; padding-bottom:0 !important; margin-bottom:0 !important;
+    transition:max-height .35s ease, opacity .25s ease, padding .35s ease, margin .35s ease;
+  }
+  .pdp-extra>h2.pdp-accordion-head.is-open+.pdp-accordion-body{
+    max-height:3000px; opacity:1; margin-bottom:16px !important;
+  }
+  .pdp-extra>h2.pdp-accordion-head.is-open+.pdp-details.pdp-accordion-body{
+    padding-top:14px !important; padding-bottom:14px !important;
+  }
+  .pdp-extra>h2.pdp-accordion-head.is-open+.pdp-reviews.pdp-accordion-body{
+    padding-top:22px !important; padding-bottom:22px !important;
+  }
+  .pdp-extra>h2:not(.pdp-accordion-head){
+    padding-top:16px; border-top:1px solid rgba(90,43,60,.12);
+  }
+}

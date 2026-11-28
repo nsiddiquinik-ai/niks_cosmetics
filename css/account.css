@@ -1,0 +1,178 @@
+/* =========================================================
+   NIKS Cosmetics — account (login / sign up) dialog
+   ========================================================= */
+
+.account-icon.is-logged-in{ background:var(--pink-light); }
+.account-icon.is-logged-in::after{
+  content:"";
+  position:absolute;
+  top:1px;
+  right:1px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#2f9e64;
+  border:2px solid var(--white);
+}
+html[data-theme="dark"] .account-icon.is-logged-in::after{ border-color:var(--cream); }
+
+dialog.account-dialog{
+  position:relative;
+  width:min(400px,calc(100% - 32px));
+  padding:32px 28px 24px;
+  border-radius:18px;
+  text-align:left;
+}
+
+.account-head{ margin-bottom:18px; }
+.account-head h2{
+  font-size:1.5rem;
+  line-height:1.15;
+  margin:0 0 5px;
+  color:var(--rose-brown-d);
+}
+.account-sub{
+  margin:0;
+  font-size:.86rem;
+  line-height:1.55;
+  color:var(--ink-soft);
+}
+
+.account-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.account-field{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.account-field label{
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--rose-brown);
+}
+.account-field input{
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #dfc6d1;
+  border-radius:0;
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--ff-body);
+  font-size:.94rem;
+}
+.account-field input:focus{
+  outline:2px solid #d59ab3;
+  outline-offset:1px;
+  border-color:transparent;
+}
+
+.account-error{
+  margin:0;
+  font-size:.82rem;
+  line-height:1.5;
+  color:#b8362f;
+}
+.account-error[hidden]{ display:none; }
+
+.account-submit{
+  display:block;
+  width:100%;
+  margin-top:4px;
+  padding:12px 18px;
+  border:0;
+  background:linear-gradient(135deg,var(--pink-deep),var(--rose-brown));
+  color:var(--white);
+  font-family:"Poppins","Helvetica Neue",Arial,sans-serif;
+  font-size:.92rem;
+  font-weight:600;
+  letter-spacing:.03em;
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.account-submit:hover:not(:disabled){ transform:translateY(-2px); box-shadow:0 16px 30px -14px rgba(138,75,47,.55); }
+.account-submit:disabled{ opacity:.6; cursor:progress; box-shadow:none; }
+
+.account-switch{
+  margin:14px 0 0;
+  text-align:center;
+  font-size:.86rem;
+  color:var(--ink-soft);
+}
+.account-switch button{
+  border:0;
+  background:none;
+  padding:0;
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:600;
+  color:var(--rose-brown-d);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.account-switch button:hover{ color:var(--pink-deep); }
+
+/* The signed-in email reads as plain text, not as a display headline. */
+.account-email{
+  margin:0 0 18px;
+  font-family:var(--ff-body);
+  font-weight:400;
+  font-size:1rem;
+  letter-spacing:0;
+  color:var(--rose-brown-d);
+  word-break:break-all;
+}
+
+.account-note{
+  margin:16px 0 0;
+  padding:9px 11px;
+  background:var(--pink-pale);
+  border:1px dashed #dfbecd;
+  font-size:.74rem;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+
+html[data-theme="dark"] .account-field input{
+  background:var(--white);
+  border-color:rgba(255,255,255,.22);
+  color:var(--ink);
+}
+html[data-theme="dark"] .account-note{
+  background:var(--pink-pale);
+  border-color:rgba(255,255,255,.2);
+}
+html[data-theme="dark"] .account-error{ color:#ffffff; }
+
+@media (max-width:420px){
+  dialog.account-dialog{ padding:30px 20px 20px; }
+}
+
+/* Mobile only — scale the whole account dialog down a notch so it reads
+   comfortably on a phone; desktop keeps the sizes above untouched. */
+@media (max-width:600px){
+  dialog.account-dialog{
+    width:min(360px,calc(100% - 32px));
+    padding:22px 18px 16px;
+    border-radius:14px;
+  }
+  dialog.account-dialog .dialog-close{
+    width:28px; height:28px; font-size:20px; top:4px; right:6px;
+  }
+  .account-head{ margin-bottom:12px; }
+  .account-head h2{ font-size:1.15rem; margin-bottom:4px; }
+  .account-sub{ font-size:.76rem; }
+  .account-field label{ font-size:.66rem; }
+  .account-field input{ padding:9px 11px; font-size:.84rem; }
+  .account-error{ font-size:.74rem; }
+  .account-submit{ padding:10px 14px; font-size:.82rem; }
+  .account-switch{ margin-top:12px; font-size:.76rem; }
+  .account-email{ font-size:.85rem; margin-bottom:14px; }
+  .account-note{ margin-top:12px; padding:8px 10px; font-size:.68rem; }
+}

@@ -1,0 +1,16 @@
+Generated with the built-in image_gen tool.
+
+Wordmark prompt: Extract and faithfully clean up the reference photograph's central NikS Cosmetics lettering, heart and butterfly into a transparent PNG. Preserve the tall serif N, lowercase i and k, heart dot, curved capital S, butterfly perched at its upper right, and handwritten Cosmetics below. Remove surrounding photographic artwork and flatten perspective.
+
+Hero prompt: Replace only the printed brand logos on the six product surfaces with the reference NikS Cosmetics mark, matching lettering, heart dot, butterfly, burgundy ink, surface perspective and rotation. Preserve original products, lips, colors, shadows, petals, lighting, empty left area and overall composition.
+
+Files: assets/niks-wordmark-reference.png; assets/niks-hero-branded.png.
+
+Revision: built-in image_gen.
+Wordmark prompt: Keep only the exact burgundy NikS lettering and heart dot. Remove butterfly and Cosmetics script. Transparent tightly fitted background.
+Hero prompt: Remove only Cosmetics script from all six product labels and reflections. Keep NikS lettering, heart dots and butterflies. Preserve composition and lighting.
+Saved assets: niks-wordmark-only.png; niks-hero-no-cosmetics.png.
+
+Tint label revision — built-in image_gen.
+Prompt: Add only 'Lip, cheek & eye tint' beneath NikS on the round pink lid, matching the reference's warm gold/brown bold italic connected script. Preserve all other branding and composition; add no other words or graphics.
+Saved asset: assets/niks-hero-tint-label.png.
