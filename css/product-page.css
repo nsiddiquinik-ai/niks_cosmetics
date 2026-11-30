@@ -52,7 +52,7 @@ html[data-theme="dark"] .pdp-shipping-note span::before,html[data-theme="dark"] 
 
 /* ---- Horizontal thumbnail strip under the main image, product-page only ---- */
 .hue-dots.pdp-thumbs{display:flex;justify-content:flex-start;gap:8px;padding-top:12px}
-.hue-dots.pdp-thumbs button{display:block;width:56px;height:56px;padding:0;border:2px solid transparent;border-radius:10px;background:transparent;cursor:pointer;overflow:hidden;flex:0 0 auto;transition:border-color .2s,opacity .2s}
+.hue-dots.pdp-thumbs button{display:block;width:56px;height:56px;padding:0;border:2px solid transparent;border-radius:0;background:transparent;cursor:pointer;overflow:hidden;flex:0 0 auto;transition:border-color .2s,opacity .2s}
 .hue-dots.pdp-thumbs button img,.hue-dots.pdp-thumbs button video{display:block;width:100%;height:100%;object-fit:cover;opacity:.65;transition:opacity .2s;pointer-events:none}
 .hue-dots.pdp-thumbs button[aria-pressed="true"] video,.hue-dots.pdp-thumbs button:hover video{opacity:1}
 .hue-dots.pdp-thumbs button[aria-pressed="true"]{border-color:#7a2c52}
@@ -419,4 +419,76 @@ html[data-theme="dark"] .pdp-shade-desc{ color:#ffffff; }
   .pdp-extra>h2:not(.pdp-accordion-head){
     padding-top:16px; border-top:1px solid rgba(90,43,60,.12);
   }
+}
+
+/* ===== Share button, under the gallery slides =====
+   Injected by js/pdp-share.js into .pdp-gallery-col, so every product page
+   (including ones added later from the admin dashboard) gets it automatically. */
+.pdp-share{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+.pdp-share-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid #d9a9bb;
+  border-radius:0;
+  background:#fff;
+  color:#7a2c52;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 8px 18px -14px #9d466e80;
+  transition:background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.pdp-share-btn svg{
+  width:18px;
+  height:18px;
+  flex:0 0 auto;
+  display:block;
+}
+.pdp-share-btn:hover{
+  background:#fbe7ee;
+  border-color:#b6315a;
+  color:#b6315a;
+  transform:translateY(-1px);
+}
+.pdp-share-btn:active{ transform:translateY(0); }
+.pdp-share-btn:focus-visible{
+  outline:2px solid #b6315a;
+  outline-offset:3px;
+}
+.pdp-share-note{
+  font-family:var(--ff-body,'Manrope','Helvetica Neue',Arial,sans-serif);
+  font-size:.78rem;
+  letter-spacing:.01em;
+  color:#8a5a68;
+}
+.pdp-share-note:empty{ display:none; }
+
+html[data-theme="dark"] .pdp-share-btn{
+  background:#7c3b52;
+  border-color:#cd9daf;
+  color:#ffffff;
+  box-shadow:none;
+}
+html[data-theme="dark"] .pdp-share-btn:hover{
+  background:#9c5469;
+  border-color:#ffffff;
+  color:#ffffff;
+}
+html[data-theme="dark"] .pdp-share-btn:focus-visible{ outline-color:#ffffff; }
+html[data-theme="dark"] .pdp-share-note{ color:#ffffff; }
+
+@media(max-width:760px){
+  .pdp-share{ margin-top:12px; gap:10px; }
+  .pdp-share-btn{ width:34px; height:34px; }
+  .pdp-share-btn svg{ width:16px; height:16px; }
+  .pdp-share-note{ font-size:.68rem; }
 }
