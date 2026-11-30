@@ -35,20 +35,30 @@ document.querySelectorAll('.pdp-tabs').forEach(tabs => {
   // same as tapping it would. Harmless on desktop — that container never
   // scrolls horizontally, so this listener simply never fires there.
   if (carousel) {
-    let scrollTimer;
-    carousel.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const mid = carousel.scrollLeft + carousel.clientWidth / 2;
-        let closestIndex = 0;
-        let closestDist = Infinity;
-        panels.forEach((p, i) => {
-          const dist = Math.abs((p.offsetLeft + p.offsetWidth / 2) - mid);
-          if (dist < closestDist) { closestDist = dist; closestIndex = i; }
-        });
+    // Track the swipe live (one update per animation frame) instead of
+    // waiting for the swipe to stop, so the active-tab underline moves in
+    // step with the finger rather than lagging behind or jumping late.
+    let ticking = false;
+    let lastIndex = 0;
+    const syncActiveTab = () => {
+      ticking = false;
+      const mid = carousel.scrollLeft + carousel.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDist = Infinity;
+      panels.forEach((p, i) => {
+        const dist = Math.abs((p.offsetLeft + p.offsetWidth / 2) - mid);
+        if (dist < closestDist) { closestDist = dist; closestIndex = i; }
+      });
+      if (closestIndex !== lastIndex) {
+        lastIndex = closestIndex;
         buttons.forEach((b, i) => b.setAttribute('aria-selected', String(i === closestIndex)));
-      }, 120);
-    });
+      }
+    };
+    carousel.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(syncActiveTab);
+    }, { passive: true });
   }
 });
 
