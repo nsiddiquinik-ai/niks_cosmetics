@@ -157,7 +157,8 @@ router.post('/create', async (req, res) => {
       // Razorpay isn't configured yet (or the API call failed) — the order is
       // already safely saved above as "pending", so just tell the frontend
       // payment isn't available right now instead of failing the request.
-      console.error('Razorpay order creation skipped:', rpErr.message);
+      const reason = (rpErr && rpErr.error && rpErr.error.description) || rpErr.message || JSON.stringify(rpErr);
+      console.error('Razorpay order creation skipped:', reason);
       return res.json({
         orderId,
         razorpayConfigured: false,

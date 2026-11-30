@@ -16,6 +16,7 @@ const seasonalRouter = require('./routes/seasonal');
 const contactRouter = require('./routes/contact');
 const footerRouter = require('./routes/footer');
 const heroRouter = require('./routes/hero');
+const customersRouter = require('./routes/customers');
 
 const app = express();
 const translations = require('./services/translations').createTranslationService();
@@ -47,6 +48,7 @@ app.get('/health', (req, res) => res.json({ ok: true }));
 
 // '/api/products' removed: it was unused dead code against an old, now-replaced Products-sheet schema.
 app.use('/api/orders', ordersRouter);
+app.use('/api/customers', customersRouter);
 app.use('/api/upload', uploadRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/catalog', catalogRouter);

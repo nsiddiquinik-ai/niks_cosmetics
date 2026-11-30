@@ -38,4 +38,17 @@ async function sendOtpEmail(toEmail, otp) {
   return result;
 }
 
-module.exports = { resend, sendOrderConfirmation, sendOtpEmail };
+async function sendCustomerOtpEmail(toEmail, otp) {
+  const result = await resend.emails.send({
+    from: FROM,
+    to: toEmail,
+    subject: 'Your Niks Cosmetics verification code',
+    html: `<p>Your one-time verification code is:</p>
+      <h2 style="letter-spacing:6px;">${otp}</h2>
+      <p>This code expires in 10 minutes. If you did not request this, you can ignore this email.</p>`,
+  });
+  if (result.error) throw new Error(result.error.message || JSON.stringify(result.error));
+  return result;
+}
+
+module.exports = { resend, sendOrderConfirmation, sendOtpEmail, sendCustomerOtpEmail };

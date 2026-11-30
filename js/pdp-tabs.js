@@ -1,6 +1,23 @@
 document.querySelectorAll('.pdp-tabs').forEach(tabs => {
   const buttons = [...tabs.querySelectorAll('.pdp-tab')];
-  buttons.forEach(btn => {
+  const panels = buttons
+    .map(b => document.getElementById(b.getAttribute('aria-controls')))
+    .filter(Boolean);
+
+  // Wrap the three panels in their own scroll container. On desktop this
+  // wrapper is a plain block (no visual change at all) — mobile CSS alone
+  // turns it into a swipeable, one-panel-per-screen carousel. Doing it here
+  // in JS means every product page gets this without editing each page's
+  // markup individually.
+  let carousel = null;
+  if (panels.length && panels[0].parentElement) {
+    carousel = document.createElement('div');
+    carousel.className = 'pdp-tab-carousel';
+    panels[0].parentElement.insertBefore(carousel, panels[0]);
+    panels.forEach(p => carousel.appendChild(p));
+  }
+
+  buttons.forEach((btn, i) => {
     btn.addEventListener('click', () => {
       buttons.forEach(b => {
         const selected = b === btn;
@@ -8,8 +25,31 @@ document.querySelectorAll('.pdp-tabs').forEach(tabs => {
         const panel = document.getElementById(b.getAttribute('aria-controls'));
         if (panel) panel.hidden = !selected;
       });
+      // On the mobile carousel this scrolls to the matching slide; on
+      // desktop there is no horizontal overflow, so this is a no-op there.
+      if (panels[i]) panels[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'smooth' });
     });
   });
+
+  // Mobile: swiping between slides highlights the matching tab button,
+  // same as tapping it would. Harmless on desktop — that container never
+  // scrolls horizontally, so this listener simply never fires there.
+  if (carousel) {
+    let scrollTimer;
+    carousel.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const mid = carousel.scrollLeft + carousel.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDist = Infinity;
+        panels.forEach((p, i) => {
+          const dist = Math.abs((p.offsetLeft + p.offsetWidth / 2) - mid);
+          if (dist < closestDist) { closestDist = dist; closestIndex = i; }
+        });
+        buttons.forEach((b, i) => b.setAttribute('aria-selected', String(i === closestIndex)));
+      }, 120);
+    });
+  }
 });
 
 document.querySelectorAll('.pdp-qty-stepper').forEach(stepper => {

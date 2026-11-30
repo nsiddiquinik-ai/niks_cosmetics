@@ -515,6 +515,7 @@ footer a:hover{ color:#fff; }
   /* Small enough to sit on one line at mobile widths (no wrapping at all). */
   .footer-credit-sub{ font-size:clamp(6px, calc((100vw - 65px) / 36.2), .62rem); white-space:nowrap; line-height:1.7; }
   .footer-bottom{ padding-top:14px; gap:6px; }
+  .footer-bottom .back-to-top{ margin-left:auto; }
 }
 
 /* ---------- Floating WhatsApp button ---------- */

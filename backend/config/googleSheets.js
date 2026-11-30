@@ -16,6 +16,7 @@ const ORDERS_HEADERS = [
   'requestItems', 'quoteJson', 'razorpayOrderId', 'razorpaySignature'
 ];
 const SETTINGS_HEADERS = ['key', 'value', 'updatedAt'];
+const CUSTOMERS_HEADERS = ['email', 'name', 'phone', 'password', 'createdAt', 'lastLoginAt'];
 
 let docInstance = null;
 
@@ -61,4 +62,13 @@ async function getSettingsSheet() {
   return sheet;
 }
 
-module.exports = { getDoc, getProductsSheet, getOrdersSheet, getSettingsSheet };
+async function getCustomersSheet() {
+  const doc = await getDoc();
+  let sheet = doc.sheetsByTitle['Customers'];
+  if (!sheet) {
+    sheet = await doc.addSheet({ title: 'Customers', headerValues: CUSTOMERS_HEADERS });
+  }
+  return sheet;
+}
+
+module.exports = { getDoc, getProductsSheet, getOrdersSheet, getSettingsSheet, getCustomersSheet };

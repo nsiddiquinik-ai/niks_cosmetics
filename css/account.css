@@ -71,6 +71,33 @@ dialog.account-dialog{
   border-color:transparent;
 }
 
+/* Password field with a show/hide eye toggle inside its right edge. */
+.account-password-wrap{
+  position:relative;
+  display:flex;
+}
+.account-password-wrap input{
+  padding-right:42px;
+}
+.account-eye-toggle{
+  position:absolute;
+  top:50%;
+  right:10px;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  border:0;
+  background:none;
+  padding:0;
+  color:var(--rose-brown);
+  cursor:pointer;
+}
+.account-eye-toggle:hover{ color:var(--rose-brown-d); }
+.account-eye-toggle svg{ display:block; }
+
 .account-error{
   margin:0;
   font-size:.82rem;
@@ -118,7 +145,14 @@ dialog.account-dialog{
 }
 .account-switch button:hover{ color:var(--pink-deep); }
 
-/* The signed-in email reads as plain text, not as a display headline. */
+/* The signed-in name/email read as plain text, not as a display headline. */
+.account-name{
+  margin:0 0 2px;
+  font-family:var(--ff-body);
+  font-weight:500;
+  font-size:1.05rem;
+  color:var(--rose-brown-d);
+}
 .account-email{
   margin:0 0 18px;
   font-family:var(--ff-body);

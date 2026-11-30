@@ -372,6 +372,19 @@ html[data-theme="dark"] .pdp-shade-desc{ color:#ffffff; }
   .pdp-tab-panel li{margin-bottom:6px}
   body.product-page .container{padding-left:28px; padding-right:28px}
 
+  /* Benefits / How to Use / Cautions become a swipeable, one-at-a-time
+     carousel on mobile only (the wrapper div is added by js/pdp-tabs.js).
+     Desktop never sees .pdp-tab-carousel affect layout. */
+  .pdp-tab-carousel{
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .pdp-tab-carousel::-webkit-scrollbar{ display:none; }
+  .pdp-tab-carousel .pdp-tab-panel{
+    flex:0 0 100%; scroll-snap-align:start; box-sizing:border-box;
+  }
+  .pdp-tab-carousel .pdp-tab-panel[hidden]{ display:block; }
+
   /* Tap-to-expand accordion for Product Details / Ratings & Reviews.
      Desktop never sees .pdp-accordion-head/.pdp-accordion-body affect
      layout — this whole block is mobile-only. */
