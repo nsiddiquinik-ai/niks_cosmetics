@@ -67,6 +67,18 @@ async function getCustomersSheet() {
   let sheet = doc.sheetsByTitle['Customers'];
   if (!sheet) {
     sheet = await doc.addSheet({ title: 'Customers', headerValues: CUSTOMERS_HEADERS });
+    return sheet;
+  }
+
+  // The header row can be edited by hand in the sheet (e.g. adding a new
+  // column) while the server keeps running. Always re-read the actual
+  // header row and add any column CUSTOMERS_HEADERS expects but the sheet
+  // is missing, so a manually-added column is never silently ignored and
+  // a write never gets dropped because of a stale cached header list.
+  await sheet.loadHeaderRow();
+  const missing = CUSTOMERS_HEADERS.filter((h) => !sheet.headerValues.includes(h));
+  if (missing.length) {
+    await sheet.setHeaderRow([...sheet.headerValues, ...missing]);
   }
   return sheet;
 }
