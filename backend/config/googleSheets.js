@@ -17,6 +17,7 @@ const ORDERS_HEADERS = [
 ];
 const SETTINGS_HEADERS = ['key', 'value', 'updatedAt'];
 const CUSTOMERS_HEADERS = ['email', 'name', 'phone', 'password', 'createdAt', 'lastLoginAt'];
+const REVIEWS_HEADERS = ['product', 'name', 'email', 'rating', 'text', 'createdAt'];
 
 let docInstance = null;
 
@@ -83,4 +84,22 @@ async function getCustomersSheet() {
   return sheet;
 }
 
-module.exports = { getDoc, getProductsSheet, getOrdersSheet, getSettingsSheet, getCustomersSheet };
+async function getReviewsSheet() {
+  const doc = await getDoc();
+  let sheet = doc.sheetsByTitle['Reviews'];
+  if (!sheet) {
+    sheet = await doc.addSheet({ title: 'Reviews', headerValues: REVIEWS_HEADERS });
+    return sheet;
+  }
+
+  await sheet.loadHeaderRow();
+  const missing = REVIEWS_HEADERS.filter((h) => !sheet.headerValues.includes(h));
+  if (missing.length) {
+    await sheet.setHeaderRow([...sheet.headerValues, ...missing]);
+  }
+  return sheet;
+}
+
+module.exports = {
+  getDoc, getProductsSheet, getOrdersSheet, getSettingsSheet, getCustomersSheet, getReviewsSheet,
+};

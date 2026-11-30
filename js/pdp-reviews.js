@@ -1,43 +1,24 @@
 // NIKS Cosmetics — ratings & reviews on a product page.
 //
-// Starts empty: nothing is shown until a signed-in customer posts a review.
-// Reviews are kept per product in this browser's localStorage for now, in the
-// same shape a review sheet export would use — { name, rating, text, date } —
-// so the read/write pair below can be pointed at a sheet later without touching
-// the markup: swapping read()/write() for a fetch() is the whole change.
+// Reviews are stored on the backend (Google Sheets "Reviews" tab), so every
+// visitor sees the same list, not just whoever posted from their own browser.
 (function () {
   'use strict';
 
-  var KEY = 'niks_reviews_v1';
-
-  function read() {
-    try {
-      var data = JSON.parse(localStorage.getItem(KEY) || '{}');
-      return data && typeof data === 'object' ? data : {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function write(data) {
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
-  }
+  var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://niks-cosmetics.onrender.com';
 
   function starString(count) {
     var out = '';
-    for (var i = 1; i <= 5; i++) out += i <= count ? '\u2605' : '\u2606';
+    for (var i = 1; i <= 5; i++) out += i <= count ? '★' : '☆';
     return out;
   }
 
-  function displayName(email) {
-    var local = String(email || '').split('@')[0].replace(/[._-]+/g, ' ').trim();
-    if (!local) return 'NikS customer';
-    return local.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
-  }
-
-  function formatDate(iso) {
-    var d = iso ? new Date(iso) : new Date();
-    if (isNaN(d.getTime())) d = new Date();
+  function formatDate(value) {
+    if (!value) return '';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return String(value);
     return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
@@ -58,11 +39,8 @@
     var ratingButtons = Array.prototype.slice.call(root.querySelectorAll('[data-rating]'));
     var bars = Array.prototype.slice.call(root.querySelectorAll('[data-bar-count]'));
     var rating = 0;
-
-    function items() {
-      var all = read();
-      return Array.isArray(all[product]) ? all[product] : [];
-    }
+    var cachedItems = [];
+    var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
 
     function paintRating() {
       ratingButtons.forEach(function (btn) {
@@ -107,7 +85,7 @@
     }
 
     function render() {
-      var list = items();
+      var list = cachedItems;
       var total = list.length;
       var sum = list.reduce(function (n, r) { return n + (Number(r.rating) || 0); }, 0);
       var average = total ? Math.round((sum / total) * 10) / 10 : 0;
@@ -166,31 +144,65 @@
       });
     }
 
+    function loadReviews() {
+      fetch(API_BASE + '/api/reviews?product=' + encodeURIComponent(product))
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          cachedItems = (data && Array.isArray(data.reviews)) ? data.reviews : [];
+          render();
+        })
+        .catch(function () {
+          // Leave whatever was already rendered (empty state) if the
+          // network request fails; don't block the rest of the page.
+        });
+    }
+
+    function setBusy(isBusy) {
+      if (!submitBtn) return;
+      submitBtn.disabled = isBusy;
+      submitBtn.textContent = isBusy ? 'Posting…' : (submitBtn.dataset.label || submitBtn.textContent);
+      if (!submitBtn.dataset.label && !isBusy) submitBtn.dataset.label = submitBtn.textContent;
+    }
+
     function post() {
       var account = window.niksAccount;
       var user = account && account.user ? account.user() : null;
       if (!user) return;
 
       var text = String(textEl.value || '').replace(/\s+/g, ' ').trim();
-      var all = read();
-      var list = Array.isArray(all[product]) ? all[product] : [];
 
-      list.unshift({
-        name: displayName(user.email),
-        rating: rating,
-        text: text,
-        date: new Date().toISOString()
-      });
+      setBusy(true);
+      fetch(API_BASE + '/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product: product, email: user.email, name: user.name, rating: rating, text: text })
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (result) {
+          setBusy(false);
+          if (!result.ok) {
+            if (errorEl) {
+              errorEl.textContent = (result.data && result.data.error) || 'Could not post your review. Please try again.';
+              errorEl.hidden = false;
+            }
+            return;
+          }
 
-      all[product] = list;
-      write(all);
-
-      textEl.value = '';
-      rating = 0;
-      paintRating();
-      if (errorEl) errorEl.hidden = true;
-      render();
-      if (window.niksToast) window.niksToast('Thanks! Your review is posted.');
+          textEl.value = '';
+          rating = 0;
+          paintRating();
+          if (errorEl) errorEl.hidden = true;
+          cachedItems.unshift(result.data.review);
+          render();
+          if (window.niksToast) window.niksToast('Thanks! Your review is posted.');
+        })
+        .catch(function () {
+          setBusy(false);
+          if (errorEl) {
+            errorEl.textContent = 'We could not reach the server. Please check your connection and try again.';
+            errorEl.hidden = false;
+          }
+        });
     }
 
     ratingButtons.forEach(function (btn) {
@@ -232,5 +244,6 @@
     paintRating();
     paintGate();
     render();
+    loadReviews();
   });
 })();
