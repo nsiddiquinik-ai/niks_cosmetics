@@ -54,6 +54,46 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/reviews/summary?products=slug-a,slug-b,slug-c
+// Lightweight: just { count, average } per product, for star ratings shown
+// on listing/grid cards, without sending every review's full text down.
+router.get('/summary', async (req, res) => {
+  try {
+    const wanted = String(req.query.products || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!wanted.length) {
+      return res.json({ summary: {} });
+    }
+
+    const sheet = await getReviewsSheet();
+    const rows = await sheet.getRows();
+
+    const summary = {};
+    wanted.forEach((slug) => { summary[slug] = { count: 0, average: 0 }; });
+
+    rows.forEach((r) => {
+      const product = String(r.get('product') || '').trim();
+      if (!summary[product]) return;
+      const rating = Number(r.get('rating')) || 0;
+      summary[product]._sum = (summary[product]._sum || 0) + rating;
+      summary[product].count += 1;
+    });
+
+    wanted.forEach((slug) => {
+      const s = summary[slug];
+      s.average = s.count ? Math.round((s._sum / s.count) * 10) / 10 : 0;
+      delete s._sum;
+    });
+
+    res.json({ summary });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not load ratings. Please try again.' });
+  }
+});
+
 // POST /api/reviews — body: { product, email, name, rating, text }
 router.post('/', async (req, res) => {
   try {

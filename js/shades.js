@@ -81,21 +81,15 @@
   });
 })();
 
-// NIKS Shade cards: the five stars under each price come from the same reviews
-// the product page collects (localStorage "niks_reviews_v1", one list per slug),
-// so a rating posted on a product page shows up on the front page too. Cards with
-// no reviews yet still show the five empty stars, never a made-up score.
+// NIKS Shade cards: the five stars under each price come from the same
+// reviews the product page collects, now stored on the backend (Google
+// Sheets "Reviews" tab) so a rating posted on any device shows up here for
+// everyone, not just in the poster's own browser. Cards with no reviews
+// yet still show the five empty stars, never a made-up score.
 (function () {
-  var KEY = 'niks_reviews_v1';
-
-  function read() {
-    try {
-      var data = JSON.parse(localStorage.getItem(KEY) || '{}');
-      return data && typeof data === 'object' ? data : {};
-    } catch (e) {
-      return {};
-    }
-  }
+  var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://niks-cosmetics.onrender.com';
 
   function slugOf(el) {
     var card = el.closest('.shade-card');
@@ -104,11 +98,7 @@
     return href.split('/').pop().replace(/\.html?$/i, '');
   }
 
-  function render(el) {
-    var list = read()[slugOf(el)];
-    var total = Array.isArray(list) ? list.length : 0;
-    var sum = total ? list.reduce(function (n, r) { return n + (Number(r.rating) || 0); }, 0) : 0;
-    var average = total ? sum / total : 0;
+  function paint(el, total, average) {
     var filled = Math.round(average);
     var stars = '';
     for (var i = 1; i <= 5; i++) stars += i <= filled ? '★' : '☆';
@@ -120,10 +110,29 @@
       : 'No reviews yet');
   }
 
-  function paintAll() { document.querySelectorAll('.shade-rating').forEach(render); }
+  function paintAll() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.shade-rating'));
+    if (!els.length) return;
+
+    var slugs = els.map(slugOf).filter(Boolean);
+    var unique = slugs.filter(function (s, i) { return slugs.indexOf(s) === i; });
+
+    fetch(API_BASE + '/api/reviews/summary?products=' + encodeURIComponent(unique.join(',')))
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var summary = (data && data.summary) || {};
+        els.forEach(function (el) {
+          var s = summary[slugOf(el)] || { count: 0, average: 0 };
+          paint(el, s.count, s.average);
+        });
+      })
+      .catch(function () {
+        // Leave cards hidden (their default state) if the request fails,
+        // rather than showing a stale or made-up rating.
+      });
+  }
 
   paintAll();
-  // Keep cards in step when a review is posted on another product page.
-  window.addEventListener('storage', function (e) { if (e.key === KEY) paintAll(); });
+  // Keep cards in step when a review is posted on this same page.
   document.addEventListener('niks:reviews-change', paintAll);
 })();
