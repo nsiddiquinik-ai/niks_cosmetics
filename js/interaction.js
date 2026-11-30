@@ -73,12 +73,64 @@
     // More slides than fit in the desktop row: the row scrolls sideways.
     gallery.classList.toggle('ing-many', slides.length > 3);
 
-    // No dots: the slides are scrolled directly. The wrapper is emptied so an
-    // older cached page cannot leave a stale indicator behind.
-    if (dots) dots.innerHTML = '';
+    // Rebuild the dots to match however many slides the admin has set right
+    // now (on mobile only — CSS hides this wrapper at desktop width, where
+    // every slide already sits side by side and a dot would be redundant).
+    if (dots) {
+      dots.innerHTML = slides.map((slide, i) => {
+        const label = slide.kind === 'video' ? 'Show video'
+          : slide.kind === 'slider' ? 'Show before and after'
+          : 'Show photo ' + (i + 1);
+        return '<button type="button" aria-label="' + esc(label) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"></button>';
+      }).join('');
+
+      Array.prototype.forEach.call(dots.querySelectorAll('button'), (btn, i) => {
+        btn.addEventListener('click', () => {
+          const panel = track.children[i];
+          if (panel) panel.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'smooth' });
+        });
+      });
+
+      bindDotSync(gallery);
+    }
 
     // The before/after widget needs (re)binding after the rebuild.
     if (window.NIKSLipSlider && typeof window.NIKSLipSlider.initAll === 'function') window.NIKSLipSlider.initAll(gallery);
+  }
+
+  // Keeps the active dot in sync with the swipe itself (no debounce lag),
+  // same live-tracking approach used for the mobile product-tab carousel.
+  // Bound once per viewport; re-reads the current track/dots each time it
+  // fires so it stays correct across rebuilds from reloadContent().
+  function bindDotSync(gallery) {
+    const viewport = gallery.querySelector('.ing-viewport');
+    if (!viewport || viewport.dataset.dotSyncBound) return;
+    viewport.dataset.dotSyncBound = '1';
+
+    let ticking = false;
+    let lastIndex = 0;
+    const sync = () => {
+      ticking = false;
+      const track = gallery.querySelector('.ing-track');
+      const buttons = gallery.querySelectorAll('.ing-dots button');
+      if (!track || !buttons.length) return;
+      const mid = viewport.scrollLeft + viewport.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDist = Infinity;
+      Array.prototype.forEach.call(track.children, (panel, i) => {
+        const dist = Math.abs((panel.offsetLeft + panel.offsetWidth / 2) - mid);
+        if (dist < closestDist) { closestDist = dist; closestIndex = i; }
+      });
+      if (closestIndex !== lastIndex) {
+        lastIndex = closestIndex;
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === closestIndex)));
+      }
+    };
+    viewport.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(sync);
+    }, { passive: true });
   }
 
   let loadId = 0;
