@@ -155,6 +155,8 @@ html[data-theme="dark"] .offers-dark h2{color:#ffffff}
 html[data-theme="dark"] .offers-sub{color:#ffffff}
 html[data-theme="dark"] .offers-empty{border-top-color:rgba(255,255,255,.3)}
 html[data-theme="dark"] .offers-empty p{color:#ffffff}
+html[data-theme="dark"] .offers-percentage{background:#b85c85 !important;color:#ffffff !important}
+html[data-theme="dark"] .offers-description{color:#ffffff}
 html[data-theme="dark"] .product-card,html[data-theme="dark"] .shade-card,html[data-theme="dark"] .contact-card{background:#7c3b52;color:#ffffff}
 @media(max-width:1100px) and (min-width:861px){.home-page .nav-wrap{padding-inline:20px;gap:12px}.home-page .main-nav{margin-right:0}.home-page .main-nav ul{gap:18px}.home-page .nav-actions{margin-left:6px}}
 @media(max-width:860px){
@@ -538,7 +540,9 @@ html[data-theme="dark"] footer h4{ color:#ffffff; }
 
 /* Blend the actual photo edges, rather than its taller contain box. */
 @media(max-width:860px){
- .home-page .campaign-hero .campaign-collection-image{position:absolute;top:50%;right:0;height:auto;transform:translateY(calc(-50% + 4px));-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 94%,transparent 100%)}
+ /* Fixed 1600×865 frame: any uploaded photo is cropped into the same shape, so
+    the feathered edges and the colour blend look identical whatever is uploaded. */
+ .home-page .campaign-hero .campaign-collection-image{position:absolute;top:50%;right:0;width:100%;height:auto;aspect-ratio:1600/865;object-fit:cover;object-position:right center;transform:translateY(calc(-50% + 4px));-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 5%,#000 94%,transparent 100%)}
 }
 
 /* Full-height light left side blending into the deeper pink product side. */

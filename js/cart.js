@@ -16,6 +16,75 @@
      null (or percent: 0) when the season ends. */
   var SEASONAL_OFFER = null; // e.g. { label: 'Festive Glow', percent: 15 }
 
+  /* Pulls the live seasonal offer (percentage + active dates) that the admin
+     dashboard saves for the home page offer band, so the cart switches on its
+     own: the seasonal percent applies automatically whenever that offer is
+     running (today is inside its from/to dates and a percentage is set), and
+     the cart falls back to the first-order 10% the rest of the time. */
+  var seasonalScript = document.currentScript;
+  var SEASONAL_ROOT = seasonalScript ? new URL('../', seasonalScript.src) : new URL('./', location.href);
+  var SEASONAL_API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com';
+
+  function fetchSeasonalJson(url, timeoutMs) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+    return fetch(url, { cache: 'no-store', signal: ctrl.signal })
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('bad status')); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function seasonalToday() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1).padStart(2, '0');
+    var day = String(now.getDate()).padStart(2, '0');
+    return now.getFullYear() + '-' + month + '-' + day;
+  }
+
+  function applySeasonalOfferData(data) {
+    if (!data) return;
+    var percent = Number(String(data.percentage || '').replace(/[^0-9.]/g, '')) || 0;
+    var date = seasonalToday();
+    var active = percent > 0
+      && (!data.from || date >= data.from)
+      && (!data.to || date <= data.to);
+    window.niksSetSeasonalOffer(active ? { label: data.title || 'Seasonal offer', percent: percent } : null);
+  }
+
+  fetchSeasonalJson(SEASONAL_API_BASE + '/api/seasonal', 2500)
+    .catch(function () { return fetchSeasonalJson(new URL('data/seasonal.json', SEASONAL_ROOT).href, 4000); })
+    .then(applySeasonalOfferData)
+    .catch(function () { /* keep the default first-order offer */ });
+
+  /* Cart lines are a snapshot taken when "Add to Cart" was clicked, so a
+     product deleted (or renamed away) in the admin catalog would otherwise
+     sit in everyone's existing cart forever. Drop any cart line whose
+     product no longer exists in the live catalog. */
+  var CATALOG_ROOT = seasonalScript ? new URL('../', seasonalScript.src) : new URL('./', location.href);
+
+  function pruneRemovedProducts(data) {
+    var products = (data && Array.isArray(data.products)) ? data.products : null;
+    if (!products) return; // couldn't load the catalog — leave the cart alone
+    var slugs = {};
+    products.forEach(function (p) { if (p && p.slug) slugs[p.slug] = true; });
+    var items = readItems();
+    var kept = items.filter(function (item) { return slugs[item.id]; });
+    if (kept.length !== items.length) {
+      saveItems(kept);
+      renderPage();
+      renderCheckout();
+    }
+  }
+
+  fetchSeasonalJson(SEASONAL_API_BASE + '/api/catalog', 2500)
+    .catch(function () { return fetchSeasonalJson(new URL('data/catalog.json', CATALOG_ROOT).href, 4000); })
+    .then(pruneRemovedProducts)
+    .catch(function () { /* couldn't check — leave the cart as is */ });
+
+  // Cart records keep source copy so switching language never persists a translation.
+  function sourceText(el) { return window.niksI18n ? window.niksI18n.sourceText(el) : (el ? el.textContent : ''); }
+
   /* ---------- storage ---------- */
 
   function readItems() {
@@ -127,13 +196,13 @@
     var nameEl = info.querySelector('h3');
     var priceEl = info.querySelector('.shade-price');
     var typeEl = info.querySelector('.shade-type');
-    var name = (info.dataset.name || (nameEl && nameEl.textContent) || 'Shade').trim();
+    var name = (info.dataset.name || (nameEl && sourceText(nameEl)) || 'Shade').trim();
     var price = info.dataset.price ? num(info.dataset.price) : num(priceEl && priceEl.textContent);
     return {
       id: slugFrom(href) || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name: name,
       price: price,
-      meta: (typeEl && typeEl.textContent.trim()) || '',
+      meta: (typeEl && sourceText(typeEl).trim()) || '',
       image: absolute(img && (img.currentSrc || img.getAttribute('src'))),
       href: absolute(href)
     };
@@ -145,21 +214,25 @@
     var typeEl = col.querySelector('.shade-type');
     var img = document.querySelector('.pdp-gallery-col .hue-slide img') ||
               document.querySelector('.pdp-gallery-col img');
-    var name = ((nameEl && nameEl.textContent) || 'Product').trim();
+    var name = ((nameEl && sourceText(nameEl)) || 'Product').trim();
     var meta = [];
-    if (typeEl) meta.push(typeEl.textContent.trim());
+    if (typeEl) meta.push(sourceText(typeEl).trim());
     var file = location.pathname.split('/').pop() || 'product.html';
+    // Products that live on the shared products/product.html page carry their
+    // identity in ?slug=..., so keep it in the cart id and the link.
+    var querySlug = new URLSearchParams(location.search).get('slug');
     return {
-      id: slugFrom(location.pathname) || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      id: querySlug || slugFrom(location.pathname) || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name: name,
       price: num(priceEl && priceEl.textContent),
       meta: meta.join(' \u00B7 '),
       image: absolute(img && (img.currentSrc || img.getAttribute('src'))),
-      href: absolute(file)
+      href: absolute(file + (querySlug ? '?slug=' + encodeURIComponent(querySlug) : ''))
     };
   }
 
-  function addToCart(product, qty) {
+  function addToCart(product, qty, opts) {
+    opts = opts || {};
     qty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
     var items = readItems();
     var found = null;
@@ -177,8 +250,52 @@
       qty: qty
     });
     saveItems(items);
-    toast(product.name + ' added to cart');
+    if (!opts.silent) toast(product.name + ' added to cart');
     return items;
+  }
+
+  /* Flies a small copy of the product photo from the button that was clicked
+     up to the cart icon in the header, then gives the cart icon a little
+     pulse — replaces the old plain "added to cart" toast for this click. */
+  function flyToCart(sourceEl, imageSrc) {
+    var cartIcon = document.querySelector('.cart-icon');
+    if (!cartIcon || !sourceEl || !sourceEl.getBoundingClientRect) return;
+    var startRect = sourceEl.getBoundingClientRect();
+    var endRect = cartIcon.getBoundingClientRect();
+    if (!startRect.width && !startRect.height) return;
+
+    var size = 44;
+    var flier = document.createElement('div');
+    flier.className = 'fly-to-cart';
+    flier.style.width = size + 'px';
+    flier.style.height = size + 'px';
+    flier.style.left = (startRect.left + startRect.width / 2 - size / 2) + 'px';
+    flier.style.top = (startRect.top + startRect.height / 2 - size / 2) + 'px';
+    if (imageSrc) {
+      var img = document.createElement('img');
+      img.src = imageSrc;
+      img.alt = '';
+      flier.appendChild(img);
+    }
+    document.body.appendChild(flier);
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+        var dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+        flier.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.15)';
+        flier.style.opacity = '0.3';
+      });
+    });
+
+    var done = function () {
+      flier.removeEventListener('transitionend', done);
+      if (flier.parentNode) flier.parentNode.removeChild(flier);
+      cartIcon.classList.add('cart-bump');
+      setTimeout(function () { cartIcon.classList.remove('cart-bump'); }, 320);
+    };
+    flier.addEventListener('transitionend', done);
+    setTimeout(done, 900); // safety net if transitionend never fires
   }
 
   function setQty(id, qty) {
@@ -231,10 +348,13 @@
           var qtyEl = pdpCol.querySelector('.pdp-qty-value');
           qty = parseInt(qtyEl && qtyEl.textContent, 10) || 1;
         }
-        addToCart(product, qty);
-        if (btn.classList.contains('shade-buy-btn')) {
+        var isBuy = btn.classList.contains('shade-buy-btn');
+        addToCart(product, qty, { silent: true });
+        if (isBuy) {
           event.preventDefault();
           location.href = cartUrl();
+        } else {
+          flyToCart(btn, product.image);
         }
       });
     });
@@ -489,19 +609,97 @@
     });
   }
 
+  var ORDER_KEY = "niks_pending_order";
+
+  function saveOrder(order) {
+    try { localStorage.setItem(ORDER_KEY, JSON.stringify(order)); } catch (e) {}
+  }
+
+  function readOrder() {
+    try {
+      var raw = localStorage.getItem(ORDER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  var discountCheckTimer = null;
+
+  function applyRemoteDiscount(root, subtotal, mobile) {
+    if (!mobile || mobile.length !== 10) return;
+    clearTimeout(discountCheckTimer);
+    discountCheckTimer = setTimeout(function () {
+      var url = SEASONAL_API_BASE + '/api/orders/discount?mobile=' + encodeURIComponent(mobile) + '&subtotal=' + subtotal;
+      fetchSeasonalJson(url, 3000).then(function (data) {
+        var discountRow = root.querySelector('#checkout-discount-row');
+        var labelEl = root.querySelector('#checkout-discount-label');
+        var amountEl = root.querySelector('#checkout-discount');
+        var totalEl = root.querySelector('#checkout-total');
+        var shipping = shippingFor(subtotal);
+        if (data.percent > 0) {
+          if (discountRow) discountRow.hidden = false;
+          if (labelEl) labelEl.textContent = data.label + ' (' + data.percent + '% off)';
+          if (amountEl) amountEl.textContent = '−' + money(data.discountAmount);
+        } else if (discountRow) {
+          discountRow.hidden = true;
+        }
+        if (totalEl) totalEl.textContent = money(Math.max(0, subtotal - (data.discountAmount || 0)) + shipping);
+      }).catch(function () { /* keep the optimistic client-side estimate on failure */ });
+    }, 400);
+  }
+
   function bindCheckout() {
     var form = document.querySelector('#checkout-form');
     if (!form) return;
     fillForm(form, readAddress());
+
+    var mobileInput = form.querySelector('[name="mobile"]');
+    if (mobileInput) {
+      var checkoutRoot = document.querySelector('[data-checkout-page]');
+      var runCheck = function () {
+        applyRemoteDiscount(checkoutRoot, subtotalOf(readItems()), String(mobileInput.value || '').trim());
+      };
+      mobileInput.addEventListener('input', runCheck);
+      if (mobileInput.value) runCheck();
+    }
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (!readItems().length) {
+      var items = readItems();
+      if (!items.length) {
         toast('Your cart is empty. Add a shade before checking out.');
         return;
       }
       if (!form.reportValidity()) return;
-      saveAddress(addressFromForm(form));
-      location.href = 'payment.html';
+
+      var address = addressFromForm(form);
+      saveAddress(address);
+
+      var submitBtn = form.querySelector('.cart-checkout');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Placing order…'; }
+
+      var payload = Object.assign({
+        items: items.map(function (it) { return { id: it.id, qty: it.qty }; })
+      }, address);
+
+      fetch(SEASONAL_API_BASE + '/api/orders/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (result) {
+          if (!result.ok) {
+            toast(result.data && result.data.error ? result.data.error : 'Could not place order. Please try again.');
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Continue to pay'; }
+            return;
+          }
+          saveOrder(result.data);
+          location.href = 'payment.html';
+        })
+        .catch(function () {
+          toast('Could not reach the server. Please check your connection and try again.');
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Continue to pay'; }
+        });
     });
   }
 
@@ -528,6 +726,115 @@
 
     var mobileEl = root.querySelector('#payment-mobile');
     if (mobileEl) mobileEl.textContent = address.mobile ? 'Mobile: ' + address.mobile : '';
+
+    var order = readOrder();
+    var payBtn = root.querySelector('.cart-checkout');
+    if (!payBtn) return;
+
+    if (!order) {
+      // No order on file yet (e.g. user navigated here directly) — send them
+      // back through checkout so one gets created.
+      location.replace('checkout.html');
+      return;
+    }
+
+    /* Paint the order summary from the real order the backend already
+       priced and saved (subtotal/discount/shipping/total) — never recompute
+       it client-side here. The checkout page's optimistic discountFor()
+       estimate is only for before the order exists; once it exists, this is
+       the authoritative source (it's what the sheet and the charge match). */
+    (function renderPaymentSummary() {
+      var qty = (order.items || []).reduce(function (n, it) { return n + (Number(it.qty) || 0); }, 0);
+      function setText(sel, text) {
+        var el = root.querySelector(sel);
+        if (el) el.textContent = text;
+      }
+      setText('#checkout-count', qty
+        ? qty + (qty === 1 ? ' item in your cart' : ' items in your cart')
+        : '');
+      setText('#checkout-subtotal', money(order.subtotal));
+      var discountRow = root.querySelector('#checkout-discount-row');
+      var hasDiscount = Number(order.discountAmount) > 0;
+      if (discountRow) discountRow.hidden = !hasDiscount;
+      if (hasDiscount) {
+        var label = (order.discountLabel || 'Discount') + ' (' + (order.discountPercent || 0) + '% off)';
+        setText('#checkout-discount-label', label);
+        setText('#checkout-discount', '−' + money(order.discountAmount));
+      }
+      setText('#checkout-shipping', order.shipping ? money(order.shipping) : 'Free');
+      setText('#checkout-total', money(order.totalAmount));
+    })();
+
+    payBtn.disabled = false;
+    payBtn.removeAttribute('aria-disabled');
+    payBtn.classList.remove('razorpay-soon');
+
+    if (!order.razorpayConfigured) {
+      payBtn.textContent = 'Razorpay — coming soon';
+      payBtn.disabled = true;
+      payBtn.setAttribute('aria-disabled', 'true');
+      return;
+    }
+
+    payBtn.textContent = 'Pay ' + money(order.totalAmount);
+    payBtn.onclick = function () {
+      payBtn.disabled = true;
+      payBtn.textContent = 'Opening payment…';
+
+      if (typeof Razorpay === 'undefined') {
+        toast('Payment could not load. Please refresh and try again.');
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay ' + money(order.totalAmount);
+        return;
+      }
+
+      var rzp = new Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'NikS Cosmetics',
+        description: 'Order payment',
+        order_id: order.razorpayOrderId,
+        prefill: {
+          name: address.name,
+          contact: address.mobile
+        },
+        theme: { color: '#b85c85' },
+        handler: function (response) {
+          fetch(SEASONAL_API_BASE + '/api/orders/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              orderId: order.orderId,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature
+            })
+          })
+            .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+            .then(function (result) {
+              if (!result.ok) {
+                toast('Payment succeeded but could not be confirmed. Please contact us with your payment ID.');
+                return;
+              }
+              saveItems([]);
+              try { localStorage.removeItem(ORDER_KEY); } catch (e) {}
+              toast('Order placed! Thank you for shopping with NikS Cosmetics.');
+              location.href = 'index.html';
+            })
+            .catch(function () {
+              toast('Payment succeeded but could not be confirmed. Please contact us with your payment ID.');
+            });
+        },
+        modal: {
+          ondismiss: function () {
+            payBtn.disabled = false;
+            payBtn.textContent = 'Pay ' + money(order.totalAmount);
+          }
+        }
+      });
+      rzp.open();
+    };
   }
 
   function boot() {

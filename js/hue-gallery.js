@@ -1,4 +1,7 @@
-document.querySelectorAll('.hue-gallery').forEach(gallery => {
+function initHueGallery(gallery) {
+  if (!gallery || gallery.dataset.galleryBound) return;
+  gallery.dataset.galleryBound = '1';
+
   const viewport = gallery.querySelector('.hue-viewport');
   const track = gallery.querySelector('.hue-track');
   const slides = [...gallery.querySelectorAll('.hue-slide')];
@@ -10,6 +13,7 @@ document.querySelectorAll('.hue-gallery').forEach(gallery => {
   const navPrev = gallery.querySelector('.hue-nav-prev');
   const navNext = gallery.querySelector('.hue-nav-next');
   function show(next) {
+    if (!slides.length) return;
     index = Math.max(0, Math.min(slides.length - 1, next));
     track.style.transform = `translateX(${-index * 100}%)`;
     slides.forEach((slide, i) => {
@@ -19,9 +23,10 @@ document.querySelectorAll('.hue-gallery').forEach(gallery => {
     });
     // Landing on the video's own slide (by swipe, dot, arrow, or keyboard)
     // starts it playing right away, from the beginning.
-    if (slides[index].contains(video)) {
-      video.currentTime = 0;
-      video.play().catch(() => {});
+    const activeVideo = slides[index].querySelector('video');
+    if (activeVideo) {
+      activeVideo.currentTime = 0;
+      activeVideo.play().catch(() => {});
     }
     dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
     // No "previous" arrow on the first photo, no "next" arrow on the last.
@@ -39,9 +44,7 @@ document.querySelectorAll('.hue-gallery').forEach(gallery => {
     }
   });
   viewport.addEventListener('dragstart', event => event.preventDefault());
-  // There's no longer any interactive element inside the viewport itself
-  // (no native video controls, no play button) — every slide, video
-  // included, swipes and taps exactly the same way.
+  // Every slide, video included, swipes and taps exactly the same way.
   viewport.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     suppressClick = false;
@@ -73,9 +76,7 @@ document.querySelectorAll('.hue-gallery').forEach(gallery => {
   });
   viewport.addEventListener('click', event => {
     if (suppressClick) { event.preventDefault(); event.stopPropagation(); suppressClick = false; return; }
-    // A plain tap/click (not a drag), landing on any of this gallery's
-    // slides — the video included — opens this product's own page,
-    // whichever slide happens to be showing.
+    // A plain tap/click (not a drag) opens this product's own page.
     if (event.target.closest('button')) return;
     if (gallery.dataset.productHref) window.location.href = gallery.dataset.productHref;
   }, true);
@@ -85,8 +86,15 @@ document.querySelectorAll('.hue-gallery').forEach(gallery => {
   viewport.addEventListener('pointerleave', event => { if (!viewport.hasPointerCapture(event.pointerId)) cancel(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) gallery.querySelector('video').pause();
+      if (entries[0].isIntersecting) return;
+      const v = gallery.querySelector('video');
+      if (v) v.pause();
     }).observe(viewport);
   }
   show(0);
-});
+}
+
+document.querySelectorAll('.hue-gallery').forEach(initHueGallery);
+// Pages that rebuild their gallery from the saved catalog call this again on
+// the freshly built element.
+window.initHueGallery = initHueGallery;

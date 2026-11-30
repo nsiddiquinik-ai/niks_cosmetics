@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Localization regression checks</title>
+<select class="language-select"><option value="en">English</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select>
+<select class="mobile-language-select"><option value="en">English</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select>
+<span class="language-code">EN</span>
+<p id="copy">Continue shopping</p>
+<p id="dynamic"></p>
+<button id="control" aria-label="Close">Close</button>
+<textarea placeholder="Your review">My original review</textarea>
+<input value="My address" placeholder="Email address">
+<h2 data-i18n-html="brand_title">The Journey Behind <em>Our Brand</em></h2>
+<p translate="no">Continue shopping</p>
+<pre id="results" translate="no">Running…</pre>
+<script src="../js/translations.js"></script>
+<script src="../js/localization.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const saved = localStorage.getItem('niks_language');
+  const results = document.getElementById('results');
+  const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+  let passed = 0;
+  function check(condition, message) { if (!condition) throw new Error(message); passed++; }
+  try {
+    for (const code of ['ta','te','hi','bn','mr']) {
+      const dict = NiksTranslations.languages[code];
+      document.querySelector('.language-select').value = code;
+      document.querySelector('.language-select').dispatchEvent(new Event('change',{bubbles:true}));
+      check(document.documentElement.lang === code, code+' document language');
+      check(document.querySelector('.mobile-language-select').value === code, code+' mobile sync');
+      check(document.getElementById('copy').textContent === dict['Continue shopping'],code+' translation');
+      check(document.getElementById('control').getAttribute('aria-label') === dict.Close,code+' accessible label');
+      check(document.querySelector('textarea').placeholder === dict['Your review'],code+' textarea placeholder');
+      check(document.querySelector('textarea').value === 'My original review',code+' user review unchanged');
+      check(document.querySelector('input').value === 'My address',code+' user input unchanged');
+      check(document.querySelector('[translate="no"]').textContent === 'Continue shopping',code+' excluded content');
+      check(document.querySelector('h2').innerHTML === NiksTranslations.richText.brand_title[code],code+' rich heading');
+      check(niksI18n.sourceText(document.getElementById('copy')) === 'Continue shopping',code+' original copy');
+      document.getElementById('dynamic').textContent = 'Lip gloss';
+      await tick();
+      check(document.getElementById('dynamic').textContent === dict['Lip gloss'],code+' delayed source update');
+      document.getElementById('dynamic').innerHTML = '<span>Shipping</span>';
+      await tick();
+      check(document.getElementById('dynamic').textContent === dict.Shipping,code+' inserted content');
+      const amount = niksI18n.translate('Add ₹750 more for free shipping.');
+      check(amount.includes('₹750') && !amount.includes('more for free shipping'),code+' amount interpolation');
+      for (const template of NiksTranslations.templates) {
+        const slots = value => (value.match(/\{\d\}/g)||[]).sort().join(',');
+        check(slots(template) === slots(dict[template]),code+' template '+template);
+      }
+      niksI18n.setLanguage('en',false);
+      check(document.getElementById('copy').textContent === 'Continue shopping',code+' English restore');
+      check(document.getElementById('dynamic').textContent === 'Shipping',code+' updated English restore');
+      check(document.querySelector('h2').innerHTML === 'The Journey Behind <em>Our Brand</em>',code+' original rich markup restore');
+    }
+    document.querySelector('.mobile-language-select').value = 'hi';
+    document.querySelector('.mobile-language-select').dispatchEvent(new Event('change',{bubbles:true}));
+    check(document.querySelector('.language-select').value === 'hi','mobile to desktop sync');
+    document.querySelector('h2').innerHTML = 'Handmade <em>Beauty</em>';
+    await tick();
+    niksI18n.setLanguage('en',false);
+    check(document.querySelector('h2').textContent === 'Handmade Beauty','changed admin copy preserved');
+    niksI18n.setLanguage('invalid',false);
+    check(document.documentElement.lang === 'en','invalid language fallback');
+    results.textContent = 'PASS: '+passed+' localization regression checks';
+  } catch (error) { results.textContent = 'FAIL after '+passed+' checks: '+error.message; }
+  finally {
+    if (saved === null) localStorage.removeItem('niks_language'); else localStorage.setItem('niks_language',saved);
+  }
+});
+</script>

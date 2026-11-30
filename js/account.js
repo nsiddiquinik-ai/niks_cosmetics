@@ -231,7 +231,7 @@
   function busy(button, isBusy, label) {
     if (!button) return;
     if (isBusy) {
-      button.dataset.label = button.textContent;
+      button.dataset.label = window.niksI18n ? window.niksI18n.sourceText(button) : button.textContent;
       button.textContent = label;
       button.disabled = true;
     } else {

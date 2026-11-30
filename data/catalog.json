@@ -1,0 +1,1095 @@
+{
+  "updatedAt": "2026-11-29T16:09:37.477Z",
+  "heading": {
+    "topic": "Your Lips Called. NikS Answered.",
+    "subtitle": "Explore our lip collection, choose your favourites and make every swipe count."
+  },
+  "shipping": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+  "products": [
+    {
+      "slug": "hello-pink",
+      "type": "Lip, cheek & eye tint",
+      "name": "Hello Pink",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A fresh, vibrant rosy pink that gives your lips a naturally flushed look. Perfect for adding a soft pop of pink to your cheeks and a youthful, fresh-faced glow to your everyday makeup.",
+      "page": "products/hello-pink.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-hellopink-no-captions.png",
+          "alt": "NIKS Hello Pink lip, cheek and eye tint in an open glass jar with a pink swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/hellopink-tint-box.jpg",
+          "alt": "NIKS Hello Pink tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/hellopink-tint-girl.jpg",
+          "alt": "Model wearing NIKS Hello Pink tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/hellopink-tint-video.mp4?v=silent1",
+          "poster": "assets/hellopink-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Bride-to-be",
+          "price": 249,
+          "image": "assets/niks-bridetobe-natural.png",
+          "href": "products/bride-to-be.html"
+        },
+        {
+          "name": "Sunsettt",
+          "price": 249,
+          "image": "assets/niks-sunsettt-natural.png",
+          "href": "products/sunsettt.html"
+        },
+        {
+          "name": "Candid Bliss",
+          "price": 249,
+          "image": "assets/niks-candidbliss-natural.png",
+          "href": "products/candid-bliss.html"
+        },
+        {
+          "name": "Hot Girl",
+          "price": 249,
+          "image": "assets/niks-hotgirl-natural.png",
+          "href": "products/hot-girl.html"
+        },
+        {
+          "name": "Orchids",
+          "price": 249,
+          "image": "assets/niks-orchids-natural.png",
+          "href": "products/orchids.html"
+        },
+        {
+          "name": "Miss Bride",
+          "price": 249,
+          "image": "assets/niks-miss-bride-natural.png",
+          "href": "products/miss-bride.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "bride-to-be",
+      "type": "Lip, cheek & eye tint",
+      "name": "Bride-to-be",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A rich berry-rose pink with a beautiful depth of colour. It adds a sophisticated rosy tint to the lips and a naturally flushed finish to the cheeks, perfect for when you want a little more colour.",
+      "page": "products/bride-to-be.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-bridetobe-natural.png",
+          "alt": "NIKS Bride-to-be lip, cheek and eye tint in an open glass jar with a rosy mauve swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/bridetobe-tint-box.jpg",
+          "alt": "NIKS Bride-to-be tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/bridetobe-tint-girl.jpg",
+          "alt": "Model wearing NIKS Bride-to-be tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/bridetobe-tint-video.mp4?v=silent1",
+          "poster": "assets/bridetobe-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Hello Pink",
+          "price": 249,
+          "image": "assets/niks-hellopink-no-captions.png",
+          "href": "products/hello-pink.html"
+        },
+        {
+          "name": "Sunsettt",
+          "price": 249,
+          "image": "assets/niks-sunsettt-natural.png",
+          "href": "products/sunsettt.html"
+        },
+        {
+          "name": "Candid Bliss",
+          "price": 249,
+          "image": "assets/niks-candidbliss-natural.png",
+          "href": "products/candid-bliss.html"
+        },
+        {
+          "name": "Hot Girl",
+          "price": 249,
+          "image": "assets/niks-hotgirl-natural.png",
+          "href": "products/hot-girl.html"
+        },
+        {
+          "name": "Orchids",
+          "price": 249,
+          "image": "assets/niks-orchids-natural.png",
+          "href": "products/orchids.html"
+        },
+        {
+          "name": "Miss Bride",
+          "price": 249,
+          "image": "assets/niks-miss-bride-natural.png",
+          "href": "products/miss-bride.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "sunsettt",
+      "type": "Lip, cheek & eye tint",
+      "name": "Sunsettt",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A warm peachy-orange shade inspired by golden-hour sunsets. It gives your lips a soft sun-kissed warmth and adds a fresh, peachy flush to your cheeks.",
+      "page": "products/sunsettt.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-sunsettt-natural.png",
+          "alt": "NIKS Sunsettt lip, cheek and eye tint in an open glass jar with a coral swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/sunsettt-tint-box.jpg",
+          "alt": "NIKS Sunsettt tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/sunsettt-tint-girl.jpg",
+          "alt": "Model wearing NIKS Sunsettt tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/sunsettt-tint-video.mp4?v=silent1",
+          "poster": "assets/sunsettt-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Hello Pink",
+          "price": 249,
+          "image": "assets/niks-hellopink-no-captions.png",
+          "href": "products/hello-pink.html"
+        },
+        {
+          "name": "Bride-to-be",
+          "price": 249,
+          "image": "assets/niks-bridetobe-natural.png",
+          "href": "products/bride-to-be.html"
+        },
+        {
+          "name": "Candid Bliss",
+          "price": 249,
+          "image": "assets/niks-candidbliss-natural.png",
+          "href": "products/candid-bliss.html"
+        },
+        {
+          "name": "Hot Girl",
+          "price": 249,
+          "image": "assets/niks-hotgirl-natural.png",
+          "href": "products/hot-girl.html"
+        },
+        {
+          "name": "Orchids",
+          "price": 249,
+          "image": "assets/niks-orchids-natural.png",
+          "href": "products/orchids.html"
+        },
+        {
+          "name": "Miss Bride",
+          "price": 249,
+          "image": "assets/niks-miss-bride-natural.png",
+          "href": "products/miss-bride.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "candid-bliss",
+      "type": "Lip, cheek & eye tint",
+      "name": "Candid Bliss",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A beautiful warm caramel-brown nude that adds subtle warmth without looking too bold. Ideal for understated everyday makeup, giving your lips a polished nude look and your cheeks a soft, warm finish.",
+      "page": "products/candid-bliss.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-candidbliss-natural.png",
+          "alt": "NIKS Candid Bliss lip, cheek and eye tint in an open glass jar with a brown swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/candidbliss-tint-box.jpg",
+          "alt": "NIKS Candid Bliss tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/candidbliss-tint-girl.jpg",
+          "alt": "Model wearing NIKS Candid Bliss tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/candidbliss-tint-video.mp4?v=silent1",
+          "poster": "assets/candidbliss-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Hello Pink",
+          "price": 249,
+          "image": "assets/niks-hellopink-no-captions.png",
+          "href": "products/hello-pink.html"
+        },
+        {
+          "name": "Bride-to-be",
+          "price": 249,
+          "image": "assets/niks-bridetobe-natural.png",
+          "href": "products/bride-to-be.html"
+        },
+        {
+          "name": "Sunsettt",
+          "price": 249,
+          "image": "assets/niks-sunsettt-natural.png",
+          "href": "products/sunsettt.html"
+        },
+        {
+          "name": "Hot Girl",
+          "price": 249,
+          "image": "assets/niks-hotgirl-natural.png",
+          "href": "products/hot-girl.html"
+        },
+        {
+          "name": "Orchids",
+          "price": 249,
+          "image": "assets/niks-orchids-natural.png",
+          "href": "products/orchids.html"
+        },
+        {
+          "name": "Miss Bride",
+          "price": 249,
+          "image": "assets/niks-miss-bride-natural.png",
+          "href": "products/miss-bride.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "hot-girl",
+      "type": "Lip, cheek & eye tint",
+      "name": "Hot Girl",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A bold, vibrant raspberry-pink shade that instantly makes a statement. It brings a lively pop of colour to your lips and a gorgeous rosy flush to your cheeks, perfect for days when subtle isn’t the mood.",
+      "page": "products/hot-girl.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-hotgirl-natural.png",
+          "alt": "NIKS Hot Girl lip, cheek and eye tint in an open glass jar with a berry swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/hotgirl-tint-box.jpg",
+          "alt": "NIKS Hot Girl tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/hotgirl-tint-girl.jpg",
+          "alt": "Model wearing NIKS Hot Girl tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/hotgirl-tint-video.mp4?v=silent1",
+          "poster": "assets/hotgirl-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Hello Pink",
+          "price": 249,
+          "image": "assets/niks-hellopink-no-captions.png",
+          "href": "products/hello-pink.html"
+        },
+        {
+          "name": "Bride-to-be",
+          "price": 249,
+          "image": "assets/niks-bridetobe-natural.png",
+          "href": "products/bride-to-be.html"
+        },
+        {
+          "name": "Sunsettt",
+          "price": 249,
+          "image": "assets/niks-sunsettt-natural.png",
+          "href": "products/sunsettt.html"
+        },
+        {
+          "name": "Candid Bliss",
+          "price": 249,
+          "image": "assets/niks-candidbliss-natural.png",
+          "href": "products/candid-bliss.html"
+        },
+        {
+          "name": "Orchids",
+          "price": 249,
+          "image": "assets/niks-orchids-natural.png",
+          "href": "products/orchids.html"
+        },
+        {
+          "name": "Miss Bride",
+          "price": 249,
+          "image": "assets/niks-miss-bride-natural.png",
+          "href": "products/miss-bride.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "orchids",
+      "type": "Lip, cheek & eye tint",
+      "name": "Orchids",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A unique muted orchid-pink with soft mauve undertones. It gives your lips a delicate rosy-mauve appearance and adds a subtle, romantic flush to your cheeks.",
+      "page": "products/orchids.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-orchids-natural.png",
+          "alt": "NIKS Orchids lip, cheek and eye tint in an open glass jar with a purple swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/orchids-tint-box.jpg",
+          "alt": "NIKS Orchids tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/orchids-tint-girl.jpg",
+          "alt": "Model wearing NIKS Orchids tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/orchids-tint-video.mp4?v=silent1",
+          "poster": "assets/orchids-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Hello Pink",
+          "price": 249,
+          "image": "assets/niks-hellopink-no-captions.png",
+          "href": "products/hello-pink.html"
+        },
+        {
+          "name": "Bride-to-be",
+          "price": 249,
+          "image": "assets/niks-bridetobe-natural.png",
+          "href": "products/bride-to-be.html"
+        },
+        {
+          "name": "Sunsettt",
+          "price": 249,
+          "image": "assets/niks-sunsettt-natural.png",
+          "href": "products/sunsettt.html"
+        },
+        {
+          "name": "Candid Bliss",
+          "price": 249,
+          "image": "assets/niks-candidbliss-natural.png",
+          "href": "products/candid-bliss.html"
+        },
+        {
+          "name": "Hot Girl",
+          "price": 249,
+          "image": "assets/niks-hotgirl-natural.png",
+          "href": "products/hot-girl.html"
+        },
+        {
+          "name": "Miss Bride",
+          "price": 249,
+          "image": "assets/niks-miss-bride-natural.png",
+          "href": "products/miss-bride.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "miss-bride",
+      "type": "Lip, cheek & eye tint",
+      "name": "Miss Bride",
+      "size": "4.2 g",
+      "price": 249,
+      "description": "A deep wine-red shade with rich burgundy tones for those who love statement colours. It creates beautifully defined, bold-looking lips and a deeper, dramatic flush on the cheeks.",
+      "page": "products/miss-bride.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-miss-bride-natural.png",
+          "alt": "NIKS Miss Bride lip, cheek and eye tint in an open glass jar with a maroon swatch"
+        },
+        {
+          "type": "image",
+          "src": "assets/missbride-tint-box.jpg",
+          "alt": "NIKS Miss Bride tint box and jar packaging"
+        },
+        {
+          "type": "image",
+          "src": "assets/missbride-tint-girl.jpg",
+          "alt": "Model wearing NIKS Miss Bride tint on lips, cheeks and eyelids"
+        },
+        {
+          "type": "video",
+          "src": "assets/missbride-tint-video.mp4?v=silent1",
+          "poster": "assets/missbride-tint-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/niks-tint-shades-swatches.jpg?v=4",
+          "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "3-in-1 use for lips, cheeks and eyes",
+        "Buttery-smooth, blendable texture",
+        "Natural and glowy finish",
+        "Lightweight and comfortable",
+        "Easy to apply and blend",
+        "Handmade in small batches",
+        "Made with thoughtfully sourced ingredients"
+      ],
+      "howToUse": "Apply a small amount to lips, cheeks or eyelids. Blend gently with fingertips and build colour as desired.",
+      "cautions": "For external use only. Avoid direct eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Hello Pink",
+          "price": 249,
+          "image": "assets/niks-hellopink-no-captions.png",
+          "href": "products/hello-pink.html"
+        },
+        {
+          "name": "Bride-to-be",
+          "price": 249,
+          "image": "assets/niks-bridetobe-natural.png",
+          "href": "products/bride-to-be.html"
+        },
+        {
+          "name": "Sunsettt",
+          "price": 249,
+          "image": "assets/niks-sunsettt-natural.png",
+          "href": "products/sunsettt.html"
+        },
+        {
+          "name": "Candid Bliss",
+          "price": 249,
+          "image": "assets/niks-candidbliss-natural.png",
+          "href": "products/candid-bliss.html"
+        },
+        {
+          "name": "Hot Girl",
+          "price": 249,
+          "image": "assets/niks-hotgirl-natural.png",
+          "href": "products/hot-girl.html"
+        },
+        {
+          "name": "Orchids",
+          "price": 249,
+          "image": "assets/niks-orchids-natural.png",
+          "href": "products/orchids.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "frose",
+      "type": "Lip gloss",
+      "name": "Frosé",
+      "size": "3 ml",
+      "price": 149,
+      "description": "A bright, juicy pink gloss that gives your lips a fresh, youthful look with a beautiful glass-like shine.",
+      "page": "products/frose.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-frose.jpg",
+          "alt": "Frosé lip gloss product"
+        },
+        {
+          "type": "image",
+          "src": "assets/frose-lips.jpg",
+          "alt": "Frosé lip gloss before and after on lips"
+        },
+        {
+          "type": "video",
+          "src": "assets/frose-demo.mp4?v=silent1",
+          "poster": "assets/frose-video-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/frose-hand.jpg?v=2",
+          "alt": "Lip gloss hand swatches, including Frosé"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "High-shine, glossy finish",
+        "Smooth and comfortable texture",
+        "Helps keep lips soft and hydrated",
+        "Lightweight and easy to apply",
+        "Perfect for everyday wear",
+        "Handmade in small batches"
+      ],
+      "howToUse": "Apply directly to lips. Wear alone or layer over your favourite lip tint.",
+      "cautions": "For external use only. Avoid eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Rosé",
+          "price": 149,
+          "image": "assets/niks-rose.jpg?v=2",
+          "href": "products/rose.html"
+        },
+        {
+          "name": "Hué",
+          "price": 149,
+          "image": "assets/niks-hue.jpg?v=2",
+          "href": "products/hue.html"
+        },
+        {
+          "name": "Café",
+          "price": 149,
+          "image": "assets/niks-cafe.jpg?v=2",
+          "href": "products/cafe.html"
+        },
+        {
+          "name": "Créamicle",
+          "price": 149,
+          "image": "assets/niks-creamicle.jpg",
+          "href": "products/creamicle.html"
+        },
+        {
+          "name": "Glush",
+          "price": 149,
+          "image": "assets/niks-glush.jpg",
+          "href": "products/glush.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "glush",
+      "type": "Lip gloss",
+      "name": "Glush",
+      "size": "3 ml",
+      "price": 149,
+      "description": "A juicy berry-pink gloss that adds a vibrant flush of colour and a gorgeous glossy finish to your lips.",
+      "page": "products/glush.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-glush.jpg",
+          "alt": "Glush lip gloss product"
+        },
+        {
+          "type": "image",
+          "src": "assets/glush-lips.jpg",
+          "alt": "Glush lip gloss before and after on lips"
+        },
+        {
+          "type": "video",
+          "src": "assets/glush-demo.mp4?v=silent1",
+          "poster": "assets/glush-video-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/glush-hand.jpg?v=2",
+          "alt": "Lip gloss hand swatches, including Glush"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "High-shine, glossy finish",
+        "Smooth and comfortable texture",
+        "Helps keep lips soft and hydrated",
+        "Lightweight and easy to apply",
+        "Perfect for everyday wear",
+        "Handmade in small batches"
+      ],
+      "howToUse": "Apply directly to lips. Wear alone or layer over your favourite lip tint.",
+      "cautions": "For external use only. Avoid eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Rosé",
+          "price": 149,
+          "image": "assets/niks-rose.jpg?v=2",
+          "href": "products/rose.html"
+        },
+        {
+          "name": "Frosé",
+          "price": 149,
+          "image": "assets/niks-frose.jpg",
+          "href": "products/frose.html"
+        },
+        {
+          "name": "Hué",
+          "price": 149,
+          "image": "assets/niks-hue.jpg?v=2",
+          "href": "products/hue.html"
+        },
+        {
+          "name": "Café",
+          "price": 149,
+          "image": "assets/niks-cafe.jpg?v=2",
+          "href": "products/cafe.html"
+        },
+        {
+          "name": "Créamicle",
+          "price": 149,
+          "image": "assets/niks-creamicle.jpg",
+          "href": "products/creamicle.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "hue",
+      "type": "Lip gloss",
+      "name": "Hué",
+      "size": "3 ml",
+      "price": 149,
+      "description": "A unique sheer-pink shiny gloss with shiny glitters, perfect for adding a playful and dreamy touch to your look.",
+      "page": "products/hue.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-hue.jpg?v=2",
+          "alt": "Hué lip gloss product"
+        },
+        {
+          "type": "image",
+          "src": "assets/hue-lips.jpg",
+          "alt": "Hué lip gloss before and after on lips"
+        },
+        {
+          "type": "video",
+          "src": "assets/hue-demo.mp4?v=silent1",
+          "poster": "assets/hue-video-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/hue-hand.jpg?v=2",
+          "alt": "Lip gloss hand swatches, including Hué"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "High-shine, glossy finish",
+        "Smooth and comfortable texture",
+        "Helps keep lips soft and hydrated",
+        "Lightweight and easy to apply",
+        "Perfect for everyday wear",
+        "Handmade in small batches"
+      ],
+      "howToUse": "Apply directly to lips. Wear alone or layer over your favourite lip tint.",
+      "cautions": "For external use only. Avoid eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Rosé",
+          "price": 149,
+          "image": "assets/niks-rose.jpg?v=2",
+          "href": "products/rose.html"
+        },
+        {
+          "name": "Frosé",
+          "price": 149,
+          "image": "assets/niks-frose.jpg",
+          "href": "products/frose.html"
+        },
+        {
+          "name": "Café",
+          "price": 149,
+          "image": "assets/niks-cafe.jpg?v=2",
+          "href": "products/cafe.html"
+        },
+        {
+          "name": "Créamicle",
+          "price": 149,
+          "image": "assets/niks-creamicle.jpg",
+          "href": "products/creamicle.html"
+        },
+        {
+          "name": "Glush",
+          "price": 149,
+          "image": "assets/niks-glush.jpg",
+          "href": "products/glush.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "rose",
+      "type": "Lip gloss",
+      "name": "Rosé",
+      "size": "3 ml",
+      "price": 149,
+      "description": "A gorgeous cherry-red gloss that adds a bold, glossy pop of colour. Perfect for effortlessly glamorous lips.",
+      "page": "products/rose.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-rose.jpg?v=2",
+          "alt": "Rosé lip gloss product"
+        },
+        {
+          "type": "image",
+          "src": "assets/rose-lips.jpg",
+          "alt": "Rosé lip gloss before and after on lips"
+        },
+        {
+          "type": "video",
+          "src": "assets/rose-demo.mp4?v=silent1",
+          "poster": "assets/rose-video-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/rose-hand.jpg?v=2",
+          "alt": "Lip gloss hand swatches, including Rosé"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "High-shine, glossy finish",
+        "Smooth and comfortable texture",
+        "Helps keep lips soft and hydrated",
+        "Lightweight and easy to apply",
+        "Perfect for everyday wear",
+        "Handmade in small batches"
+      ],
+      "howToUse": "Apply directly to lips. Wear alone or layer over your favourite lip tint.",
+      "cautions": "For external use only. Avoid eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Frosé",
+          "price": 149,
+          "image": "assets/niks-frose.jpg",
+          "href": "products/frose.html"
+        },
+        {
+          "name": "Hué",
+          "price": 149,
+          "image": "assets/niks-hue.jpg?v=2",
+          "href": "products/hue.html"
+        },
+        {
+          "name": "Café",
+          "price": 149,
+          "image": "assets/niks-cafe.jpg?v=2",
+          "href": "products/cafe.html"
+        },
+        {
+          "name": "Créamicle",
+          "price": 149,
+          "image": "assets/niks-creamicle.jpg",
+          "href": "products/creamicle.html"
+        },
+        {
+          "name": "Glush",
+          "price": 149,
+          "image": "assets/niks-glush.jpg",
+          "href": "products/glush.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "cafe",
+      "type": "Lip gloss",
+      "name": "Café",
+      "size": "3 ml",
+      "price": 149,
+      "description": "A rich caramel-brown nude that gives your lips a warm, polished finish. Your perfect everyday nude gloss.",
+      "page": "products/cafe.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-cafe.jpg?v=2",
+          "alt": "Café lip gloss product"
+        },
+        {
+          "type": "image",
+          "src": "assets/cafe-lips.jpg",
+          "alt": "Café lip gloss before and after on lips"
+        },
+        {
+          "type": "video",
+          "src": "assets/cafe-demo.mp4?v=silent1",
+          "poster": "assets/cafe-video-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/cafe-hand.jpg?v=2",
+          "alt": "Lip gloss hand swatches, including Café"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "High-shine, glossy finish",
+        "Smooth and comfortable texture",
+        "Helps keep lips soft and hydrated",
+        "Lightweight and easy to apply",
+        "Perfect for everyday wear",
+        "Handmade in small batches"
+      ],
+      "howToUse": "Apply directly to lips. Wear alone or layer over your favourite lip tint.",
+      "cautions": "For external use only. Avoid eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Rosé",
+          "price": 149,
+          "image": "assets/niks-rose.jpg?v=2",
+          "href": "products/rose.html"
+        },
+        {
+          "name": "Frosé",
+          "price": 149,
+          "image": "assets/niks-frose.jpg",
+          "href": "products/frose.html"
+        },
+        {
+          "name": "Hué",
+          "price": 149,
+          "image": "assets/niks-hue.jpg?v=2",
+          "href": "products/hue.html"
+        },
+        {
+          "name": "Créamicle",
+          "price": 149,
+          "image": "assets/niks-creamicle.jpg",
+          "href": "products/creamicle.html"
+        },
+        {
+          "name": "Glush",
+          "price": 149,
+          "image": "assets/niks-glush.jpg",
+          "href": "products/glush.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    },
+    {
+      "slug": "creamicle",
+      "type": "Lip gloss",
+      "name": "Créamicle",
+      "size": "3 ml",
+      "price": 149,
+      "description": "A beautiful peachy-coral shade that adds a soft, warm tint to your lips for a fresh, sun-kissed look.",
+      "page": "products/creamicle.html",
+      "slides": [
+        {
+          "type": "image",
+          "src": "assets/niks-creamicle.jpg",
+          "alt": "Créamicle lip gloss product"
+        },
+        {
+          "type": "image",
+          "src": "assets/creamicle-lips.jpg",
+          "alt": "Créamicle lip gloss before and after on lips"
+        },
+        {
+          "type": "video",
+          "src": "assets/creamicle-demo.mp4?v=silent1",
+          "poster": "assets/creamicle-video-poster.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/creamicle-hand.jpg?v=2",
+          "alt": "Lip gloss hand swatches, including Créamicle"
+        }
+      ],
+      "taxNote": "Inclusive of all taxes",
+      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
+      "benefits": [
+        "High-shine, glossy finish",
+        "Smooth and comfortable texture",
+        "Helps keep lips soft and hydrated",
+        "Lightweight and easy to apply",
+        "Perfect for everyday wear",
+        "Handmade in small batches"
+      ],
+      "howToUse": "Apply directly to lips. Wear alone or layer over your favourite lip tint.",
+      "cautions": "For external use only. Avoid eye contact. Discontinue if irritation occurs. Store in a cool, dry place.",
+      "alsoViewed": [
+        {
+          "name": "Rosé",
+          "price": 149,
+          "image": "assets/niks-rose.jpg?v=2",
+          "href": "products/rose.html"
+        },
+        {
+          "name": "Frosé",
+          "price": 149,
+          "image": "assets/niks-frose.jpg",
+          "href": "products/frose.html"
+        },
+        {
+          "name": "Hué",
+          "price": 149,
+          "image": "assets/niks-hue.jpg?v=2",
+          "href": "products/hue.html"
+        },
+        {
+          "name": "Café",
+          "price": 149,
+          "image": "assets/niks-cafe.jpg?v=2",
+          "href": "products/cafe.html"
+        },
+        {
+          "name": "Glush",
+          "price": 149,
+          "image": "assets/niks-glush.jpg",
+          "href": "products/glush.html"
+        }
+      ],
+      "createdAt": "",
+      "updatedAt": ""
+    }
+  ]
+}

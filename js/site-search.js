@@ -47,9 +47,11 @@
       href = anchor ? anchor.getAttribute('href') : '';
     }
     if (!href) return null;
-    var name = text(card.querySelector('h3'));
+    var nameEl = card.querySelector('h3');
+    var typeEl = card.querySelector('.shade-type');
+    var name = (window.niksI18n && nameEl ? window.niksI18n.sourceText(nameEl) : '') || text(nameEl);
     if (!name) return null;
-    var type = text(card.querySelector('.shade-type'));
+    var type = (window.niksI18n && typeEl ? window.niksI18n.sourceText(typeEl) : '') || text(typeEl);
     var price = text(card.querySelector('.shade-price'));
     var alts = [];
     card.querySelectorAll('img[alt]').forEach(function (img) { alts.push(img.alt); });
@@ -150,8 +152,9 @@
       a.href = item.url;
       a.setAttribute('role', 'option');
       a.innerHTML = '<span class="search-result-name">' + item.name + '</span>' +
-                    '<span class="search-result-meta">' + item.type +
-                    (item.price ? ' · <span class="search-result-price">' + item.price + '</span>' : '') +
+                    '<span class="search-result-meta">' +
+                    '<span class="search-result-type">' + item.type + '</span>' +
+                    (item.price ? ' <span class="search-result-sep">·</span> <span class="search-result-price">' + item.price + '</span>' : '') +
                     '</span>';
       results.appendChild(a);
     });

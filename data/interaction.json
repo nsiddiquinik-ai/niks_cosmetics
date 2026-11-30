@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-11-29T11:03:30.037Z",
+  "slides": [
+    {
+      "kind": "slider",
+      "src": "assets/interaction-before-after.jpg",
+      "poster": "",
+      "alt": ""
+    },
+    {
+      "kind": "video",
+      "src": "assets/ingredients-video.mp4?v=6",
+      "poster": "assets/ingredients-video-poster.jpg?v=6",
+      "alt": "NikS lip gloss application demo"
+    },
+    {
+      "kind": "image",
+      "src": "assets/ingredients-package.jpg?v=4",
+      "poster": "",
+      "alt": "NikS gift bags and ribboned boxes with Rose, Frose, Glue, Hue lip tints and gloss jars on a dark backdrop"
+    }
+  ]
+}

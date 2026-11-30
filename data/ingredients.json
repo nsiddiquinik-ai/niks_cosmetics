@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-11-29T13:35:33.206Z",
+  "topic": "Good skin is not luck, it's Ingredients",
+  "items": [
+    {
+      "name": "Sweet Almond Oil",
+      "featured": true
+    },
+    {
+      "name": "Shea Butter",
+      "featured": true
+    },
+    {
+      "name": "Jojoba Oil",
+      "featured": true
+    },
+    {
+      "name": "Castor Oil",
+      "featured": false
+    }
+  ]
+}

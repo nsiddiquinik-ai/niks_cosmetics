@@ -1,0 +1,21 @@
+{
+  "updatedAt": "2026-11-29T14:20:59.924Z",
+  "topic": "The Journey Behind Our Brand",
+  "items": [
+    {
+      "icon": "graduation",
+      "title": "Started by a College Girl",
+      "text": "A college girl's dream to turn her passion into something meaningful."
+    },
+    {
+      "icon": "home",
+      "title": "From a Hostel Room",
+      "text": "Began in a small room, slowly blossomed into a dream worth sharing with the world."
+    },
+    {
+      "icon": "heart",
+      "title": "Handmade with Love",
+      "text": "Handmade with attention to detail, love and care, making each piece a little more special."
+    }
+  ]
+}

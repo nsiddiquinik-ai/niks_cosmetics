@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-11-29T10:56:57.509Z",
+  "description": "NikS Cosmetics creates handmade beauty products with skin-friendly ingredients, designed for everyday use and priced to be affordable.",
+  "contacts": [
+    {
+      "label": "",
+      "text": "nikscosmeticss@gmail.com",
+      "href": "mailto:nikscosmeticss@gmail.com"
+    },
+    {
+      "label": "WhatsApp",
+      "text": "+91 70806 08059",
+      "href": "https://wa.me/917080608059"
+    },
+    {
+      "label": "Instagram",
+      "text": "@niks_cosmetics_",
+      "href": "https://www.instagram.com/niks_cosmetics_/"
+    },
+    {
+      "label": "Facebook",
+      "text": "NikS Cosmetics",
+      "href": "https://m.facebook.com/648844171656433/"
+    }
+  ]
+}

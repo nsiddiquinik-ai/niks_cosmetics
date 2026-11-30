@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Niks Cosmetics - Admin</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:#d94f70; --bg:#faf6f7; --card:#ffffff; --border:#eadde0; --text:#2b2024;
+    /* Same type faces as the client site */
+    --ff-head: "Playfair Display", Georgia, serif;
+    --ff-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+    --rose-brown:#8a4b2f; --rose-brown-d:#6b3820; --ink-soft:#7a6460;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: var(--ff-body); font-weight:400; background: var(--bg); margin:0; color: var(--text); font-size:15px; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4 { font-family: var(--ff-head); font-weight:600; color: var(--rose-brown-d); letter-spacing:0; }
+  header { background: var(--pink); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:18px; margin:0; color:#fff; }
+  #logoutBtn { background:#fff2; border:1px solid #fff5; color:#fff; padding:6px 14px; border-radius:6px; cursor:pointer; font-family:var(--ff-body); }
+  .container { max-width:1180px; margin:24px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:20px; }
+  button { font-family:inherit; }
+  .btn { background:var(--pink); color:#fff; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-size:14px; }
+  .btn.secondary { background:#f1e6e9; color:#6a3b33; }
+  .btn.danger { background:#b3261e; }
+  .btn.small { padding:5px 10px; font-size:12px; margin-right:6px; }
+  .btn[disabled] { opacity:.55; cursor:default; }
+  input, textarea, select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:6px; margin-bottom:10px; font-size:14px; font-family:inherit; color:var(--text); background:#fff; }
+  label { font-family:var(--ff-body); font-size:13px; color:#555; display:block; margin-bottom:4px; }
+  .pw-field { position:relative; margin-bottom:14px; }
+  .pw-field input { padding-right:40px; margin-bottom:0; }
+  .pw-toggle { position:absolute; top:0; right:0; width:38px; height:100%; display:flex; align-items:center; justify-content:center; background:none; border:none; padding:0; margin:0; cursor:pointer; color:var(--ink-soft); }
+  .pw-toggle:hover { color:var(--rose-brown-d); }
+  .pw-toggle svg { width:18px; height:18px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width: 640px) {
+    .grid2 { grid-template-columns:1fr; }
+  }
+  #loginScreen, #otpScreen { max-width:360px; margin:80px auto; }
+  #loginScreen .card, #otpScreen .card { text-align:center; }
+  #loginScreen h2, #otpScreen h2 { font-size:23px; margin:0 0 18px; }
+  #loginScreen label, #otpScreen label { text-align:left; }
+  #otpScreen { display:none; }
+  #dashboard { display:none; }
+  .msg { font-size:13px; margin-top:8px; font-family:var(--ff-body); }
+  .msg.error { color:#b3261e; }
+  .msg.ok { color:#1a7f37; }
+  .otp-input { letter-spacing:10px; font-size:20px; text-align:center; }
+  .link-btn { background:none; border:none; color:var(--pink); cursor:pointer; font-size:13px; padding:0; margin-top:8px; font-family:var(--ff-body); }
+
+  .section-toggle { width:100%; display:flex; justify-content:space-between; align-items:center; gap:12px; background:none; border:none; font-size:19px; font-family:var(--ff-head); font-weight:600; color:var(--rose-brown-d); cursor:pointer; padding:4px 0; }
+  .section-toggle .count { font-family:var(--ff-body); font-size:.72rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rose-brown); margin-left:10px; }
+  .section-toggle .chev { font-family:var(--ff-body); font-size:1.2rem; color:var(--rose-brown); line-height:1; }
+  .section-panel { margin-top:18px; }
+  .section-panel[hidden] { display:none; }
+  .section-note { font-family:var(--ff-body); font-size:.8rem; color:var(--ink-soft); margin:0 0 16px; }
+
+  /* ---------- Product list ---------- */
+  .list-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .list-toolbar .hint { font-size:.78rem; color:var(--ink-soft); }
+  .product-list { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .product-row { display:flex; align-items:center; gap:14px; padding:10px 14px; background:#fff; border-bottom:1px solid var(--border); cursor:pointer; text-align:left; width:100%; border-left:none; border-right:none; border-top:none; }
+  .product-row:last-child { border-bottom:none; }
+  .product-row:hover { background:#fdf4f6; }
+  .product-row img { width:48px; height:48px; object-fit:cover; border-radius:4px; background:#fdf0f4; flex:0 0 auto; }
+  .product-row .row-main { flex:1; min-width:0; }
+  .product-row .row-name { font-family:var(--ff-head); font-size:1.02rem; color:var(--rose-brown-d); display:block; }
+  .product-row .row-type { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--rose-brown); }
+  .product-row .row-meta { font-size:.82rem; color:var(--ink-soft); white-space:nowrap; }
+  .product-row .row-go { font-size:1.1rem; color:var(--pink); }
+
+  /* ---------- One-product editor ---------- */
+  .editor-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .back-btn { background:none; border:none; color:var(--rose-brown); font-size:.82rem; letter-spacing:.06em; cursor:pointer; padding:0; }
+  .editor-title { font-family:var(--ff-head); font-size:1.5rem; color:var(--rose-brown-d); margin:0; }
+  .editor { display:grid; grid-template-columns:340px minmax(0,1fr); gap:26px; align-items:start; }
+  .editor-media img, .editor-media video { width:100%; border-radius:6px; background:#fdf0f4; display:block; }
+  .editor-media .preview { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .thumb-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .thumb { position:relative; width:64px; height:64px; border-radius:6px; overflow:hidden; border:2px solid transparent; background:#fdf0f4; }
+  .thumb.is-active { border-color:var(--rose-brown); }
+  .thumb img, .thumb video { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb button { position:absolute; top:2px; right:2px; width:18px; height:18px; border:none; border-radius:50%; background:#000000b3; color:#fff; font-size:11px; line-height:1; cursor:pointer; padding:0; }
+  .thumb .num { position:absolute; left:3px; bottom:2px; font-size:10px; color:#fff; background:#00000080; border-radius:3px; padding:0 3px; }
+  .thumb .move { position:absolute; top:2px; left:2px; }
+  .fields label { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#a2918c; }
+  .fields textarea { min-height:110px; resize:vertical; line-height:1.6; }
+  #fBenefits { min-height:190px; }
+  .fields .grid2 { gap:14px; }
+  .upload-row { margin-top:6px; padding:14px; border:1px dashed #e2c9d1; border-radius:8px; background:#fffdfd; }
+  .upload-row label { text-transform:none; letter-spacing:0; font-size:.82rem; color:var(--rose-brown-d); margin-bottom:6px; }
+  .upload-row input[type="file"] { margin:0; padding:6px; font-size:.8rem; }
+  .upload-note { font-size:.72rem; color:var(--ink-soft); margin:6px 0 0; }
+  .editor-actions { display:flex; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .editor-status { font-size:.78rem; color:var(--ink-soft); }
+  .editor-status.ok { color:#1a7f37; }
+  .editor-status.err { color:#b3261e; }
+  .slides-empty { font-size:.8rem; color:var(--ink-soft); margin:8px 0 0; }
+
+  .editor-block { margin-top:22px; padding-top:18px; border-top:1px solid var(--border); }
+  .editor-block h4 { font-family:var(--ff-head); font-size:1.05rem; color:var(--rose-brown-d); margin:0 0 12px; font-weight:600; }
+  .stars-preview { font-size:1.15rem; line-height:1.1; letter-spacing:.14em; color:#c9a978; margin:4px 0 4px; }
+  .editor-block .grid3 { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+  .editor-block .grid2 { gap:14px; }
+  .av-row { display:grid; grid-template-columns:76px minmax(0,1fr) minmax(0,120px) auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:#fffdfd; }
+  .av-media { position:relative; width:76px; height:76px; border-radius:6px; overflow:hidden; background:#fdf0f4; border:1px solid var(--border); }
+  .av-media img { width:100%; height:100%; object-fit:cover; display:block; }
+  .av-media input[type="file"] { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; padding:0; }
+  .av-row input { margin:0; }
+  .av-empty { font-size:.8rem; color:var(--ink-soft); margin:0 0 10px; }
+
+  .ing-row { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:#fffdfd; }
+  .ing-row input[data-ing-name] { margin:0; }
+  .ing-star { position:relative; display:flex; align-items:center; justify-content:center; width:44px; height:40px; border:1px solid var(--border); border-radius:6px; background:#fff; cursor:pointer; margin:0; }
+  .ing-star input { position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+  .ing-star span { font-size:1.1rem; line-height:1; color:#cfc4c0; }
+  .ing-star input:checked + span { color:#c9a978; }
+  .ing-star input:focus-visible + span { outline:2px solid var(--pink); outline-offset:2px; }
+
+  .seasonal-image-row { display:grid; grid-template-columns:216px minmax(0,1fr); gap:16px; align-items:start; margin-top:14px; padding:12px; border:1px solid var(--border); border-radius:8px; background:#fffdfd; }
+  .seasonal-preview { width:200px; min-height:90px; border-radius:6px; background:var(--pink-light, #fbeff0); display:grid; place-items:center; padding:6px; }
+  /* Always show the whole picture, never a cropped slice of it. */
+  .seasonal-preview img { width:100%; height:auto; max-height:220px; object-fit:contain; display:block; border-radius:4px; }
+  .seasonal-image-actions { display:grid; gap:8px; justify-items:start; }
+  .seasonal-image-actions input[type=file] { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .seasonal-image-actions input#seasonal-imageAlt { width:100%; margin:0; }
+  .seasonal-image-actions .btn { cursor:pointer; }
+  .seasonal-preview.home-preview { width:200px; height:110px; }
+  .footer-rows { display:grid; gap:8px; }
+  .footer-row { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1.1fr) auto; gap:8px; align-items:center; }
+  @media (max-width: 780px) {
+    .footer-row { grid-template-columns:1fr 1fr; }
+    .footer-row .btn { justify-self:start; }
+  }
+
+  @media (max-width: 640px) {
+    .seasonal-image-row { grid-template-columns:1fr; }
+    .seasonal-preview { width:100%; height:140px; }
+  }
+
+  .it-row { display:grid; grid-template-columns:136px minmax(0,1fr) auto; gap:14px; align-items:start; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:#fffdfd; }
+  .it-preview { width:120px; height:120px; border-radius:6px; background:var(--pink-light, #fbeff0); display:flex; align-items:center; justify-content:center; padding:4px; box-sizing:border-box; }
+  /* The whole photo / video frame stays visible instead of being cropped. */
+  .it-preview img, .it-preview video { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; border-radius:4px; background:#fff; }
+  .it-empty { font-size:.7rem; color:var(--ink-soft); text-align:center; padding:4px; }
+  .it-fields { display:grid; gap:8px; }
+  .it-fields input, .it-fields select { margin:0; width:100%; }
+  .it-upload { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .it-upload input[type=file] { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .it-upload .btn { cursor:pointer; }
+  .it-file { font-size:.72rem; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; }
+
+  @media (max-width: 640px) {
+    .it-row { grid-template-columns:100px minmax(0,1fr); }
+    .it-preview { width:84px; height:84px; }
+    .it-row .btn { grid-column:1 / -1; justify-self:start; }
+  }
+
+  .ship-row { display:grid; grid-template-columns:120px minmax(0,1fr) auto; gap:12px; align-items:center; margin-top:14px; padding:14px; border:1px dashed var(--border); border-radius:8px; background:#fffdfd; }
+  .ship-label { font-family:var(--ff-head); font-size:.95rem; color:var(--rose-brown-d); }
+  .ship-row input { margin:0; }
+  .ship-row .editor-status { grid-column:1 / -1; margin:0; }
+
+  @media (max-width: 640px) {
+    .ship-row { grid-template-columns:1fr; }
+    .ship-row .btn { justify-self:start; }
+  }
+
+  .mq-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:#fffdfd; }
+  .mq-row input { margin:0; }
+
+  @media (max-width: 640px) {
+    .mq-row { grid-template-columns:1fr; }
+    .mq-row .btn { justify-self:start; }
+  }
+
+  .ab-row { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:14px; align-items:start; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:#fffdfd; }
+  .ab-icon { display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; background:var(--pink-light, #fbeff0); color:var(--ink, #5b3b32); }
+  .ab-icon svg { width:26px; height:26px; }
+  .ab-fields { display:grid; gap:8px; }
+  .ab-fields input, .ab-fields select, .ab-fields textarea { margin:0; width:100%; }
+  .ab-fields textarea { resize:vertical; min-height:56px; font-family:inherit; }
+
+  @media (max-width: 640px) {
+    .ab-row { grid-template-columns:44px minmax(0,1fr); }
+    .ab-icon { width:44px; height:44px; }
+    .ab-icon svg { width:22px; height:22px; }
+    .ab-row .btn { grid-column:1 / -1; justify-self:start; }
+    .ing-row { grid-template-columns:40px minmax(0,1fr); }
+    .ing-row .btn { grid-column:1 / -1; justify-self:start; }
+    .ing-star { width:40px; height:38px; }
+  }
+
+  @media (max-width: 900px) {
+    .editor-block .grid3 { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .editor-block .grid3 { grid-template-columns:1fr; }
+    .av-row { grid-template-columns:64px minmax(0,1fr); }
+    .av-row .av-price { grid-column:2 / 3; }
+    .av-row .btn { grid-column:1 / -1; justify-self:start; }
+    .av-media { width:64px; height:64px; }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 900px) {
+    .editor { grid-template-columns:1fr; gap:18px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size:13px; }
+    header { padding:12px 16px; }
+    header h1 { font-size:15px; }
+    #logoutBtn { padding:5px 10px; font-size:12px; }
+    .container { margin:16px auto; padding:0 10px; }
+    .card { padding:14px; }
+    .btn { padding:7px 12px; font-size:12px; }
+    .btn.small { padding:4px 8px; font-size:11px; }
+    input, textarea, select { padding:7px 8px; font-size:13px; }
+    #loginScreen, #otpScreen { max-width:92%; margin:40px auto; }
+    #loginScreen h2, #otpScreen h2 { font-size:19px; }
+    .otp-input { letter-spacing:6px; font-size:17px; }
+    .section-toggle { font-size:16px; }
+    .editor-title { font-size:1.2rem; }
+    .product-row { padding:8px 10px; gap:10px; }
+    .product-row img { width:40px; height:40px; }
+    .thumb { width:54px; height:54px; }
+  }
+</style>
+<script src="../js/about-icons.js?v=1"></script>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="card">
+    <h2>Niks Cosmetics Admin</h2>
+    <label>Email</label>
+    <input id="loginEmail" type="email" placeholder="admin@niks.com" />
+    <label>Password</label>
+    <div class="pw-field">
+      <input id="loginPassword" type="password" placeholder="••••••••" />
+      <button type="button" class="pw-toggle" aria-label="Show password" onclick="togglePasswordVisibility(this)">
+        <svg class="pw-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button class="btn" style="width:100%" onclick="login()">Log in</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+</div>
+
+<div id="otpScreen">
+  <div class="card">
+    <h2>Enter verification code</h2>
+    <p style="font-family:var(--ff-body); font-size:13px; color:var(--ink-soft);">We sent a 6-digit code to <strong id="otpEmailLabel"></strong>. It expires in 5 minutes.</p>
+    <input id="otpInput" class="otp-input" maxlength="6" inputmode="numeric" placeholder="------" />
+    <button class="btn" style="width:100%" onclick="verifyOtp()">Verify &amp; log in</button>
+    <div id="otpMsg" class="msg"></div>
+    <button class="link-btn" onclick="backToLogin()">&larr; Back to login</button>
+  </div>
+</div>
+
+<div id="dashboard">
+  <header>
+    <h1>Niks Cosmetics - Admin Dashboard</h1>
+    <button id="logoutBtn" onclick="logout()">Log out</button>
+  </header>
+
+  <div class="container">
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="homePanel" onclick="togglePanel('homePanel', this)">
+        <span>Home</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="homePanel" hidden>
+        <div id="homeBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="offerPanel" onclick="togglePanel('offerPanel', this)">
+        <span>Offer</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="offerPanel" hidden>
+        <div id="offerBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="marqueePanel" onclick="togglePanel('marqueePanel', this)">
+        <span>Running line <span class="count" id="marqueeCount">5 words</span></span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="marqueePanel" hidden>
+        <div id="marqueeBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="orderPanel" onclick="toggleOrderSection(this)">
+        <span>Order <span class="count" id="orderCount">13 products</span></span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="orderPanel" hidden>
+        <div id="orderBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="interactionPanel" onclick="togglePanel('interactionPanel', this)">
+        <span>Interaction <span class="count" id="interactionCount">3 slides</span></span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="interactionPanel" hidden>
+        <div id="interactionBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="seasonalPanel" onclick="togglePanel('seasonalPanel', this)">
+        <span>Seasonal offer</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="seasonalPanel" hidden>
+        <div id="seasonalBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="ingredientsPanel" onclick="togglePanel('ingredientsPanel', this)">
+        <span>Ingredients <span class="count" id="ingredientCount">4 items</span></span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="ingredientsPanel" hidden>
+        <div id="ingredientsBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="aboutPanel" onclick="togglePanel('aboutPanel', this)">
+        <span>About <span class="count" id="aboutCount">3 cards</span></span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="aboutPanel" hidden>
+        <div id="aboutBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="contactPanel" onclick="togglePanel('contactPanel', this)">
+        <span>Contact</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="contactPanel" hidden>
+        <div id="contactBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="footerPanel" onclick="togglePanel('footerPanel', this)">
+        <span>Footer <span class="count" id="footerCount">4 lines</span></span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="footerPanel" hidden>
+        <div id="footerBody"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
+<script>
+// ---- CONFIG: auto-switches between local backend and Render once deployed ----
+const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:5000'
+  : 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com';
+
+let token = localStorage.getItem('niksAdminToken') || null;
+let pendingEmail = null;
+let catalog = [];
+let editing = null;   // product object being edited (with a working copy of slides)
+
+function authHeaders() {
+  return { 'Authorization': 'Bearer ' + token };
+}
+
+const EYE_OPEN_PATHS = '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>';
+const EYE_CLOSED_PATHS = '<path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.24 4.24"/><path d="M9.17 5.27A11 11 0 0 1 12 5c7 0 11 7 11 7a13.2 13.2 0 0 1-3.05 3.95M6.5 6.68A13.3 13.3 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 4.17-.84"/>';
+
+function togglePasswordVisibility(btn) {
+  const input = document.getElementById('loginPassword');
+  const svg = btn.querySelector('.pw-eye');
+  const isPassword = input.type === 'password';
+  input.type = isPassword ? 'text' : 'password';
+  svg.innerHTML = isPassword ? EYE_CLOSED_PATHS : EYE_OPEN_PATHS;
+  btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+}
+
+// STEP 1: email + password -> triggers OTP email
+async function login() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+  msg.textContent = 'Checking...'; msg.className = 'msg';
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) { msg.textContent = data.error || 'Login failed'; msg.className = 'msg error'; return; }
+
+    pendingEmail = email;
+    document.getElementById('otpEmailLabel').textContent = email;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('otpScreen').style.display = 'block';
+    document.getElementById('otpInput').value = '';
+    document.getElementById('otpMsg').textContent = '';
+    document.getElementById('otpInput').focus();
+  } catch (e) {
+    msg.textContent = 'Could not reach server. Check API_BASE URL.'; msg.className = 'msg error';
+  }
+}
+
+// STEP 2: OTP -> real session token
+async function verifyOtp() {
+  const otp = document.getElementById('otpInput').value.trim();
+  const msg = document.getElementById('otpMsg');
+  msg.textContent = 'Verifying...'; msg.className = 'msg';
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/verify-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: pendingEmail, otp }),
+    });
+    const data = await res.json();
+    if (!res.ok) { msg.textContent = data.error || 'Verification failed'; msg.className = 'msg error'; return; }
+    token = data.token;
+    localStorage.setItem('niksAdminToken', token);
+    document.getElementById('otpScreen').style.display = 'none';
+    enterDashboard();
+  } catch (e) {
+    msg.textContent = 'Could not reach server.'; msg.className = 'msg error';
+  }
+}
+
+function backToLogin() {
+  document.getElementById('otpScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'block';
+}
+
+function logout() {
+  token = null;
+  localStorage.removeItem('niksAdminToken');
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'block';
+}
+
+function enterDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('otpScreen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  if (!catalog.length) loadCatalog();
+  if (!ingredients) loadIngredients();
+  if (!aboutData) loadAbout();
+  if (!marqueeWords) loadMarquee();
+  if (!offerData) loadOffer();
+  if (!interactionSlides) loadInteraction();
+  if (!seasonalData) loadSeasonal();
+  if (!contactData) loadContact();
+  if (!footerData) loadFooter();
+  if (!homeData) loadHome();
+}
+
+function togglePanel(panelId, btn) {
+  const panel = document.getElementById(panelId);
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!open));
+  panel.hidden = open;
+  btn.querySelector('.chev').innerHTML = open ? '&plus;' : '&minus;';
+}
+
+function toggleOrderSection(btn) {
+  const panel = document.getElementById('orderPanel');
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!open));
+  panel.hidden = open;
+  btn.querySelector('.chev').innerHTML = open ? '&plus;' : '&minus;';
+}
+
+
+// ---------------------------------------------------------------------------
+// Order: one product at a time. Everything saved here goes into the shared
+// catalog (data/catalog.json via the backend) that the client pages read.
+// ---------------------------------------------------------------------------
+function assetUrl(src) {
+  if (!src) return '';
+  if (/^(https?:|data:|\/)/.test(src)) return src;
+  return '../' + src.replace(/^\.?\//, '');
+}
+
+function esc(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function firstImage(product) {
+  const slides = product.slides || [];
+  const image = slides.find((s) => s.type === 'image');
+  return image ? image.src : '';
+}
+
+let catalogHeading = { topic: '', subtitle: '' };
+let catalogShipping = '';
+
+async function saveShipping(btn) {
+  const status = document.getElementById('shipStatus');
+  const input = document.getElementById('shipLineInput');
+  const shipping = input.value.replace(/\s+/g, ' ').trim();
+  if (!shipping) {
+    status.textContent = 'Add the shipping line.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/catalog/shipping`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify({ shipping }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    catalogShipping = data.shipping;
+    input.value = data.shipping;
+    status.textContent = 'Saved — live on the site. Languages update automatically.';
+    status.className = 'editor-status ok';
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+async function saveHeading(btn) {
+  const status = document.getElementById('headingStatus');
+  const topic = document.getElementById('catHeadingTopic').value.trim();
+  const subtitle = document.getElementById('catHeadingSubtitle').value.trim();
+  if (!topic) {
+    status.textContent = 'Add a topic for the section.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/catalog/heading`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify({ topic, subtitle }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    catalogHeading = { topic: data.topic, subtitle: data.subtitle };
+    status.textContent = 'Saved — live on the site. Languages update automatically.';
+    status.className = 'editor-status ok';
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+function loadCatalog() {
+  const body = document.getElementById('orderBody');
+  body.innerHTML = '<p class="section-note">Loading products…</p>';
+  fetch(`${API_BASE}/api/catalog`, { cache: 'no-store' })
+    .catch(() => fetch('../data/catalog.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the catalog'))))
+    .then((list) => {
+      if (list && !Array.isArray(list) && list.heading) {
+        catalogHeading = {
+          topic: String(list.heading.topic || ''),
+          subtitle: String(list.heading.subtitle || ''),
+        };
+      }
+      if (list && !Array.isArray(list) && typeof list.shipping === 'string') {
+        catalogShipping = list.shipping;
+      }
+      if (list && !Array.isArray(list) && Array.isArray(list.products)) list = list.products;
+      catalog = Array.isArray(list) ? list : [];
+      renderList();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the catalog. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function renderList() {
+  document.getElementById('orderCount').textContent = catalog.length + ' products';
+  const rows = catalog.map((p) => `
+    <button class="product-row" type="button" onclick="openProduct('${esc(p.slug)}')">
+      <img src="${esc(assetUrl(firstImage(p)))}" alt="${esc(p.name)}" loading="lazy">
+      <span class="row-main">
+        <span class="row-type">${esc(p.type)}</span>
+        <span class="row-name">${esc(p.name)}</span>
+      </span>
+      <span class="row-meta">${esc(p.size)} &middot; &#8377;${esc(p.price)} &middot; ${(p.slides || []).length} slides</span>
+      <span class="row-go" aria-hidden="true">&rsaquo;</span>
+    </button>
+  `).join('');
+
+  document.getElementById('orderBody').innerHTML = `
+    <div class="editor-block" style="margin:0 0 18px;padding:0 0 18px">
+      <h4>Section heading</h4>
+      <p class="section-note" style="margin:-4px 0 12px">The topic and subtitle above the product list on the home page.</p>
+      <div class="grid2">
+        <div>
+          <label for="catHeadingTopic">Topic</label>
+          <input id="catHeadingTopic" value="${esc(catalogHeading.topic)}" placeholder="Your Lips Called. NikS Answered.">
+          <p class="upload-note">One line. The last word is shown in italics on the site.</p>
+        </div>
+        <div>
+          <label for="catHeadingSubtitle">Subtitle</label>
+          <input id="catHeadingSubtitle" value="${esc(catalogHeading.subtitle)}" placeholder="Explore our lip collection, choose your favourites and make every swipe count.">
+        </div>
+      </div>
+      <div class="editor-actions" style="margin-top:12px">
+        <button class="btn" type="button" onclick="saveHeading(this)">Save heading</button>
+        <span class="editor-status" id="headingStatus"></span>
+      </div>
+    </div>
+    <div class="list-toolbar">
+      <p class="hint" style="margin:0">Pick a product to edit it, or add a new one. Changes go live on the client pages as soon as you save.</p>
+      <button class="btn" type="button" onclick="openNew()">+ Add product</button>
+    </div>
+    <div class="product-list">${rows || '<p class="section-note" style="padding:14px">No products yet.</p>'}</div>
+    <div class="ship-row">
+      <span class="ship-label">Shipping line</span>
+      <input id="shipLineInput" value="${esc(catalogShipping)}" placeholder="Free shipping above &#8377;999 | &#8377;80 shipping below &#8377;999">
+      <button class="btn small" type="button" onclick="saveShipping(this)">Save line</button>
+      <span class="editor-status" id="shipStatus"></span>
+    </div>
+  `;
+}
+
+function openProduct(slug) {
+  const product = catalog.find((p) => p.slug === slug);
+  if (!product) return;
+  editing = Object.assign({}, product, {
+    slides: (product.slides || []).map((s) => Object.assign({}, s)),
+    benefits: (product.benefits || []).slice(),
+    alsoViewed: (product.alsoViewed || []).map((a) => Object.assign({}, a)),
+    isNew: false,
+  });
+  renderEditor();
+}
+
+function openNew() {
+  editing = {
+    slug: '', type: '', name: '', size: '', price: '', description: '', slides: [],
+    taxNote: 'Inclusive of all taxes',
+    shippingNote: 'Free shipping above \u20b9999 | \u20b980 shipping below \u20b9999',
+    benefits: [], howToUse: '', cautions: '', alsoViewed: [],
+    isNew: true,
+  };
+  renderEditor();
+}
+
+function renderEditor() {
+  const p = editing;
+  const body = document.getElementById('orderBody');
+  const slides = p.slides || [];
+
+  const thumbs = slides.map((slide, i) => {
+    const thumb = slide.type === 'video'
+      ? `<video src="${esc(assetUrl(slide.src))}"${slide.poster ? ` poster="${esc(assetUrl(slide.poster))}"` : ''} muted preload="metadata"></video>`
+      : `<img src="${esc(assetUrl(slide.src))}" alt="">`;
+    return `<div class="thumb${i === 0 ? ' is-active' : ''}" data-index="${i}">
+        ${thumb}
+        <span class="num">${i + 1}</span>
+        <button type="button" title="Remove slide" aria-label="Remove slide ${i + 1}" onclick="removeSlide(${i})">&times;</button>
+      </div>`;
+  }).join('');
+
+  const previewSlide = slides[0];
+  const preview = !previewSlide ? '<p class="slides-empty">No slides yet — upload a photo or video below.</p>'
+    : previewSlide.type === 'video'
+      ? `<video src="${esc(assetUrl(previewSlide.src))}"${previewSlide.poster ? ` poster="${esc(assetUrl(previewSlide.poster))}"` : ''} muted controls preload="metadata"></video>`
+      : `<img src="${esc(assetUrl(previewSlide.src))}" alt="${esc(p.name)}">`;
+
+  const avRows = (p.alsoViewed || []).map((item, i) => `
+    <div class="av-row" data-index="${i}">
+      <div class="av-media" title="Click to upload a photo">
+        ${item.image ? `<img src="${esc(assetUrl(item.image))}" alt="">` : '<span class="av-empty" style="padding:8px;display:block">+</span>'}
+        <input type="file" accept="image/*" aria-label="Upload image for ${esc(item.name || 'this item')}" onchange="uploadAlsoImage(this, ${i})">
+      </div>
+      <input data-av-name value="${esc(item.name || '')}" placeholder="Name">
+      <input class="av-price" data-av-price type="number" min="0" step="1" value="${esc(item.price)}" placeholder="Price">
+      <button class="btn small secondary" type="button" onclick="removeAlsoViewed(${i})">Remove</button>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <div class="editor-head">
+      <button class="back-btn" type="button" onclick="editing=null;renderList()">&larr; All products</button>
+      <h3 class="editor-title">${p.isNew ? 'New product' : esc(p.name)}</h3>
+    </div>
+
+    <div class="editor">
+      <div class="editor-media">
+        <div class="preview">${preview}</div>
+        <div class="thumb-strip">${thumbs}</div>
+        <div class="upload-row">
+          <label for="slideFile">Add photos or videos (any number)</label>
+          <input id="slideFile" type="file" accept="image/*,video/*" multiple onchange="uploadSlides(this)">
+          <p class="upload-note">The file is uploaded and added to this product's slides. First slide is the cover.</p>
+          <p class="upload-note" id="uploadStatus"></p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <label for="fType">Type</label>
+        <input id="fType" value="${esc(p.type)}" placeholder="Lip, cheek &amp; eye tint">
+        <label for="fName">Name</label>
+        <input id="fName" value="${esc(p.name)}" placeholder="Bride-to-be">
+        <label for="fDesc">Description</label>
+        <textarea id="fDesc" placeholder="What this shade looks and feels like">${esc(p.description)}</textarea>
+        <div class="grid2">
+          <div>
+            <label for="fSize">Size</label>
+            <input id="fSize" value="${esc(p.size)}" placeholder="4.2 g">
+          </div>
+          <div>
+            <label for="fPrice">Price (&#8377;)</label>
+            <input id="fPrice" type="number" min="0" step="1" value="${esc(p.price)}">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-block">
+      <h4>Price &amp; notes</h4>
+      <div class="grid3">
+        <div>
+          <label>Rating</label>
+          <div class="stars-preview" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+          <p class="upload-note" style="margin:0">Customers add ratings and reviews on the product page.</p>
+        </div>
+        <div>
+          <label for="fTax">Tax note</label>
+          <input id="fTax" value="${esc(p.taxNote || 'Inclusive of all taxes')}">
+        </div>
+        <div>
+          <label for="fShip">Shipping note</label>
+          <input id="fShip" value="${esc(p.shippingNote || '')}">
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-block">
+      <h4>Product details</h4>
+      <label for="fBenefits">Benefits (one per line)</label>
+      <textarea id="fBenefits" rows="8" placeholder="3-in-1 use for lips, cheeks and eyes" oninput="growBenefits(this)">${esc((p.benefits || []).join('\n'))}</textarea>
+      <div class="grid2">
+        <div>
+          <label for="fHowto">How to use</label>
+          <textarea id="fHowto" placeholder="Apply a small amount…">${esc(p.howToUse || '')}</textarea>
+        </div>
+        <div>
+          <label for="fCautions">Cautions</label>
+          <textarea id="fCautions" placeholder="For external use only…">${esc(p.cautions || '')}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-block">
+      <h4>Customers also viewed</h4>
+      ${avRows || '<p class="av-empty">No items yet.</p>'}
+      <button class="btn small secondary" type="button" onclick="addAlsoViewed()">+ Add item</button>
+    </div>
+
+    <div class="editor-actions">
+      <button class="btn" type="button" onclick="saveProduct(this)">${p.isNew ? 'Create product' : 'Save changes'}</button>
+      ${p.isNew ? '' : `<button class="btn danger" type="button" onclick="deleteProduct(this)">Delete product</button>`}
+      <span class="editor-status" id="editorStatus"></span>
+    </div>
+  `;
+
+  growBenefits(document.getElementById('fBenefits'));
+}
+
+function collectFields() {
+  const alsoViewed = [...document.querySelectorAll('.av-row')].map((row) => {
+    const index = Number(row.dataset.index);
+    const source = editing.alsoViewed[index] || {};
+    return {
+      name: row.querySelector('[data-av-name]').value,
+      price: row.querySelector('[data-av-price]').value,
+      image: source.image || '',
+      href: source.href || '',
+    };
+  });
+
+  return {
+    type: document.getElementById('fType').value,
+    name: document.getElementById('fName').value,
+    description: document.getElementById('fDesc').value,
+    size: document.getElementById('fSize').value,
+    price: document.getElementById('fPrice').value,
+    taxNote: document.getElementById('fTax').value,
+    shippingNote: document.getElementById('fShip').value,
+    benefits: document.getElementById('fBenefits').value.split('\n').map((line) => line.trim()).filter(Boolean),
+    howToUse: document.getElementById('fHowto').value,
+    cautions: document.getElementById('fCautions').value,
+    slides: (editing.slides || []).map((s) => Object.assign({}, s)),
+    alsoViewed: alsoViewed,
+  };
+}
+
+function growBenefits(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.max(190, el.scrollHeight + 2) + 'px';
+}
+
+function addAlsoViewed() {
+  editing.alsoViewed = editing.alsoViewed || [];
+  editing.alsoViewed.push({ name: '', price: '', image: '', href: '' });
+  renderEditor();
+}
+
+function removeAlsoViewed(index) {
+  editing.alsoViewed.splice(index, 1);
+  renderEditor();
+}
+
+// Grab a still from a video the admin picked, so the slide has a real thumbnail
+// on the site instead of an empty box.
+function makePoster(file) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      URL.revokeObjectURL(url);
+      resolve(value || '');
+    };
+
+    video.preload = 'metadata';
+    video.muted = true;
+    video.playsInline = true;
+    video.src = url;
+    video.onloadeddata = () => {
+      const target = Math.min(0.6, Math.max(0.1, (video.duration || 1) / 4));
+      try { video.currentTime = target; } catch (err) { /* seek unsupported */ }
+    };
+    video.onseeked = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 640;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        finish(canvas.toDataURL('image/jpeg', 0.82));
+      } catch (err) {
+        finish('');
+      }
+    };
+    video.onerror = () => finish('');
+    setTimeout(() => finish(''), 8000);
+  });
+}
+
+async function uploadFile(file) {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch(`${API_BASE}/api/catalog/upload`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: form,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Upload failed');
+  return data;
+}
+
+async function uploadAlsoImage(input, index) {
+  const file = (input.files || [])[0];
+  input.value = '';
+  if (!file) return;
+  const status = document.getElementById('editorStatus');
+  status.textContent = 'Uploading…';
+  status.className = 'editor-status';
+  try {
+    const data = await uploadFile(file);
+    editing.alsoViewed[index].image = data.src;
+    renderEditor();
+    const fresh = document.getElementById('editorStatus');
+    fresh.textContent = 'Photo added. Remember to save.';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+  }
+}
+
+function removeSlide(index) {
+  editing.slides.splice(index, 1);
+  renderEditor();
+}
+
+async function uploadSlides(input) {
+  const files = [...(input.files || [])];
+  if (!files.length) return;
+  const status = document.getElementById('uploadStatus');
+  input.value = '';
+
+  for (const file of files) {
+    status.textContent = 'Uploading ' + file.name + '…';
+    try {
+      const data = await uploadFile(file);
+      const slide = { type: data.type, src: data.src };
+      if (data.type === 'video') {
+        status.textContent = 'Making a thumbnail…';
+        const poster = await makePoster(file);
+        if (poster) slide.poster = poster;
+      }
+      editing.slides.push(slide);
+      renderEditor();
+      document.getElementById('uploadStatus').textContent = 'Added. Remember to save.';
+    } catch (err) {
+      status.textContent = err.message + ' (is the backend running on port 5000?)';
+      return;
+    }
+  }
+}
+
+async function saveProduct(btn) {
+  const fields = collectFields();
+  const status = document.getElementById('editorStatus');
+  if (!fields.name.trim()) { status.textContent = 'A product name is required.'; status.className = 'editor-status err'; return; }
+  if (editing.isNew && !fields.slides.length) { status.textContent = 'Add at least one photo or video first.'; status.className = 'editor-status err'; return; }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const isNew = editing.isNew;
+    const url = isNew ? `${API_BASE}/api/catalog` : `${API_BASE}/api/catalog/${editing.slug}`;
+    const res = await fetch(url, {
+      method: isNew ? 'POST' : 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(fields),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    if (isNew) {
+      catalog.push(data);
+    } else {
+      const index = catalog.findIndex((p) => p.slug === editing.slug);
+      if (index > -1) catalog[index] = data;
+    }
+    editing = Object.assign({}, data, { slides: (data.slides || []).map((s) => Object.assign({}, s)), isNew: false });
+    renderEditor();
+    const fresh = document.getElementById('editorStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+    document.getElementById('orderCount').textContent = catalog.length + ' products';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+async function deleteProduct(btn) {
+  if (!editing || editing.isNew) return;
+  if (!confirm(`Delete "${editing.name}"? It will be removed from the client site.`)) return;
+
+  const status = document.getElementById('editorStatus');
+  btn.disabled = true;
+  status.textContent = 'Deleting…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/catalog/${editing.slug}`, {
+      method: 'DELETE',
+      headers: authHeaders(),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Delete failed');
+    catalog = catalog.filter((p) => p.slug !== editing.slug);
+    editing = null;
+    renderList();
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Ingredients: the section topic plus the ingredient list shown on the home page.
+// ---------------------------------------------------------------------------
+let ingredients = null;
+
+function loadIngredients() {
+  const body = document.getElementById('ingredientsBody');
+  body.innerHTML = '<p class="section-note">Loading ingredients…</p>';
+  fetch(`${API_BASE}/api/ingredients`, { cache: 'no-store' })
+    .catch(() => fetch('../data/ingredients.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the ingredients'))))
+    .then((data) => {
+      const topic = (data && data.topic) || {};
+      ingredients = {
+        topic: typeof topic === 'string'
+          ? topic
+          : [topic.lead, topic.accent].filter(Boolean).join(' ').trim(),
+        items: Array.isArray(data && data.items)
+          ? data.items.map((item) => ({ name: item.name || '', featured: !!item.featured }))
+          : [],
+      };
+      renderIngredients();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the ingredients. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncIngredientsFromDom() {
+  if (!ingredients) return;
+  const topic = document.getElementById('ingTopic');
+  if (topic) ingredients.topic = topic.value;
+  const rows = [...document.querySelectorAll('.ing-row')];
+  if (rows.length) {
+    ingredients.items = rows.map((row) => ({
+      name: row.querySelector('[data-ing-name]').value,
+      featured: row.querySelector('[data-ing-featured]').checked,
+    }));
+  }
+}
+
+function renderIngredients() {
+  const body = document.getElementById('ingredientsBody');
+  const data = ingredients || { topic: {}, items: [] };
+  document.getElementById('ingredientCount').textContent = data.items.length + ' items';
+
+  const rows = data.items.map((item, i) => `
+    <div class="ing-row" data-index="${i}">
+      <label class="ing-star" title="Show a star icon for this ingredient">
+        <input type="checkbox" data-ing-featured${item.featured ? ' checked' : ''} aria-label="Star icon for ${esc(item.name || 'this ingredient')}">
+        <span aria-hidden="true">&#9733;</span>
+      </label>
+      <input data-ing-name value="${esc(item.name)}" placeholder="Ingredient name">
+      <button class="btn small secondary" type="button" onclick="removeIngredient(${i})">Remove</button>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <p class="section-note">This is the 'Good skin is not luck…' section on the home page. Edit the topic, then add, rename, star or remove ingredients.</p>
+    <div class="grid2">
+      <div>
+        <label for="ingTopic">Topic</label>
+        <input id="ingTopic" value="${esc(data.topic)}" placeholder="Good skin is not luck, it's Ingredients">
+        <p class="upload-note">One line. The last word is shown in italics on the site.</p>
+      </div>
+    </div>
+    <div class="editor-block" style="border-top:none;padding-top:4px">
+      <h4>Ingredients</h4>
+      ${rows || '<p class="av-empty">No ingredients yet.</p>'}
+      <div class="editor-actions">
+        <button class="btn small secondary" type="button" onclick="addIngredient()">+ Add ingredient</button>
+        <button class="btn" type="button" onclick="saveIngredients(this)">Save ingredients</button>
+        <span class="editor-status" id="ingStatus"></span>
+      </div>
+    </div>
+  `;
+}
+
+function addIngredient() {
+  if (!ingredients) return;
+  syncIngredientsFromDom();
+  ingredients.items.push({ name: '', featured: false });
+  renderIngredients();
+}
+
+function removeIngredient(index) {
+  if (!ingredients) return;
+  syncIngredientsFromDom();
+  ingredients.items.splice(index, 1);
+  renderIngredients();
+}
+
+async function saveIngredients(btn) {
+  syncIngredientsFromDom();
+  const status = document.getElementById('ingStatus');
+  const payload = {
+    topic: String(ingredients.topic || '').trim(),
+    items: ingredients.items.filter((item) => item.name.trim()),
+  };
+
+  if (!payload.topic) {
+    status.textContent = 'Add a topic for the section.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (!payload.items.length) {
+    status.textContent = 'Add at least one ingredient.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/ingredients`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    ingredients = {
+      topic: typeof data.topic === 'string'
+        ? data.topic
+        : [data.topic.lead, data.topic.accent].filter(Boolean).join(' ').trim(),
+      items: data.items.map((item) => ({ name: item.name, featured: !!item.featured })),
+    };
+    renderIngredients();
+    const fresh = document.getElementById('ingStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Offer: the thin line above the header (badge, text, badge, button).
+// ---------------------------------------------------------------------------
+let offerData = null;
+
+function loadOffer() {
+  const body = document.getElementById('offerBody');
+  body.innerHTML = '<p class="section-note">Loading the offer line…</p>';
+  fetch(`${API_BASE}/api/offer`, { cache: 'no-store' })
+    .catch(() => fetch('../data/offer.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the offer line'))))
+    .then((data) => {
+      offerData = {
+        badgeLeft: String((data && data.badgeLeft) || ''),
+        text: String((data && data.text) || ''),
+        badgeRight: String((data && data.badgeRight) || ''),
+        cta: String((data && data.cta) || ''),
+      };
+      renderOffer();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the offer line. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncOfferFromDom() {
+  if (!offerData) return;
+  ['badgeLeft', 'text', 'badgeRight', 'cta'].forEach((field) => {
+    const input = document.getElementById('offer-' + field);
+    if (input) offerData[field] = input.value;
+  });
+}
+
+function renderOffer() {
+  const body = document.getElementById('offerBody');
+  const data = offerData || {};
+  body.innerHTML = `
+    <p class="section-note">The thin bar above the header: offer badge, line of text, highlighted badge and button. Leave a box empty to hide that part.</p>
+    <div class="grid2">
+      <div>
+        <label for="offer-badgeLeft">Offer badge (left)</label>
+        <input id="offer-badgeLeft" value="${esc(data.badgeLeft)}" placeholder="10% OFF">
+      </div>
+      <div>
+        <label for="offer-text">Words</label>
+        <input id="offer-text" value="${esc(data.text)}" placeholder="First order">
+      </div>
+      <div>
+        <label for="offer-badgeRight">Offer badge (highlighted)</label>
+        <input id="offer-badgeRight" value="${esc(data.badgeRight)}" placeholder="10% OFF">
+      </div>
+      <div>
+        <label for="offer-cta">Button</label>
+        <input id="offer-cta" value="${esc(data.cta)}" placeholder="Shop now">
+        <p class="upload-note">The arrow is added automatically.</p>
+      </div>
+    </div>
+    <div class="editor-actions" style="margin-top:14px">
+      <button class="btn" type="button" onclick="saveOffer(this)">Save offer line</button>
+      <span class="editor-status" id="offerStatus"></span>
+    </div>
+  `;
+}
+
+async function saveOffer(btn) {
+  syncOfferFromDom();
+  const status = document.getElementById('offerStatus');
+  const payload = {
+    badgeLeft: String(offerData.badgeLeft || '').trim(),
+    text: String(offerData.text || '').trim(),
+    badgeRight: String(offerData.badgeRight || '').trim(),
+    cta: String(offerData.cta || '').trim(),
+  };
+
+  if (!payload.badgeLeft && !payload.text && !payload.badgeRight && !payload.cta) {
+    status.textContent = 'Add something to show in the offer line.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/offer`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    offerData = {
+      badgeLeft: data.badgeLeft,
+      text: data.text,
+      badgeRight: data.badgeRight,
+      cta: data.cta,
+    };
+    renderOffer();
+    const fresh = document.getElementById('offerStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Home: the three hero lines on the left (kicker, two heading lines, button)
+// plus the hero photo.
+// ---------------------------------------------------------------------------
+let homeData = null;
+
+function loadHome() {
+  const body = document.getElementById('homeBody');
+  body.innerHTML = '<p class="section-note">Loading the home section…</p>';
+  fetch(`${API_BASE}/api/hero`, { cache: 'no-store' })
+    .catch(() => fetch('../data/hero.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the home section'))))
+    .then((data) => {
+      homeData = {
+        kicker: String((data && data.kicker) || ''),
+        titleTop: String((data && data.titleTop) || ''),
+        titleBottom: String((data && data.titleBottom) || ''),
+        cta: String((data && data.cta) || ''),
+        image: String((data && data.image) || ''),
+        imageAlt: String((data && data.imageAlt) || ''),
+      };
+      renderHome();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the home section. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncHomeFromDom() {
+  if (!homeData) return;
+  ['kicker', 'titleTop', 'titleBottom', 'cta', 'imageAlt'].forEach((field) => {
+    const input = document.getElementById('home-' + field);
+    if (input) homeData[field] = input.value;
+  });
+}
+
+function renderHome() {
+  const body = document.getElementById('homeBody');
+  const data = homeData || {};
+  const hasImage = !!data.image;
+  body.innerHTML = `
+    <p class="section-note">The first screen of the site: the small line above the heading, the two heading lines, the button and the photo.</p>
+    <div class="grid2">
+      <div>
+        <label for="home-kicker">Small line above the heading</label>
+        <input id="home-kicker" value="${esc(data.kicker)}" placeholder="HANDMADE BEAUTY">
+      </div>
+      <div>
+        <label for="home-cta">Button text</label>
+        <input id="home-cta" value="${esc(data.cta)}" placeholder="Explore collection">
+      </div>
+      <div>
+        <label for="home-titleTop">Heading line 1</label>
+        <input id="home-titleTop" value="${esc(data.titleTop)}" placeholder="Crafted with Care.">
+      </div>
+      <div>
+        <label for="home-titleBottom">Heading line 2 (shown in italic)</label>
+        <input id="home-titleBottom" value="${esc(data.titleBottom)}" placeholder="Made for You.">
+        <p class="upload-note">Leave empty to use a single heading line.</p>
+      </div>
+    </div>
+    <div class="seasonal-image-row">
+      <div class="seasonal-preview home-preview">${hasImage ? `<img src="${esc(assetUrl(data.image))}" alt="">` : '<span class="it-empty">No image</span>'}</div>
+      <div class="seasonal-image-actions">
+        <label class="btn small secondary" for="home-file">${hasImage ? 'Replace image' : 'Upload image'}</label>
+        <input id="home-file" type="file" accept="image/*" onchange="uploadHomeImage(this)">
+        ${hasImage ? '<button class="btn small secondary" type="button" onclick="removeHomeImage()">Remove image</button>' : ''}
+        <p class="upload-note" style="margin:0">Use a wide photo (around 1600×865). Any size is fitted to the same frame, so the soft pink fade stays identical.</p>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn" type="button" onclick="saveHome(this)">Save home section</button>
+      <span class="editor-status" id="homeStatus"></span>
+    </div>
+  `;
+}
+
+async function uploadHomeImage(input) {
+  const file = (input.files || [])[0];
+  if (!file || !homeData) return;
+  syncHomeFromDom();
+  const status = document.getElementById('homeStatus');
+  status.textContent = 'Uploading ' + file.name + '…';
+  status.className = 'editor-status';
+  try {
+    const data = await uploadFile(file);
+    homeData.image = data.src || '';
+    homeData.imageAlt = '';
+    renderHome();
+    const fresh = document.getElementById('homeStatus');
+    fresh.textContent = 'Image uploaded — press Save home section to publish it';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+  } finally {
+    input.value = '';
+  }
+}
+
+function removeHomeImage() {
+  if (!homeData) return;
+  syncHomeFromDom();
+  homeData.image = '';
+  renderHome();
+  const status = document.getElementById('homeStatus');
+  status.textContent = 'Image removed — press Save home section to take it off the site';
+  status.className = 'editor-status';
+}
+
+async function saveHome(btn) {
+  syncHomeFromDom();
+  const status = document.getElementById('homeStatus');
+  const payload = {
+    kicker: homeData.kicker.trim(),
+    titleTop: homeData.titleTop.trim(),
+    titleBottom: homeData.titleBottom.trim(),
+    cta: homeData.cta.trim(),
+    image: homeData.image,
+    imageAlt: homeData.imageAlt.trim(),
+  };
+
+  if (!payload.titleTop) {
+    status.textContent = 'Add the first heading line.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/hero`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    homeData = {
+      kicker: data.kicker,
+      titleTop: data.titleTop,
+      titleBottom: data.titleBottom,
+      cta: data.cta,
+      image: data.image || '',
+      imageAlt: data.imageAlt || '',
+    };
+    renderHome();
+    const fresh = document.getElementById('homeStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Footer: the description under the logo and every contact line, all editable
+// (add, edit, delete) and in the order they appear on the site.
+// ---------------------------------------------------------------------------
+let footerData = null;
+
+function loadFooter() {
+  const body = document.getElementById('footerBody');
+  body.innerHTML = '<p class="section-note">Loading the footer…</p>';
+  fetch(`${API_BASE}/api/footer`, { cache: 'no-store' })
+    .catch(() => fetch('../data/footer.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the footer'))))
+    .then((data) => {
+      footerData = {
+        description: String((data && data.description) || ''),
+        contacts: (Array.isArray(data && data.contacts) ? data.contacts : []).map((row) => ({
+          label: String((row && row.label) || ''),
+          text: String((row && row.text) || ''),
+          href: String((row && row.href) || ''),
+        })),
+      };
+      renderFooter();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the footer. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncFooterFromDom() {
+  if (!footerData) return;
+  const description = document.getElementById('footer-description');
+  if (description) footerData.description = description.value;
+  footerData.contacts.forEach((row, index) => {
+    ['label', 'text', 'href'].forEach((field) => {
+      const input = document.getElementById(`footer-${field}-${index}`);
+      if (input) row[field] = input.value;
+    });
+  });
+}
+
+function renderFooter() {
+  const body = document.getElementById('footerBody');
+  const data = footerData || { description: '', contacts: [] };
+  const rows = (data.contacts || []).map((row, index) => `
+    <div class="footer-row">
+      <input id="footer-label-${index}" value="${esc(row.label)}" placeholder="Label (WhatsApp)">
+      <input id="footer-text-${index}" value="${esc(row.text)}" placeholder="Shown text (+91 70806 08059)">
+      <input id="footer-href-${index}" value="${esc(row.href)}" placeholder="Link (https://wa.me/91…)">
+      <button class="btn small secondary" type="button" onclick="removeFooterRow(${index})" aria-label="Delete this line">Delete</button>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <p class="section-note">The footer at the very bottom of every page. Edit the description under the NikS logo and every contact line; add or delete lines as needed.</p>
+    <label for="footer-description">Description under the logo</label>
+    <textarea id="footer-description" rows="3" placeholder="NikS Cosmetics creates handmade beauty products…">${esc(data.description)}</textarea>
+    <h4 class="editor-title" style="margin:18px 0 6px">Contact lines</h4>
+    <p class="section-note" style="margin:0 0 8px">Label is optional (leave it empty for a plain email address). Text is what visitors read; link is where it goes.</p>
+    <div class="footer-rows">${rows || '<p class="it-empty">No contact lines yet — add one below.</p>'}</div>
+    <div class="editor-actions" style="margin-top:12px">
+      <button class="btn small secondary" type="button" onclick="addFooterRow()">+ Add contact line</button>
+      <button class="btn" type="button" onclick="saveFooter(this)">Save footer</button>
+      <span class="editor-status" id="footerStatus"></span>
+    </div>
+  `;
+}
+
+function addFooterRow() {
+  if (!footerData) return;
+  syncFooterFromDom();
+  footerData.contacts.push({ label: '', text: '', href: '' });
+  renderFooter();
+  const last = document.getElementById(`footer-text-${footerData.contacts.length - 1}`);
+  if (last) last.focus();
+}
+
+function removeFooterRow(index) {
+  if (!footerData) return;
+  syncFooterFromDom();
+  footerData.contacts.splice(index, 1);
+  renderFooter();
+  const status = document.getElementById('footerStatus');
+  status.textContent = 'Line deleted — press Save footer to publish it';
+  status.className = 'editor-status';
+}
+
+async function saveFooter(btn) {
+  syncFooterFromDom();
+  const status = document.getElementById('footerStatus');
+  const payload = {
+    description: footerData.description.trim(),
+    contacts: footerData.contacts
+      .map((row) => ({
+        label: row.label.trim(),
+        text: row.text.trim(),
+        href: row.href.trim(),
+      }))
+      .filter((row) => row.text),
+  };
+
+  if (!payload.description) {
+    status.textContent = 'Add the description shown under the logo.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (!payload.contacts.length) {
+    status.textContent = 'Keep at least one contact line.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/footer`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    footerData = {
+      description: data.description,
+      contacts: (data.contacts || []).map((row) => ({ label: row.label, text: row.text, href: row.href })),
+    };
+    renderFooter();
+    const fresh = document.getElementById('footerStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+    const count = document.getElementById('footerCount');
+    if (count) count.textContent = footerData.contacts.length + (footerData.contacts.length === 1 ? ' line' : ' lines');
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Contact: the dark band at the end of the home page (heading, WhatsApp,
+// email, Instagram) — every detail is edited here.
+// ---------------------------------------------------------------------------
+let contactData = null;
+
+function loadContact() {
+  const body = document.getElementById('contactBody');
+  body.innerHTML = '<p class="section-note">Loading the contact details…</p>';
+  fetch(`${API_BASE}/api/contact`, { cache: 'no-store' })
+    .catch(() => fetch('../data/contact.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the contact details'))))
+    .then((data) => {
+      contactData = {
+        heading: String((data && data.heading) || ''),
+        subtitle: String((data && data.subtitle) || ''),
+        whatsapp: String((data && data.whatsapp) || ''),
+        whatsappLabel: String((data && data.whatsappLabel) || ''),
+        email: String((data && data.email) || ''),
+        emailLabel: String((data && data.emailLabel) || ''),
+        instagram: String((data && data.instagram) || ''),
+        instagramLabel: String((data && data.instagramLabel) || ''),
+        qr: String((data && data.qr) || ''),
+      };
+      renderContact();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the contact details. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncContactFromDom() {
+  if (!contactData) return;
+  Object.keys(contactData).forEach((field) => {
+    const input = document.getElementById('contact-' + field);
+    if (input) contactData[field] = input.value;
+  });
+}
+
+function renderContact() {
+  const body = document.getElementById('contactBody');
+  const data = contactData || {};
+  body.innerHTML = `
+    <p class="section-note">The contact band at the end of the home page. Change the heading, subtitle, WhatsApp number, email and Instagram handle used by the buttons and links.</p>
+    <div class="grid2">
+      <div>
+        <label for="contact-heading">Heading</label>
+        <input id="contact-heading" value="${esc(data.heading)}" placeholder="What if glow is one message away?">
+      </div>
+      <div>
+        <label for="contact-subtitle">Subtitle</label>
+        <input id="contact-subtitle" value="${esc(data.subtitle)}" placeholder="WhatsApp or email us — we're happy to help.">
+      </div>
+      <div>
+        <label for="contact-whatsapp">WhatsApp number</label>
+        <input id="contact-whatsapp" value="${esc(data.whatsapp)}" placeholder="917080608059">
+        <p class="upload-note">Digits only, with the country code (91 for India).</p>
+      </div>
+      <div>
+        <label for="contact-whatsappLabel">WhatsApp button text</label>
+        <input id="contact-whatsappLabel" value="${esc(data.whatsappLabel)}" placeholder="WhatsApp Us">
+      </div>
+      <div>
+        <label for="contact-email">Email address</label>
+        <input id="contact-email" type="email" value="${esc(data.email)}" placeholder="nikscosmeticss@gmail.com">
+      </div>
+      <div>
+        <label for="contact-emailLabel">Email button text</label>
+        <input id="contact-emailLabel" value="${esc(data.emailLabel)}" placeholder="Email Us">
+      </div>
+      <div>
+        <label for="contact-instagram">Instagram handle</label>
+        <input id="contact-instagram" value="${esc(data.instagram)}" placeholder="niks_cosmetics_">
+        <p class="upload-note">Without the @ — it is added on the site.</p>
+      </div>
+      <div>
+        <label for="contact-instagramLabel">Instagram label</label>
+        <input id="contact-instagramLabel" value="${esc(data.instagramLabel)}" placeholder="Follow us on Instagram">
+      </div>
+    </div>
+
+    <h4 class="editor-title" style="margin:18px 0 6px">QR code</h4>
+    <p class="section-note" style="margin:0 0 8px">The QR image shown on the Instagram card in the contact section — upload a new one whenever your Instagram link changes.</p>
+    <div class="seasonal-image-row">
+      <div class="seasonal-preview">${data.qr ? `<img src="${esc(assetUrl(data.qr))}" alt="Instagram QR code">` : '<span class="it-empty">No QR code</span>'}</div>
+      <div class="seasonal-image-actions">
+        <label class="btn small secondary" for="contact-file">${data.qr ? 'Replace QR code' : 'Upload QR code'}</label>
+        <input id="contact-file" type="file" accept="image/*" onchange="uploadContactQr(this)">
+        ${data.qr ? '<button class="btn small secondary" type="button" onclick="removeContactQr()">Remove QR code</button>' : ''}
+      </div>
+    </div>
+    <div class="editor-actions" style="margin-top:14px">
+      <button class="btn" type="button" onclick="saveContact(this)">Save contact details</button>
+      <span class="editor-status" id="contactStatus"></span>
+    </div>
+  `;
+}
+
+async function saveContact(btn) {
+  syncContactFromDom();
+  const status = document.getElementById('contactStatus');
+  const payload = {
+    heading: contactData.heading.trim(),
+    subtitle: contactData.subtitle.trim(),
+    whatsapp: String(contactData.whatsapp).replace(/[^\d]/g, ''),
+    whatsappLabel: contactData.whatsappLabel.trim(),
+    email: contactData.email.trim(),
+    emailLabel: contactData.emailLabel.trim(),
+    instagram: String(contactData.instagram).replace(/^@+/, '').trim(),
+    instagramLabel: contactData.instagramLabel.trim(),
+    qr: String(contactData.qr || '').trim(),
+  };
+
+  if (!payload.heading) {
+    status.textContent = 'Add a heading for the section.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (!payload.whatsapp) {
+    status.textContent = 'Add the WhatsApp number (digits only).';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (!payload.email || payload.email.indexOf('@') < 1) {
+    status.textContent = 'Add a valid email address.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (!payload.instagram) {
+    status.textContent = 'Add the Instagram handle.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/contact`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    contactData = {
+      heading: data.heading,
+      subtitle: data.subtitle,
+      whatsapp: data.whatsapp,
+      whatsappLabel: data.whatsappLabel,
+      email: data.email,
+      emailLabel: data.emailLabel,
+      instagram: data.instagram,
+      instagramLabel: data.instagramLabel,
+      qr: data.qr || '',
+    };
+    renderContact();
+    const fresh = document.getElementById('contactStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+async function uploadContactQr(input) {
+  const file = (input.files || [])[0];
+  if (!file || !contactData) return;
+  syncContactFromDom();
+  const status = document.getElementById('contactStatus');
+  status.textContent = 'Uploading ' + file.name + '…';
+  status.className = 'editor-status';
+  try {
+    const data = await uploadFile(file);
+    contactData.qr = data.src || '';
+    renderContact();
+    const fresh = document.getElementById('contactStatus');
+    fresh.textContent = 'QR code uploaded — press Save contact details to publish it';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+  } finally {
+    input.value = '';
+  }
+}
+
+function removeContactQr() {
+  if (!contactData) return;
+  syncContactFromDom();
+  contactData.qr = '';
+  renderContact();
+  const status = document.getElementById('contactStatus');
+  status.textContent = 'QR code removed — press Save contact details to take it off the site';
+  status.className = 'editor-status';
+}
+
+// ---------------------------------------------------------------------------
+// Seasonal offer: the "Festive Glow Offer" band on the home page.
+// ---------------------------------------------------------------------------
+let seasonalData = null;
+
+function loadSeasonal() {
+  const body = document.getElementById('seasonalBody');
+  body.innerHTML = '<p class="section-note">Loading the offer…</p>';
+  fetch(`${API_BASE}/api/seasonal`, { cache: 'no-store' })
+    .catch(() => fetch('../data/seasonal.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the offer'))))
+    .then((data) => {
+      seasonalData = {
+        kicker: String((data && data.kicker) || ''),
+        title: String((data && data.title) || ''),
+        subtitle: String((data && data.subtitle) || ''),
+        message: String((data && data.message) || ''),
+        percentage: String((data && data.percentage) || ''),
+        description: String((data && data.description) || ''),
+        from: String((data && data.from) || ''),
+        to: String((data && data.to) || ''),
+        image: String((data && data.image) || ''),
+        imageAlt: String((data && data.imageAlt) || ''),
+      };
+      renderSeasonal();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the offer. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncSeasonalFromDom() {
+  if (!seasonalData) return;
+  ['kicker', 'title', 'subtitle', 'message', 'percentage', 'description', 'from', 'to', 'imageAlt'].forEach((field) => {
+    const input = document.getElementById('seasonal-' + field);
+    if (input) seasonalData[field] = input.value;
+  });
+}
+
+function renderSeasonal() {
+  const body = document.getElementById('seasonalBody');
+  const data = seasonalData || {};
+  const hasImage = !!data.image;
+
+  body.innerHTML = `
+    <p class="section-note">The offer band on the home page: kicker, title, subtitle, one message, an optional image, and the dates it runs between. Outside those dates the offer body is hidden on the site.</p>
+    <div class="grid2">
+      <div>
+        <label for="seasonal-kicker">Kicker</label>
+        <input id="seasonal-kicker" value="${esc(data.kicker)}" placeholder="Limited Time">
+      </div>
+      <div>
+        <label for="seasonal-title">Title</label>
+        <input id="seasonal-title" value="${esc(data.title)}" placeholder="Festive Glow Offer">
+      </div>
+      <div>
+        <label for="seasonal-subtitle">Subtitle</label>
+        <input id="seasonal-subtitle" value="${esc(data.subtitle)}" placeholder="Special deals for the season">
+      </div>
+      <div>
+        <label for="seasonal-message">Message (shown on the site)</label>
+        <textarea id="seasonal-message" rows="2" placeholder="No festive glow offers right now — check back soon!">${esc(data.message)}</textarea>
+      </div>
+      <div>
+        <label for="seasonal-percentage">Offer percentage (optional)</label>
+        <input id="seasonal-percentage" value="${esc(data.percentage)}" placeholder="20">
+        <p class="upload-note" style="margin:0">Just the number — shown on the site as, for example, "20% OFF".</p>
+      </div>
+      <div>
+        <label for="seasonal-description">Description (optional)</label>
+        <textarea id="seasonal-description" rows="2" placeholder="A longer description of the offer, shown under the percentage on the site.">${esc(data.description)}</textarea>
+      </div>
+      <div>
+        <label for="seasonal-from">From date</label>
+        <input id="seasonal-from" type="date" value="${esc(data.from)}">
+      </div>
+      <div>
+        <label for="seasonal-to">To date</label>
+        <input id="seasonal-to" type="date" value="${esc(data.to)}">
+        <p class="upload-note">Leave both empty to show the offer all the time.</p>
+      </div>
+    </div>
+    <div class="seasonal-image-row">
+      <div class="seasonal-preview">${hasImage ? `<img src="${esc(assetUrl(data.image))}" alt="">` : '<span class="it-empty">No image</span>'}</div>
+      <div class="seasonal-image-actions">
+        <label class="btn small secondary" for="seasonal-file">${hasImage ? 'Replace image' : 'Upload image'}</label>
+        <input id="seasonal-file" type="file" accept="image/*" onchange="uploadSeasonalImage(this)">
+        ${hasImage ? '<button class="btn small secondary" type="button" onclick="removeSeasonalImage()">Remove image</button>' : ''}
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn" type="button" onclick="saveSeasonal(this)">Save offer</button>
+      <span class="editor-status" id="seasonalStatus"></span>
+    </div>
+  `;
+}
+
+async function uploadSeasonalImage(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  syncSeasonalFromDom();
+  const status = document.getElementById('seasonalStatus');
+  status.textContent = 'Uploading ' + file.name + '…';
+  status.className = 'editor-status';
+  try {
+    const form = new FormData();
+    form.append('file', file);
+    const res = await fetch(`${API_BASE}/api/catalog/upload`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: form,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+    seasonalData.image = data.src || '';
+    seasonalData.imageAlt = '';
+    renderSeasonal();
+    const fresh = document.getElementById('seasonalStatus');
+    fresh.textContent = 'Image uploaded — press Save offer to publish it';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+  } finally {
+    input.value = '';
+  }
+}
+
+function removeSeasonalImage() {
+  if (!seasonalData) return;
+  syncSeasonalFromDom();
+  seasonalData.image = '';
+  renderSeasonal();
+  const status = document.getElementById('seasonalStatus');
+  status.textContent = 'Image removed — press Save offer to publish it';
+  status.className = 'editor-status ok';
+}
+
+async function saveSeasonal(btn) {
+  syncSeasonalFromDom();
+  const status = document.getElementById('seasonalStatus');
+  const payload = {
+    kicker: seasonalData.kicker.trim(),
+    title: seasonalData.title.trim(),
+    subtitle: seasonalData.subtitle.trim(),
+    message: seasonalData.message.trim(),
+    percentage: seasonalData.percentage.trim(),
+    description: seasonalData.description.trim(),
+    from: seasonalData.from,
+    to: seasonalData.to,
+    image: seasonalData.image,
+    imageAlt: seasonalData.imageAlt.trim(),
+  };
+
+  if (!payload.title) {
+    status.textContent = 'Add a title for the offer.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (payload.from && payload.to && payload.from > payload.to) {
+    status.textContent = 'The "from" date must be before the "to" date.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/seasonal`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    seasonalData = {
+      kicker: data.kicker,
+      title: data.title,
+      subtitle: data.subtitle,
+      message: data.message,
+      percentage: data.percentage,
+      description: data.description,
+      from: data.from,
+      to: data.to,
+      image: data.image,
+      imageAlt: data.imageAlt,
+    };
+    renderSeasonal();
+    const fresh = document.getElementById('seasonalStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Interaction: the media slides in the gallery below the shop section.
+// ---------------------------------------------------------------------------
+let interactionSlides = null;
+
+function loadInteraction() {
+  const body = document.getElementById('interactionBody');
+  body.innerHTML = '<p class="section-note">Loading the slides…</p>';
+  fetch(`${API_BASE}/api/interaction`, { cache: 'no-store' })
+    .catch(() => fetch('../data/interaction.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the slides'))))
+    .then((data) => {
+      interactionSlides = Array.isArray(data && data.slides)
+        ? data.slides.map((slide) => ({ kind: slide.kind || 'image', src: slide.src || '', poster: slide.poster || '', alt: slide.alt || '' }))
+        : [];
+      renderInteraction();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the slides. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncInteractionFromDom() {
+  if (!interactionSlides) return;
+  const rows = [...document.querySelectorAll('.it-row')];
+  if (!rows.length) return;
+  // The description is no longer edited here; keep whatever each slide already had.
+  interactionSlides = rows.map((row) => ({
+    kind: row.querySelector('[data-it-kind]').value,
+    src: row.dataset.src || '',
+    poster: row.dataset.poster || '',
+    alt: row.dataset.alt || '',
+  }));
+}
+
+function interactionPreview(slide) {
+  if (!slide.src) return '<span class="it-empty">No file yet</span>';
+  if (slide.kind === 'video') {
+    const poster = slide.poster ? ' poster="' + esc(slide.poster) + '"' : '';
+    // #t=0.3 makes the browser paint a real frame instead of a blank box.
+    return `<video muted playsinline preload="metadata"${poster}><source src="${esc(assetUrl(slide.src))}#t=0.3"></video>`;
+  }
+  return `<img src="${esc(assetUrl(slide.src))}" alt="">`;
+}
+
+function renderInteraction() {
+  const body = document.getElementById('interactionBody');
+  const slides = interactionSlides || [];
+  document.getElementById('interactionCount').textContent = slides.length + ' slides';
+
+  const rows = slides.map((slide, i) => `
+    <div class="it-row" data-index="${i}" data-src="${esc(slide.src)}" data-poster="${esc(slide.poster)}" data-alt="${esc(slide.alt)}">
+      <div class="it-preview">${interactionPreview(slide)}</div>
+      <div class="it-fields">
+        <select data-it-kind aria-label="Slide type">
+          <option value="image"${slide.kind === 'image' ? ' selected' : ''}>Photo</option>
+          <option value="video"${slide.kind === 'video' ? ' selected' : ''}>Video</option>
+          ${slide.kind === 'slider' ? '<option value="slider" selected>Before / after (drag)</option>' : ''}
+        </select>
+        <div class="it-upload">
+          <label class="btn small secondary" for="it-file-${i}">${slide.src ? 'Replace file' : 'Choose file'}</label>
+          <input id="it-file-${i}" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" onchange="uploadInteractionMedia(${i}, this)">
+          <span class="it-file">${esc(slide.src.split('/').pop())}</span>
+        </div>
+      </div>
+      <button class="btn small secondary" type="button" onclick="removeInteractionSlide(${i})">Remove</button>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <p class="section-note">The gallery of slides below the shop section. Add, replace or remove slides — the first one shows first on phones. New slides are photos or videos; the existing before/after (drag) slide stays as it is. There is no heading on the site for this section.</p>
+    ${rows || '<p class="av-empty">No slides yet.</p>'}
+    <div class="editor-actions">
+      <button class="btn small secondary" type="button" onclick="addInteractionSlide()">+ Add slide</button>
+      <button class="btn" type="button" onclick="saveInteraction(this)">Save slides</button>
+      <span class="editor-status" id="interactionStatus"></span>
+    </div>
+  `;
+}
+
+function updateInteractionPreview(row) {
+  const preview = row.querySelector('.it-preview');
+  const kind = row.querySelector('[data-it-kind]').value;
+  if (preview) preview.innerHTML = interactionPreview({ kind, src: row.dataset.src, poster: row.dataset.poster });
+}
+
+function addInteractionSlide() {
+  if (!interactionSlides) return;
+  syncInteractionFromDom();
+  interactionSlides.push({ kind: 'image', src: '', poster: '', alt: '' });
+  renderInteraction();
+}
+
+function removeInteractionSlide(index) {
+  if (!interactionSlides) return;
+  syncInteractionFromDom();
+  interactionSlides.splice(index, 1);
+  renderInteraction();
+}
+
+async function uploadInteractionMedia(index, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  syncInteractionFromDom();
+  const status = document.getElementById('interactionStatus');
+  const row = input.closest('.it-row');
+  status.textContent = 'Uploading ' + file.name + '…';
+  status.className = 'editor-status';
+
+  try {
+    const form = new FormData();
+    form.append('file', file);
+    const res = await fetch(`${API_BASE}/api/catalog/upload`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: form,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+
+    row.dataset.src = data.src || '';
+    row.dataset.poster = '';
+    row.querySelector('[data-it-kind]').value = data.type === 'video' ? 'video' : 'image';
+    row.querySelector('.it-file').textContent = String(data.src || '').split('/').pop();
+    updateInteractionPreview(row);
+    status.textContent = 'Uploaded — press Save slides to publish it';
+    status.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+  } finally {
+    input.value = '';
+  }
+}
+
+async function saveInteraction(btn) {
+  syncInteractionFromDom();
+  const status = document.getElementById('interactionStatus');
+  const slides = (interactionSlides || []).filter((slide) => slide.src);
+
+  if (!slides.length) {
+    status.textContent = 'Add at least one slide with a file.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (slides.length !== interactionSlides.length) {
+    status.textContent = 'A slide has no file yet — upload one or remove that slide.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/interaction`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify({ slides }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    interactionSlides = data.slides.map((slide) => ({
+      kind: slide.kind,
+      src: slide.src,
+      poster: slide.poster || '',
+      alt: slide.alt || '',
+    }));
+    renderInteraction();
+    const fresh = document.getElementById('interactionStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+    btn.disabled = false;
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Running line: the scrolling strip of words above the shop section.
+// ---------------------------------------------------------------------------
+let marqueeWords = null;
+
+function loadMarquee() {
+  const body = document.getElementById('marqueeBody');
+  body.innerHTML = '<p class="section-note">Loading the running line…</p>';
+  fetch(`${API_BASE}/api/marquee`, { cache: 'no-store' })
+    .catch(() => fetch('../data/marquee.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the running line'))))
+    .then((data) => {
+      marqueeWords = Array.isArray(data && data.words) ? data.words.slice() : [];
+      renderMarquee();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the running line. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncMarqueeFromDom() {
+  if (!marqueeWords) return;
+  const rows = [...document.querySelectorAll('.mq-row')];
+  if (rows.length) marqueeWords = rows.map((row) => row.querySelector('[data-mq-word]').value);
+}
+
+function renderMarquee() {
+  const body = document.getElementById('marqueeBody');
+  const words = marqueeWords || [];
+  document.getElementById('marqueeCount').textContent = words.length + ' words';
+
+  const rows = words.map((word, i) => `
+    <div class="mq-row" data-index="${i}">
+      <input data-mq-word value="${esc(word)}" placeholder="e.g. Handmade" aria-label="Running line word ${i + 1}">
+      <button class="btn small secondary" type="button" onclick="removeMarqueeWord(${i})">Remove</button>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <p class="section-note">The scrolling strip of words above the shop section. Each word is shown with a sparkle.</p>
+    ${rows || '<p class="av-empty">No words yet.</p>'}
+    <div class="editor-actions">
+      <button class="btn small secondary" type="button" onclick="addMarqueeWord()">+ Add word</button>
+      <button class="btn" type="button" onclick="saveMarquee(this)">Save running line</button>
+      <span class="editor-status" id="marqueeStatus"></span>
+    </div>
+  `;
+}
+
+function addMarqueeWord() {
+  if (!marqueeWords) return;
+  syncMarqueeFromDom();
+  marqueeWords.push('');
+  renderMarquee();
+}
+
+function removeMarqueeWord(index) {
+  if (!marqueeWords) return;
+  syncMarqueeFromDom();
+  marqueeWords.splice(index, 1);
+  renderMarquee();
+}
+
+async function saveMarquee(btn) {
+  syncMarqueeFromDom();
+  const status = document.getElementById('marqueeStatus');
+  const words = marqueeWords.map((word) => String(word || '').trim()).filter(Boolean);
+
+  if (!words.length) {
+    status.textContent = 'Add at least one word.';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/marquee`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify({ words }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    marqueeWords = data.words.slice();
+    renderMarquee();
+    const fresh = document.getElementById('marqueeStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// About: the "journey" heading plus the icon/title/text cards on the home page.
+// ---------------------------------------------------------------------------
+let aboutData = null;
+
+function aboutIcons() {
+  return window.NIKS_ABOUT_ICONS || {};
+}
+
+function aboutIconKeys() {
+  return Object.keys(aboutIcons());
+}
+
+function aboutIconSvg(key) {
+  const icons = aboutIcons();
+  const icon = icons[key] || icons.heart || aboutIconKeys().map((k) => icons[k])[0];
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+    + (icon ? icon.path : '') + '</svg>';
+}
+
+function loadAbout() {
+  const body = document.getElementById('aboutBody');
+  body.innerHTML = '<p class="section-note">Loading the section…</p>';
+  fetch(`${API_BASE}/api/about`, { cache: 'no-store' })
+    .catch(() => fetch('../data/about.json', { cache: 'no-store' }))
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the about section'))))
+    .then((data) => {
+      aboutData = {
+        topic: String((data && data.topic) || '').trim(),
+        items: Array.isArray(data && data.items)
+          ? data.items.map((item) => ({ icon: item.icon || 'heart', title: item.title || '', text: item.text || '' }))
+          : [],
+      };
+      renderAbout();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load the about section. Start the backend (node server.js in /backend) or serve the site from the project folder.</p>';
+    });
+}
+
+function syncAboutFromDom() {
+  if (!aboutData) return;
+  const topic = document.getElementById('aboutTopic');
+  if (topic) aboutData.topic = topic.value;
+  const rows = [...document.querySelectorAll('.ab-row')];
+  if (rows.length) {
+    aboutData.items = rows.map((row) => ({
+      icon: row.querySelector('[data-ab-icon]').value,
+      title: row.querySelector('[data-ab-title]').value,
+      text: row.querySelector('[data-ab-text]').value,
+    }));
+  }
+}
+
+function renderAbout() {
+  const body = document.getElementById('aboutBody');
+  const data = aboutData || { topic: '', items: [] };
+  document.getElementById('aboutCount').textContent = data.items.length + ' cards';
+
+  const icons = aboutIcons();
+  const keys = aboutIconKeys();
+  const options = (selected) => keys.map((key) =>
+    `<option value="${key}"${key === selected ? ' selected' : ''}>${esc(icons[key].label)}</option>`
+  ).join('');
+
+  const rows = data.items.map((item, i) => `
+    <div class="ab-row" data-index="${i}">
+      <div class="ab-icon" data-ab-preview>${aboutIconSvg(item.icon)}</div>
+      <div class="ab-fields">
+        <select data-ab-icon aria-label="Symbol" onchange="updateAboutIcon(this)">${options(item.icon)}</select>
+        <input data-ab-title value="${esc(item.title)}" placeholder="Card title">
+        <textarea data-ab-text rows="2" placeholder="Card description">${esc(item.text)}</textarea>
+      </div>
+      <button class="btn small secondary" type="button" onclick="removeAboutCard(${i})">Remove</button>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <p class="section-note">The \"journey\" section on the home page. Edit the topic, then give each card a symbol, title and description.</p>
+    <div class="grid2">
+      <div>
+        <label for="aboutTopic">Topic</label>
+        <input id="aboutTopic" value="${esc(data.topic)}" placeholder="The Journey Behind Our Brand">
+        <p class="upload-note">One line. The last word is shown in italics on the site.</p>
+      </div>
+    </div>
+    <div class="editor-block" style="border-top:none;padding-top:4px">
+      <h4>Cards</h4>
+      ${rows || '<p class="av-empty">No cards yet.</p>'}
+      <div class="editor-actions">
+        <button class="btn small secondary" type="button" onclick="addAboutCard()">+ Add card</button>
+        <button class="btn" type="button" onclick="saveAbout(this)">Save about section</button>
+        <span class="editor-status" id="aboutStatus"></span>
+      </div>
+    </div>
+  `;
+}
+
+function updateAboutIcon(select) {
+  const preview = select.closest('.ab-row').querySelector('[data-ab-preview]');
+  if (preview) preview.innerHTML = aboutIconSvg(select.value);
+}
+
+function addAboutCard() {
+  if (!aboutData) return;
+  syncAboutFromDom();
+  aboutData.items.push({ icon: 'heart', title: '', text: '' });
+  renderAbout();
+}
+
+function removeAboutCard(index) {
+  if (!aboutData) return;
+  syncAboutFromDom();
+  aboutData.items.splice(index, 1);
+  renderAbout();
+}
+
+async function saveAbout(btn) {
+  syncAboutFromDom();
+  const status = document.getElementById('aboutStatus');
+  const payload = {
+    topic: String(aboutData.topic || '').trim(),
+    items: aboutData.items.filter((item) => item.title.trim()),
+  };
+
+  if (!payload.topic) {
+    status.textContent = 'Add a topic for the section.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (!payload.items.length) {
+    status.textContent = 'Add at least one card (it needs a title).';
+    status.className = 'editor-status err';
+    return;
+  }
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/about`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    aboutData = {
+      topic: data.topic,
+      items: data.items.map((item) => ({ icon: item.icon, title: item.title, text: item.text })),
+    };
+    renderAbout();
+    const fresh = document.getElementById('aboutStatus');
+    fresh.textContent = 'Saved — live on the site. Languages update automatically.';
+    fresh.className = 'editor-status ok';
+  } catch (err) {
+    status.textContent = err.message + ' (is the backend running on port 5000?)';
+    status.className = 'editor-status err';
+    btn.disabled = false;
+  }
+}
+
+// Auto-login if token already stored
+if (token) enterDashboard();
+</script>
+</body>
+</html>

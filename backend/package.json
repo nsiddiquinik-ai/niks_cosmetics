@@ -1,0 +1,22 @@
+{
+  "name": "niks-cosmetics-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Niks Cosmetics - products, orders, admin, payments",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "google-spreadsheet": "^4.1.4",
+    "google-auth-library": "^9.14.1",
+    "cloudinary": "^2.5.1",
+    "multer": "^1.4.5-lts.1",
+    "resend": "^4.0.1",
+    "razorpay": "^2.9.5",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -23,12 +23,16 @@
 
 /* ---- The 3-slide swipeable gallery that holds it, the demo video, and the gift-packaging photo ---- */
 .ing-gallery{position:relative}
-.ing-viewport{aspect-ratio:6/5;overflow:hidden;background:var(--pink-light);touch-action:pan-y;cursor:grab;user-select:none;box-shadow:var(--shadow)}
+.ing-viewport{aspect-ratio:6/5;overflow-x:auto;overflow-y:hidden;background:var(--pink-light);touch-action:pan-x pan-y;cursor:grab;user-select:none;box-shadow:var(--shadow);border-radius:0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.ing-viewport::-webkit-scrollbar{display:none}
 .ing-viewport.is-dragging{cursor:grabbing}
-.ing-track{display:flex;width:100%;height:100%;transition:transform .3s ease}
-.ing-slide{flex:0 0 100%;min-width:0;height:100%;overflow:hidden;position:relative}
-/* Show every photo and the video in full — nothing cropped out of frame. */
-.ing-slide img,.ing-slide video{display:block;width:100%;height:100%;object-fit:contain}
+.ing-track{display:flex;width:100%;height:100%}
+.ing-slide{flex:0 0 100%;min-width:0;height:100%;overflow:hidden;position:relative;scroll-snap-align:start}
+/* The slides scroll sideways on their own — no dots, no scrollbar. */
+.ing-dots{display:none!important}
+/* Show every photo and the video in full — nothing cropped out of frame.
+   Square (sharp) edges on every slide, including future uploads. */
+.ing-slide img,.ing-slide video{display:block;width:100%;height:100%;object-fit:contain;border-radius:0}
 /* Clip the video through a separate wrapper so its composited playback
    surface cannot paint the edge seam. Trim right/bottom on every screen
    throughout playback; never trim the top or left. */
@@ -68,11 +72,11 @@ html[data-theme="dark"] .ing-dots button[aria-pressed="true"]::before{background
 /* ---- Laptop/desktop: show all three side by side, no swiping needed ---- */
 @media(min-width:1024px){
   .ing-gallery{max-width:none;width:100%}
-  .ing-viewport{aspect-ratio:auto;height:auto;overflow:visible;background:transparent;box-shadow:none;cursor:default;touch-action:auto}
+  .ing-viewport{aspect-ratio:auto;height:auto;overflow-x:auto;overflow-y:hidden;background:transparent;box-shadow:none;cursor:grab;touch-action:pan-x pan-y}
   /* All three cards share the same height; each one's width is set by its
      own true proportions, so there's no dead/filler space inside any card
      — just the one real gap between them, equal every time. */
-  .ing-track{display:flex;justify-content:center;align-items:stretch;gap:24px;width:100%;height:clamp(220px,26vw,350px);transform:none!important;transition:none}
+  .ing-track{display:flex;justify-content: safe center;align-items:stretch;gap:24px;width:100%;height:clamp(220px,26vw,350px)}
   .ing-slide{flex:0 0 auto;width:auto;height:100%;overflow:hidden;background:none;box-shadow:none}
   .ing-slide.ing-before-after{aspect-ratio:6/5;align-items:stretch}
   .ing-slide:nth-child(2){aspect-ratio:1/1}
@@ -87,5 +91,15 @@ html[data-theme="dark"] .ing-dots button[aria-pressed="true"]::before{background
   /* Fill the box top to bottom — no white strip above/below the photo. */
   .ing-slide.ing-before-after .niks-lip-slider{position:absolute;top:-2%;left:-2%;width:104%;height:104%;display:flex;flex-direction:column;border:0;outline:0}
   .ing-slide.ing-before-after .niks-lip-slider .photo{flex:1;min-height:0;aspect-ratio:auto}
-  .ing-dots{display:none}
+  /* More slides than fit on one row: the row scrolls sideways. */
+  .ing-gallery.ing-many .ing-track{justify-content:flex-start}
+}
+
+/* Slides are built from the admin dashboard, so on laptop/desktop each slide
+   takes its proportions from its kind rather than from its position. */
+@media(min-width:1024px){
+  .ing-slide[data-kind="video"]{aspect-ratio:1/1}
+  .ing-slide[data-kind="image"]{aspect-ratio:1039/1319}
+  .ing-slide[data-kind="slider"],.ing-slide.ing-before-after{aspect-ratio:6/5}
+  .ing-slide[data-kind="image"] img{position:absolute;top:-2%;left:-2%;width:104%;height:104%;max-width:none;border:0;outline:0}
 }
