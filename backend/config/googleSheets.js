@@ -16,7 +16,7 @@ const ORDERS_HEADERS = [
   'requestItems', 'quoteJson', 'razorpayOrderId', 'razorpaySignature'
 ];
 const SETTINGS_HEADERS = ['key', 'value', 'updatedAt'];
-const CUSTOMERS_HEADERS = ['email', 'name', 'phone', 'password', 'createdAt', 'lastLoginAt'];
+const CUSTOMERS_HEADERS = ['email', 'name', 'password', 'createdAt', 'lastLoginAt'];
 const REVIEWS_HEADERS = ['product', 'name', 'email', 'rating', 'text', 'createdAt'];
 
 let docInstance = null;
