@@ -7,7 +7,7 @@
   const ROOT = script ? new URL('../', script.src) : new URL('./', location.href);
   const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? 'http://localhost:5000'
-    : 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com';
+    : 'https://niks-cosmetics.onrender.com';
 
   const ICONS = window.NIKS_ABOUT_ICONS || {};
 

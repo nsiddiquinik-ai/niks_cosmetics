@@ -8,7 +8,7 @@
   const ROOT = script ? new URL('../', script.src) : new URL('./', location.href);
   const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? 'http://localhost:5000'
-    : 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com';
+    : 'https://niks-cosmetics.onrender.com';
 
   const ARROW_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
   const ARROW_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';

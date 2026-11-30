@@ -25,7 +25,7 @@
   var SEASONAL_ROOT = seasonalScript ? new URL('../', seasonalScript.src) : new URL('./', location.href);
   var SEASONAL_API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
     ? 'http://localhost:5000'
-    : 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com';
+    : 'https://niks-cosmetics.onrender.com';
 
   function fetchSeasonalJson(url, timeoutMs) {
     var ctrl = new AbortController();
@@ -833,6 +833,13 @@
           }
         }
       });
+      rzp.on('payment.failed', function (response) {
+        var reason = (response && response.error && response.error.description) || 'Payment failed. Please try again.';
+        toast(reason);
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay ' + money(order.totalAmount);
+      });
+
       rzp.open();
     };
   }

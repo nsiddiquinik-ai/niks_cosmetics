@@ -3,7 +3,7 @@
   const script = document.currentScript;
   const rootURL = new URL('../', script ? script.src : location.href);
   const apiBase = window.NIKS_API_BASE || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-    ? 'http://localhost:5000' : 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com');
+    ? 'http://localhost:5000' : 'https://niks-cosmetics.onrender.com');
   const catalog = window.NiksTranslations;
   if (!catalog) return;
   const normalize = value => String(value).replace(/\s+/g, ' ').trim();

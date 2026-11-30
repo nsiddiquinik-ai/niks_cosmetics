@@ -141,10 +141,15 @@ router.post('/create', async (req, res) => {
       razorpaySignature: '',
     });
 
+    const amountPaise = Math.round(total * 100);
+    if (amountPaise < 100) {
+      return res.status(400).json({ error: 'Order amount is too small to charge' });
+    }
+
     let razorpayOrder = null;
     try {
       razorpayOrder = await razorpay.orders.create({
-        amount: Math.round(total * 100), // paise
+        amount: amountPaise, // paise
         currency: 'INR',
         receipt: orderId,
       });
