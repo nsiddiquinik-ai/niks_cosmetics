@@ -74,6 +74,9 @@
   .product-row .row-name { font-family:var(--ff-head); font-size:1.02rem; color:var(--rose-brown-d); display:block; }
   .product-row .row-type { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--rose-brown); }
   .product-row .row-meta { font-size:.82rem; color:var(--ink-soft); white-space:nowrap; }
+  .product-row .row-oos { font-size:.74rem; font-weight:600; color:#b3261e; background:#fbe4e2; border-radius:20px; padding:3px 10px; white-space:nowrap; }
+  .stock-toggle { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:.92rem; cursor:pointer; }
+  .stock-toggle input { width:auto; margin:0; }
   .product-row .row-go { font-size:1.1rem; color:var(--pink); }
 
   /* ---------- One-product editor ---------- */
@@ -624,6 +627,7 @@ function renderList() {
         <span class="row-name">${esc(p.name)}</span>
       </span>
       <span class="row-meta">${esc(p.size)} &middot; &#8377;${esc(p.price)} &middot; ${(p.slides || []).length} slides</span>
+      ${p.inStock === false ? '<span class="row-oos">Out of stock</span>' : ''}
       <span class="row-go" aria-hidden="true">&rsaquo;</span>
     </button>
   `).join('');
@@ -680,6 +684,7 @@ function openNew() {
     taxNote: 'Inclusive of all taxes',
     shippingNote: 'Free shipping above \u20b9999 | \u20b980 shipping below \u20b9999',
     benefits: [], howToUse: '', cautions: '', alsoViewed: [],
+    inStock: true,
     isNew: true,
   };
   renderEditor();
@@ -754,6 +759,10 @@ function renderEditor() {
             <input id="fPrice" type="number" min="0" step="1" value="${esc(p.price)}">
           </div>
         </div>
+        <label class="stock-toggle" for="fInStock">
+          <input id="fInStock" type="checkbox" ${p.inStock === false ? '' : 'checked'}>
+          In stock (uncheck to show "Out of stock" and stop new orders)
+        </label>
       </div>
     </div>
 
@@ -828,6 +837,7 @@ function collectFields() {
     price: document.getElementById('fPrice').value,
     taxNote: document.getElementById('fTax').value,
     shippingNote: document.getElementById('fShip').value,
+    inStock: document.getElementById('fInStock').checked,
     benefits: document.getElementById('fBenefits').value.split('\n').map((line) => line.trim()).filter(Boolean),
     howToUse: document.getElementById('fHowto').value,
     cautions: document.getElementById('fCautions').value,

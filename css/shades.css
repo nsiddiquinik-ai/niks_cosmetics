@@ -64,6 +64,9 @@ html[data-theme="dark"] .shade-rating-value{color:#ffffff}
 .shade-buy-btn{background:#8d4f67;color:#fff}
 .shade-buy-btn:hover{background:#6b3820}
 .shade-add-btn:active,.shade-buy-btn:active{transform:scale(.97)}
+.shade-add-btn:disabled{opacity:.55;cursor:not-allowed;border-color:#b78b9d;color:#b78b9d;background:transparent}
+.shade-add-btn:disabled:hover{background:transparent}
+.shade-card.is-out-of-stock .hue-viewport{filter:grayscale(.55);opacity:.75}
 .shade-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--swatch);opacity:0;animation:shade-ping 2.8s ease-out infinite}
 .shade-card:nth-child(2) .shade-dot::after{animation-delay:.7s}
 .shade-card:nth-child(3) .shade-dot::after{animation-delay:1.4s}

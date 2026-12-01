@@ -43,6 +43,27 @@
       .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  // Shared by the home cards and the product page: disables the cart
+  // buttons and swaps their label when the admin has turned this product
+  // off, and restores them if it's switched back on.
+  function applyStock(root, product) {
+    if (!root) return;
+    const outOfStock = product.inStock === false;
+    root.classList.toggle('is-out-of-stock', outOfStock);
+    root.dataset.inStock = outOfStock ? 'false' : 'true';
+    // On the product page the gallery is a sibling column, not inside
+    // root (.pdp-info-col), so grey it out via the shared section instead.
+    const section = root.closest('.product-detail');
+    if (section) section.classList.toggle('is-out-of-stock', outOfStock);
+    const addBtn = root.querySelector('.shade-add-btn');
+    const buyBtn = root.querySelector('.shade-buy-btn');
+    if (addBtn) {
+      addBtn.disabled = outOfStock;
+      addBtn.textContent = outOfStock ? 'Out of Stock' : 'Add to Cart';
+    }
+    if (buyBtn) buyBtn.hidden = outOfStock;
+  }
+
   function slugFromHref(href) {
     const match = (href || '').match(/([^\/]+)\.html?$/);
     return match ? match[1] : null;
@@ -123,6 +144,7 @@
     if (descEl && product.description) descEl.textContent = product.description;
     if (sizeEl && product.size) sizeEl.textContent = product.size;
     if (priceEl && product.price !== undefined && product.price !== '') priceEl.textContent = money(product.price);
+    applyStock(info, product);
 
     const crumb = document.querySelector('.pdp-crumb [aria-current="page"]');
     if (crumb && product.name) crumb.textContent = product.name;
@@ -173,6 +195,7 @@
       if (priceEl && product.price !== undefined && product.price !== '') priceEl.textContent = money(product.price);
       if (product.name) info.dataset.name = product.name;
       if (product.price !== undefined && product.price !== '') info.dataset.price = String(product.price);
+      applyStock(info, product);
     }
     rebuildGallery(card.querySelector('.hue-gallery'), product);
   }

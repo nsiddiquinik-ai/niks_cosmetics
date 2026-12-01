@@ -7,7 +7,7 @@ const PRODUCTS_HEADERS = [
   'slug', 'type', 'name', 'size', 'price', 'description', 'page',
   'taxNote', 'shippingNote', 'howToUse', 'cautions',
   'slidesJson', 'benefitsJson', 'alsoViewedJson',
-  'createdAt', 'updatedAt'
+  'inStock', 'createdAt', 'updatedAt'
 ];
 const ORDERS_HEADERS = [
   'orderId', 'phone', 'itemsJson', 'total', 'status', 'paymentId', 'createdAt',
@@ -41,6 +41,16 @@ async function getProductsSheet() {
   let sheet = doc.sheetsByTitle['Products'];
   if (!sheet) {
     sheet = await doc.addSheet({ title: 'Products', headerValues: PRODUCTS_HEADERS });
+    return sheet;
+  }
+
+  // Same self-healing check as Customers/Reviews: a column added to
+  // PRODUCTS_HEADERS later (like inStock) needs to appear on a sheet
+  // that already existed before that column was introduced.
+  await sheet.loadHeaderRow();
+  const missing = PRODUCTS_HEADERS.filter((h) => !sheet.headerValues.includes(h));
+  if (missing.length) {
+    await sheet.setHeaderRow([...sheet.headerValues, ...missing]);
   }
   return sheet;
 }

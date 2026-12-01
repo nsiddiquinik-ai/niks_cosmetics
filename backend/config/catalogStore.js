@@ -44,6 +44,10 @@ function rowToProduct(row) {
     howToUse: row.get('howToUse') || '',
     cautions: row.get('cautions') || '',
     alsoViewed: parseJsonField(row.get('alsoViewedJson'), []),
+    // Blank/missing (every product saved before this feature existed) reads
+    // as in stock, so nothing goes "out of stock" on its own — only the
+    // explicit string 'false' (written when an admin turns it off) does.
+    inStock: row.get('inStock') !== 'false',
     createdAt: row.get('createdAt') || '',
     updatedAt: row.get('updatedAt') || '',
   };
@@ -65,6 +69,7 @@ function productToRowValues(product) {
     slidesJson: JSON.stringify(product.slides || []),
     benefitsJson: JSON.stringify(product.benefits || []),
     alsoViewedJson: JSON.stringify(product.alsoViewed || []),
+    inStock: product.inStock === false ? 'false' : 'true',
     createdAt: product.createdAt || '',
     updatedAt: product.updatedAt || '',
   };

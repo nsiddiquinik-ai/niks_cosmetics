@@ -341,6 +341,11 @@
       btn.addEventListener('click', function (event) {
         var pdpCol = btn.closest('.pdp-info-col');
         var info = btn.closest('.shade-info');
+        var stockHolder = pdpCol || info;
+        if (stockHolder && stockHolder.dataset.inStock === 'false') {
+          toast('Sorry, this is currently out of stock.');
+          return;
+        }
         var product = pdpCol ? pdpProduct(pdpCol) : (info ? cardProduct(info) : null);
         if (!product) return;
         var qty = 1;

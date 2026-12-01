@@ -100,6 +100,7 @@ router.post('/create', async (req, res) => {
     for (const it of items) {
       const product = products.find((p) => p.slug === it.id);
       if (!product) return res.status(400).json({ error: `Product ${it.id} not found` });
+      if (product.inStock === false) return res.status(400).json({ error: `${product.name} is currently out of stock` });
       const price = Number(product.price || 0);
       const qty = Number(it.qty) || 1;
       subtotal += price * qty;

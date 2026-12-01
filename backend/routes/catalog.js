@@ -183,6 +183,7 @@ router.post('/', requireAdmin, async (req, res) => {
       howToUse: String(req.body.howToUse || '').trim(),
       cautions: String(req.body.cautions || '').trim(),
       alsoViewed: cleanAlsoViewed(req.body.alsoViewed) || [],
+      inStock: req.body.inStock === false ? false : true,
       createdAt: now,
       updatedAt: now,
     };
@@ -223,6 +224,7 @@ router.put('/:slug', requireAdmin, async (req, res) => {
     if (benefits) product.benefits = benefits;
     const alsoViewed = cleanAlsoViewed(req.body.alsoViewed);
     if (alsoViewed) product.alsoViewed = alsoViewed;
+    if (req.body.inStock !== undefined) product.inStock = req.body.inStock !== false;
 
     product.updatedAt = new Date().toISOString();
 
