@@ -62,6 +62,11 @@ html[data-theme="dark"] .ing-dots button[aria-pressed="true"]::before{background
    around the before/after widget (its own peach backdrop is used instead). */
 @media(max-width:600px){
   .ing-showcase{padding:38px 0}
+  /* The cream vs. white difference above this section reads clearly on a
+     big desktop screen but is too close to white to notice on a small
+     phone screen, so mobile gets the stronger pale-pink shade instead,
+     to match how visible the desktop cut is. */
+  html:not([data-theme="dark"]) .ing-showcase{background:var(--pink-pale)}
   .ing-gallery{max-width:300px}
   .ing-viewport{aspect-ratio:4/3;box-shadow:none}
   .ing-slide.ing-before-after{background:#f6b28d}
