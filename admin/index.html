@@ -911,7 +911,7 @@ function makePoster(file) {
 async function uploadFile(file) {
   const form = new FormData();
   form.append('file', file);
-  const res = await fetch(`${API_BASE}/api/catalog/upload`, {
+  const res = await fetch(`${API_BASE}/api/upload`, {
     method: 'POST',
     headers: authHeaders(),
     body: form,
@@ -1893,7 +1893,7 @@ async function uploadSeasonalImage(input) {
   try {
     const form = new FormData();
     form.append('file', file);
-    const res = await fetch(`${API_BASE}/api/catalog/upload`, {
+    const res = await fetch(`${API_BASE}/api/upload`, {
       method: 'POST',
       headers: authHeaders(),
       body: form,
@@ -2099,7 +2099,7 @@ async function uploadInteractionMedia(index, input) {
   try {
     const form = new FormData();
     form.append('file', file);
-    const res = await fetch(`${API_BASE}/api/catalog/upload`, {
+    const res = await fetch(`${API_BASE}/api/upload`, {
       method: 'POST',
       headers: authHeaders(),
       body: form,
