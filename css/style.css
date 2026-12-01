@@ -789,12 +789,6 @@ form.contact-form input:focus, form.contact-form textarea:focus{ outline:2px sol
   padding:72px 24px 56px;
   text-align:center;
 }
-/* Light mode only: a clean colored line where the 3-slide section above
-   hands off to this one, instead of the two pink backgrounds just fading
-   into each other with no visible edge. */
-html:not([data-theme="dark"]) .offers-dark{
-  border-top:5px solid var(--pink-deep);
-}
 .offers-inner{
   max-width:620px;
   margin:0 auto;
