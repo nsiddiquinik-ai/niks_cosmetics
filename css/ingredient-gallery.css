@@ -1,5 +1,10 @@
 /* ===== Rosé before/after + video + packaging gallery, as its own section below Ingredients ===== */
 .ing-showcase{background:var(--pink-pale);padding:70px 0}
+/* Light mode only: a warmer, distinctly different background from the pink
+   Festive Glow Offer section right below it, so the two don't blend into
+   one continuous block of the same pink. Dark mode is untouched — it
+   already gets its own contrast from offers-dark's explicit dark color. */
+html:not([data-theme="dark"]) .ing-showcase{background:var(--cream)}
 .ing-showcase .container{display:flex;justify-content:center}
 .ing-gallery{width:100%;max-width:460px}
 
