@@ -64,9 +64,12 @@ html[data-theme="dark"] .ing-dots button[aria-pressed="true"]::before{background
   .ing-showcase{padding:38px 0}
   /* The cream vs. white difference above this section reads clearly on a
      big desktop screen but is too close to white to notice on a small
-     phone screen, so mobile gets the stronger pale-pink shade instead,
-     to match how visible the desktop cut is. */
-  html:not([data-theme="dark"]) .ing-showcase{background:var(--pink-pale)}
+     phone screen, so mobile needs a more visible shade here. --pink-pale
+     would fix that cut but is the exact color the Festive Glow Offer
+     section below starts from, which erases THAT cut on mobile instead
+     — so this uses the more saturated --pink, distinct from white above
+     and from the offer section's paler pinks below. */
+  html:not([data-theme="dark"]) .ing-showcase{background:var(--pink)}
   .ing-gallery{max-width:300px}
   .ing-viewport{aspect-ratio:4/3;box-shadow:none}
   .ing-slide.ing-before-after{background:#f6b28d}
