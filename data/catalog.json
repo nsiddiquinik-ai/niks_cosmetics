@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T08:19:46.335Z",
+  "updatedAt": "2026-12-01T10:19:41.195Z",
   "heading": {
     "topic": "Your Lips Called. NikS Answered.",
     "subtitle": "Explore our lip collection, choose your favourites and make every swipe count."
@@ -1037,31 +1037,7 @@
       ],
       "inStock": true,
       "createdAt": "",
-      "updatedAt": "2026-12-01T06:06:40.237Z"
-    },
-    {
-      "slug": "brude",
-      "type": "green",
-      "name": "brude",
-      "size": "3.5",
-      "price": 230,
-      "description": "",
-      "page": "products/product.html?slug=brude",
-      "slides": [
-        {
-          "type": "image",
-          "src": "assets/uploads/7e80ff09-1796113134997.jpeg"
-        }
-      ],
-      "taxNote": "Inclusive of all taxes",
-      "shippingNote": "Free shipping above ₹999 | ₹80 shipping below ₹999",
-      "benefits": [],
-      "howToUse": "",
-      "cautions": "",
-      "alsoViewed": [],
-      "inStock": true,
-      "createdAt": "2026-12-01T08:19:45.218Z",
-      "updatedAt": "2026-12-01T08:19:45.218Z"
+      "updatedAt": "2026-12-01T10:19:26.813Z"
     }
   ]
 }

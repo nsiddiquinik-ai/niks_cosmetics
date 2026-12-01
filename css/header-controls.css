@@ -370,6 +370,12 @@ footer .brand .brand-signature{
   mask:url('../assets/niks-mobile-balanced.svg') left center / 100% 100% no-repeat;
  }
 }
+/* Footer description only: the default .82em height towers over this
+   paragraph's plain, smaller body text, making "NikS" look much heavier
+   and bigger than the words around it. Scaled down to match the
+   surrounding letters, same 2.0623 aspect ratio kept throughout. */
+.footer-desc .brand-niks{width:1.279em;height:.62em}
+
 html[data-theme="dark"] .brand-signature,
 footer .brand-signature{filter:brightness(0) saturate(100%) invert(91%) sepia(12%) saturate(512%) hue-rotate(291deg)}
 .home-page .site-header .header-logo,
