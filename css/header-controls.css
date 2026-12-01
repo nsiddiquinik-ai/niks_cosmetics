@@ -370,18 +370,14 @@ footer .brand .brand-signature{
   mask:url('../assets/niks-mobile-balanced.svg') left center / 100% 100% no-repeat;
  }
 }
-/* Footer description only. The footer's body text is small (.9rem), so
-   the mark renders under 28px tall either way, which is exactly the
-   height js/header-controls.js treats as "too small for the thin
-   artwork" and auto-swaps to the bold copy for — that bold swap, not
-   the em-size, is what was reading as "thick". Forced back to the thin
-   artwork here, and bumped a little past the site's normal .82em so it
-   reads clearly at this small size without the heavier strokes. */
+/* Footer description only: bumped a little past the site's normal
+   .82em default so "NikS" reads level with the surrounding letters
+   instead of looking undersized. The automatic thin/bold swap in
+   js/header-controls.js (refreshBrandWeight) is left alone on purpose
+   — forcing the thin artwork here looked fine at normal zoom but went
+   blurry at a smaller effective size (e.g. the browser zoomed out),
+   which is exactly the case that swap exists to handle. */
 .footer-desc .brand-niks{width:1.959em;height:.95em}
-.footer-desc .brand-niks.brand-niks-small{
-  -webkit-mask:var(--niks-mark) left center / 100% 100% no-repeat;
-  mask:var(--niks-mark) left center / 100% 100% no-repeat;
-}
 
 html[data-theme="dark"] .brand-signature,
 footer .brand-signature{filter:brightness(0) saturate(100%) invert(91%) sepia(12%) saturate(512%) hue-rotate(291deg)}
