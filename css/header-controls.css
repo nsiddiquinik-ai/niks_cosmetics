@@ -67,7 +67,7 @@ dialog.welcome-dialog .dialog-close{ top:14px; right:16px; width:34px; height:34
   transform:translateX(-9px);
 }
 .welcome-dialog h2 .niks-word{
-  font-size:.82em;
+  font-size:1em;
   vertical-align:baseline;
 }
 .welcome-sub{
@@ -343,10 +343,34 @@ html[data-theme="dark"] dialog.welcome-dialog .dialog-close{border-color:rgba(25
 footer .brand .brand-signature{
  width:220px;height:auto;max-width:none;border-radius:0;object-fit:contain;
 }
-.brand-niks{display:inline-block;position:relative;width:2.04em;height:1em;overflow:hidden;vertical-align:-.08em;font-style:normal}
-.brand-niks img{position:absolute;display:block;width:255.53%;height:172.38%;max-width:none;left:-5.29%;top:-34.52%;object-fit:fill;border-radius:0}
+/* Every "NikS" in running text is drawn from the supplied lettering, not a
+   font. The image is used as a mask so the word always takes the ink of the
+   text around it: rose-brown on light pages, cream on dark ones, no filters.
+   827x401 px source -> 2.0623 aspect, so width/height below stay in ratio. */
+.brand-niks-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+:root{--niks-mark:url('../assets/niks-wordmark-niks.png')}
+.brand-niks{display:inline-block;position:relative;width:1.691em;height:.82em;overflow:visible;vertical-align:baseline;font-style:normal;border-radius:0;color:inherit;background:currentColor;-webkit-mask:var(--niks-mark) left center / 100% 100% no-repeat;mask:var(--niks-mark) left center / 100% 100% no-repeat}
+/* Drawn small, the hairline strokes of the logo fade to grey; js/header-controls.js
+   measures each word and adds .brand-niks-small, which swaps in a slightly
+   thickened copy of the same artwork. Big desktop headings keep the original. */
+.brand-niks.brand-niks-small{-webkit-mask:url('../assets/niks-wordmark-niks-bold.png') left center / 100% 100% no-repeat;mask:url('../assets/niks-wordmark-niks-bold.png') left center / 100% 100% no-repeat}
+/* Welcome card only: vector outlines from the approved reference stay crisp
+   at both responsive sizes and use exactly the surrounding text colour. */
+#welcome-title .brand-niks{
+ width:1.691em;height:.833em;
+ color:inherit;background-color:currentColor;opacity:1;
+ -webkit-mask:url('../assets/niks-card-balanced.svg') left center / 100% 100% no-repeat;
+ mask:url('../assets/niks-card-balanced.svg') left center / 100% 100% no-repeat;
+ filter:none;
+}
+/* Slightly fuller strokes in the mobile collection heading only. */
+@media(max-width:760px){
+ #shade-edit-title .brand-niks{
+  -webkit-mask:url('../assets/niks-mobile-balanced.svg') left center / 100% 100% no-repeat;
+  mask:url('../assets/niks-mobile-balanced.svg') left center / 100% 100% no-repeat;
+ }
+}
 html[data-theme="dark"] .brand-signature,
-html[data-theme="dark"] .brand-niks,
 footer .brand-signature{filter:brightness(0) saturate(100%) invert(91%) sepia(12%) saturate(512%) hue-rotate(291deg)}
 .home-page .site-header .header-logo,
 html[data-theme="dark"] .home-page .site-header .header-logo,
@@ -374,17 +398,6 @@ footer .brand > img:not(.brand-signature){width:52px;height:52px}
  .home-page .site-header .brand .brand-signature{width:104px}
 }
 
-/* Inline artwork takes the same ink as adjacent text. */
-.brand-niks,
-html[data-theme="dark"] .brand-niks{color:inherit;filter:none}
-.brand-niks img{opacity:0}
-.brand-niks::before{
- content:"";position:absolute;width:255.53%;height:172.38%;left:-5.29%;top:-34.52%;
- background:currentColor;
- -webkit-mask:url('../assets/niks-signature-transparent.png') center / 100% 100% no-repeat;
- mask:url('../assets/niks-signature-transparent.png') center / 100% 100% no-repeat;
-}
-html[data-theme="dark"] .brand-niks{color:#fff}
 html[data-theme="dark"] .brand-signature,
 footer .brand-signature{filter:brightness(0) invert(1)}
 .home-page .site-header .brand .brand-signature{width:90px}

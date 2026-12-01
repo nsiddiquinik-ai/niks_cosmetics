@@ -28,6 +28,18 @@ function parseJsonField(value, fallback) {
   }
 }
 
+// The sheet writes cells with USER_ENTERED, so "false"/"true" are stored as
+// real spreadsheet booleans and read back as "FALSE"/"TRUE" (uppercase).
+// Normalise every shape (boolean, "FALSE", "false", blank) instead of a
+// case-sensitive string check, otherwise an unchecked box never sticks.
+function readInStock(value) {
+  if (value === false) return false;
+  if (value === true) return true;
+  const text = String(value === undefined || value === null ? '' : value).trim().toLowerCase();
+  if (!text) return true; // saved before this column existed -> treat as in stock
+  return !['false', 'no', '0', 'out of stock', 'out-of-stock'].includes(text);
+}
+
 function rowToProduct(row) {
   return {
     slug: row.get('slug') || '',
@@ -45,9 +57,9 @@ function rowToProduct(row) {
     cautions: row.get('cautions') || '',
     alsoViewed: parseJsonField(row.get('alsoViewedJson'), []),
     // Blank/missing (every product saved before this feature existed) reads
-    // as in stock, so nothing goes "out of stock" on its own — only the
-    // explicit string 'false' (written when an admin turns it off) does.
-    inStock: row.get('inStock') !== 'false',
+    // as in stock, so nothing goes "out of stock" on its own — only an
+    // explicit false (written when an admin turns it off) does.
+    inStock: readInStock(row.get('inStock')),
     createdAt: row.get('createdAt') || '',
     updatedAt: row.get('updatedAt') || '',
   };

@@ -83,6 +83,14 @@ section{ padding:90px 0; position:relative; }
   .shipping-note{ font-size:.8rem; text-align:center; }
   .shipping-note-bottom{ text-align:center; }
   .mobile-shipping-break{ display:block; }
+  /* The single shipping line below the home-page product grid. */
+  .home-page #shop .shipping-note-bottom{
+    font-size:clamp(.6rem,3vw,.825rem);
+    padding-inline:8px;
+    max-width:100%;
+    white-space:nowrap;
+  }
+  .home-page #shop .shipping-note-bottom .mobile-shipping-break{ display:none; }
 }
 
 .btn{
@@ -320,7 +328,9 @@ nav.main-nav a.active{ color:var(--rose-brown-d); }
   background:var(--white); overflow:hidden; padding:16px 0;
 }
 .marquee-track{ display:flex; width:max-content; gap:60px; animation:scroll 22s linear infinite; }
-.marquee-track span{ font-family:var(--ff-head); font-size:1.1rem; color:var(--rose-brown); white-space:nowrap; letter-spacing:.03em; }
+/* Style each item once. Initial translated labels are nested spans; loaded
+   admin copy is plain text. Both must inherit the same responsive typography. */
+.marquee-track > span{ font-family:var(--ff-head); font-size:1.1rem; color:var(--rose-brown); white-space:nowrap; letter-spacing:.03em; }
 @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
 
 /* ---------- Product cards ---------- */

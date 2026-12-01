@@ -362,7 +362,10 @@ html[data-theme="dark"] .pdp-shade-desc{ color:#ffffff; }
   .pdp-info-col .shade-actions .shade-buy-btn{font-size:.78rem}
   .pdp-stars{font-size:.92rem}
   .pdp-rating-value{font-size:.7rem}
-  .pdp-shipping-note{font-size:.6rem;white-space:nowrap}
+  /* The full line ("Free shipping above ₹999 | ₹80 shipping below ₹999") has
+     to stay on one line on narrow phones too, so it scales down with the
+     viewport instead of dropping the last ₹999 onto a second line. */
+  .pdp-shipping-note{font-size:clamp(.46rem,2.4vw,.56rem);white-space:nowrap}
   .pdp-shipping-note span{padding:0 8px;white-space:nowrap}
   .pdp-extra>h2{font-size:1.05rem}
   .pdp-details{padding:14px 16px}

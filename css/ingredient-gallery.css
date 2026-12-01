@@ -56,6 +56,14 @@ html[data-theme="dark"] .ing-dots button[aria-pressed="true"]::before{background
 /* Mobile: a smaller card for all three swipe slides, and no white frame
    around the before/after widget (its own peach backdrop is used instead). */
 @media(max-width:600px){
+  /* Light mode only: this section and the Festive Glow Offer band right
+     below it both default to the same pale pink, so on a narrow screen
+     (where there's no side padding to show a gap) they visually merge
+     into one block. A distinct, still-light shade here gives a clear
+     color cut between the two. Dark mode already looks fine as it was,
+     so it's restored right below. */
+  .ing-showcase{background:var(--cream)}
+  html[data-theme="dark"] .ing-showcase{background:var(--pink-pale)}
   .ing-showcase{padding:38px 0}
   .ing-gallery{max-width:300px}
   .ing-viewport{aspect-ratio:4/3;box-shadow:none}

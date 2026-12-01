@@ -151,15 +151,11 @@
   line-height:1.5;
   color:var(--ink);
 }
-/* The site swaps the word "NikS" for the signature image at runtime; keep it
+/* The site swaps the word "NikS" for the brand lettering at runtime; keep it
    inline inside the fact list so the business name stays on one line. */
 .policy-facts .brand-niks{
   display:inline-block;
-  vertical-align:-.18em;
-}
-.policy-facts .brand-niks img{
-  height:1.05em;
-  width:auto;
+  vertical-align:-.02em;
 }
 
 .policy-facts a{

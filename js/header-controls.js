@@ -29,34 +29,99 @@ document.addEventListener('DOMContentLoaded', () => {
  document.querySelector('.mobile-theme-proxy')?.addEventListener('click',()=>themeButton?.click());
  document.querySelector('.mobile-admin-proxy')?.addEventListener('click',()=>document.querySelector('.admin-open')?.click());
 
+ applyBrandLettering();
+ // Copy loaded after this script (footer text, translated rich headings) is
+ // written in later, so swap the word again whenever the page changes.
+ let brandQueued=false;
+ new MutationObserver(()=>{
+  if(brandQueued)return;brandQueued=true;
+  setTimeout(()=>{brandQueued=false;applyBrandLettering();},0);
+ }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','hidden']});
+ let weightTimer;
+ window.addEventListener('resize',()=>{clearTimeout(weightTimer);weightTimer=setTimeout(refreshBrandWeight,150);});
+ document.addEventListener('niks:content-change',applyBrandLettering);
+ document.addEventListener('niks:language-change',applyBrandLettering);
+ // A language switch must put the plain word back before the translator runs,
+ // otherwise it only sees the pieces we split the sentence into.
+ if(window.niksI18n&&typeof window.niksI18n.setLanguage==='function'&&!window.niksI18n.__brandLettering){
+  const setLanguage=window.niksI18n.setLanguage.bind(window.niksI18n);
+  window.niksI18n.setLanguage=(code,persist)=>{unwrapBrandLettering();const out=setLanguage(code,persist);applyBrandLettering();return out;};
+  window.niksI18n.__brandLettering=true;
+ }
 });
 
 // Use the supplied letter shapes instead of approximating the brand with a font.
-// Pages below the site root (e.g. products/<slug>.html) need "../assets/…"
-// instead of "assets/…" — read that prefix off the favicon link, which every
-// page already points at its own assets folder correctly.
-function assetsPrefix(){
- const favicon=document.querySelector('link[rel="icon"]');
- const href=favicon?favicon.getAttribute('href'):'assets/favicon.png';
- return href.replace(/favicon\.png(?:\?.*)?$/,'');
+// A "NikS" in running text becomes an inline span whose shape comes from a CSS
+// mask (assets/niks-wordmark-niks.png) drawn in the current text colour, so it
+// matches the logo exactly in both light and dark mode.
+function makeBrandMark(){
+ const mark=document.createElement('span');
+ mark.className='brand-niks';
+ // The real word stays in the text, only hidden: the translation engine and
+ // screen readers must still see "NikS" inside the sentence.
+ const label=document.createElement('span');
+ label.className='brand-niks-label';
+ label.textContent='NikS';
+ mark.append(label);
+ return mark;
 }
+
+// Put the plain word back. The exact text node that was split is kept aside and
+// re-inserted, so the translation engine still has the original English source
+// sentence (a brand-new text node would be treated as a fresh, untranslatable
+// string and the brand word could be lost when switching languages).
+function unwrapBrandLettering(){
+ const restored=new Set();
+ document.querySelectorAll('.brand-niks').forEach(mark=>{
+  const parent=mark.parentNode;
+  if(!parent)return;
+  const parts=mark.__parts,original=mark.__original;
+  if(original&&!restored.has(original)&&parts&&parts.every(p=>p.parentNode===parent)){
+   restored.add(original);
+   const next=parts[parts.length-1].nextSibling;
+   parts.forEach(p=>p.remove());
+   parent.insertBefore(original,next);
+   return;
+  }
+  if(!original)parent.replaceChild(document.createTextNode('NikS'),mark);
+ });
+}
+
 function applyBrandLettering(){
+ if(!document.body)return;
+ // Outside English the sentence around the word is translated, and splitting
+ // that text node would break the dictionary lookup, so only a standalone
+ // "NikS" is swapped there.
+ const english=(document.documentElement.lang||'en').slice(0,2)==='en';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];
  while(walker.nextNode()){
-  const node=walker.currentNode;
-  if(!node.parentElement.closest('script,style,.brand-niks,textarea,option') && /\bniks\b/i.test(node.textContent))nodes.push(node);
+  const node=walker.currentNode,text=node.nodeValue||'';
+  if(!/\bniks\b/i.test(text))continue;
+  if(node.parentElement&&node.parentElement.closest('script,style,textarea,option,select,.brand-niks,[contenteditable]'))continue;
+  if(!english&&!/^\s*niks\s*$/i.test(text))continue;
+  nodes.push(node);
  }
- const prefix=assetsPrefix();
  nodes.forEach(node=>{
-  const fragment=document.createDocumentFragment();
-  node.textContent.split(/(\bniks\b)/ig).forEach(part=>{
-   if(/^niks$/i.test(part)){
-    const mark=document.createElement('span');mark.className='brand-niks';
-    const image=document.createElement('img');image.src=prefix+'niks-signature-transparent.png';image.alt='NikS';
-    mark.append(image);fragment.append(mark);
-   }else fragment.append(document.createTextNode(part));
+  const fragment=document.createDocumentFragment(),parts=[];
+  (node.nodeValue||'').split(/(\bniks\b)/ig).forEach(part=>{
+   if(!part)return;
+   const piece=/^niks$/i.test(part)?makeBrandMark():document.createTextNode(part);
+   parts.push(piece);fragment.append(piece);
   });
+  parts.forEach(piece=>{if(piece.className==='brand-niks'){piece.__parts=parts;piece.__original=node;}});
   node.replaceWith(fragment);
+ });
+ refreshBrandWeight();
+}
+
+// The logo's hairlines fade away when the word is drawn small, so anything
+// under roughly 28px tall uses the thickened copy of the same artwork.
+function refreshBrandWeight(){
+ document.querySelectorAll('.brand-niks').forEach(mark=>{
+  const height=mark.getBoundingClientRect().height;
+  if(!height)return;
+  const small=height<28;
+  if(mark.classList.contains('brand-niks-small')!==small)mark.classList.toggle('brand-niks-small',small);
  });
 }

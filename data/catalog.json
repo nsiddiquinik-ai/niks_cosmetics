@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T16:09:37.477Z",
+  "updatedAt": "2026-12-01T06:06:40.691Z",
   "heading": {
     "topic": "Your Lips Called. NikS Answered.",
     "subtitle": "Explore our lip collection, choose your favourites and make every swipe count."
@@ -31,11 +31,6 @@
           "alt": "Model wearing NIKS Hello Pink tint on lips, cheeks and eyelids"
         },
         {
-          "type": "video",
-          "src": "assets/hellopink-tint-video.mp4?v=silent1",
-          "poster": "assets/hellopink-tint-poster.jpg"
-        },
-        {
           "type": "image",
           "src": "assets/niks-tint-shades-swatches.jpg?v=4",
           "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
@@ -92,8 +87,9 @@
           "href": "products/miss-bride.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:02:43.121Z"
     },
     {
       "slug": "bride-to-be",
@@ -120,11 +116,6 @@
           "alt": "Model wearing NIKS Bride-to-be tint on lips, cheeks and eyelids"
         },
         {
-          "type": "video",
-          "src": "assets/bridetobe-tint-video.mp4?v=silent1",
-          "poster": "assets/bridetobe-tint-poster.jpg"
-        },
-        {
           "type": "image",
           "src": "assets/niks-tint-shades-swatches.jpg?v=4",
           "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
@@ -181,8 +172,9 @@
           "href": "products/miss-bride.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:02:59.537Z"
     },
     {
       "slug": "sunsettt",
@@ -209,11 +201,6 @@
           "alt": "Model wearing NIKS Sunsettt tint on lips, cheeks and eyelids"
         },
         {
-          "type": "video",
-          "src": "assets/sunsettt-tint-video.mp4?v=silent1",
-          "poster": "assets/sunsettt-tint-poster.jpg"
-        },
-        {
           "type": "image",
           "src": "assets/niks-tint-shades-swatches.jpg?v=4",
           "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
@@ -270,8 +257,9 @@
           "href": "products/miss-bride.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:03:10.372Z"
     },
     {
       "slug": "candid-bliss",
@@ -298,11 +286,6 @@
           "alt": "Model wearing NIKS Candid Bliss tint on lips, cheeks and eyelids"
         },
         {
-          "type": "video",
-          "src": "assets/candidbliss-tint-video.mp4?v=silent1",
-          "poster": "assets/candidbliss-tint-poster.jpg"
-        },
-        {
           "type": "image",
           "src": "assets/niks-tint-shades-swatches.jpg?v=4",
           "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
@@ -359,8 +342,9 @@
           "href": "products/miss-bride.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:03:23.209Z"
     },
     {
       "slug": "hot-girl",
@@ -387,11 +371,6 @@
           "alt": "Model wearing NIKS Hot Girl tint on lips, cheeks and eyelids"
         },
         {
-          "type": "video",
-          "src": "assets/hotgirl-tint-video.mp4?v=silent1",
-          "poster": "assets/hotgirl-tint-poster.jpg"
-        },
-        {
           "type": "image",
           "src": "assets/niks-tint-shades-swatches.jpg?v=4",
           "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
@@ -448,8 +427,9 @@
           "href": "products/miss-bride.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:03:54.695Z"
     },
     {
       "slug": "orchids",
@@ -476,11 +456,6 @@
           "alt": "Model wearing NIKS Orchids tint on lips, cheeks and eyelids"
         },
         {
-          "type": "video",
-          "src": "assets/orchids-tint-video.mp4?v=silent1",
-          "poster": "assets/orchids-tint-poster.jpg"
-        },
-        {
           "type": "image",
           "src": "assets/niks-tint-shades-swatches.jpg?v=4",
           "alt": "All 7 NIKS tint shades swatched on an arm: Hello Pink, Bride-to-be, Sunsettt, Candid Bliss, Hot Girl, Orchids and Miss Bride"
@@ -537,8 +512,9 @@
           "href": "products/miss-bride.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:04:13.467Z"
     },
     {
       "slug": "miss-bride",
@@ -563,11 +539,6 @@
           "type": "image",
           "src": "assets/missbride-tint-girl.jpg",
           "alt": "Model wearing NIKS Miss Bride tint on lips, cheeks and eyelids"
-        },
-        {
-          "type": "video",
-          "src": "assets/missbride-tint-video.mp4?v=silent1",
-          "poster": "assets/missbride-tint-poster.jpg"
         },
         {
           "type": "image",
@@ -626,8 +597,9 @@
           "href": "products/orchids.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:04:31.822Z"
     },
     {
       "slug": "frose",
@@ -647,11 +619,6 @@
           "type": "image",
           "src": "assets/frose-lips.jpg",
           "alt": "Frosé lip gloss before and after on lips"
-        },
-        {
-          "type": "video",
-          "src": "assets/frose-demo.mp4?v=silent1",
-          "poster": "assets/frose-video-poster.jpg"
         },
         {
           "type": "image",
@@ -703,8 +670,9 @@
           "href": "products/glush.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:05:07.591Z"
     },
     {
       "slug": "glush",
@@ -724,11 +692,6 @@
           "type": "image",
           "src": "assets/glush-lips.jpg",
           "alt": "Glush lip gloss before and after on lips"
-        },
-        {
-          "type": "video",
-          "src": "assets/glush-demo.mp4?v=silent1",
-          "poster": "assets/glush-video-poster.jpg"
         },
         {
           "type": "image",
@@ -780,8 +743,9 @@
           "href": "products/creamicle.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:05:24.749Z"
     },
     {
       "slug": "hue",
@@ -801,11 +765,6 @@
           "type": "image",
           "src": "assets/hue-lips.jpg",
           "alt": "Hué lip gloss before and after on lips"
-        },
-        {
-          "type": "video",
-          "src": "assets/hue-demo.mp4?v=silent1",
-          "poster": "assets/hue-video-poster.jpg"
         },
         {
           "type": "image",
@@ -857,8 +816,9 @@
           "href": "products/glush.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:05:48.336Z"
     },
     {
       "slug": "rose",
@@ -878,11 +838,6 @@
           "type": "image",
           "src": "assets/rose-lips.jpg",
           "alt": "Rosé lip gloss before and after on lips"
-        },
-        {
-          "type": "video",
-          "src": "assets/rose-demo.mp4?v=silent1",
-          "poster": "assets/rose-video-poster.jpg"
         },
         {
           "type": "image",
@@ -934,8 +889,9 @@
           "href": "products/glush.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:06:03.060Z"
     },
     {
       "slug": "cafe",
@@ -955,11 +911,6 @@
           "type": "image",
           "src": "assets/cafe-lips.jpg",
           "alt": "Café lip gloss before and after on lips"
-        },
-        {
-          "type": "video",
-          "src": "assets/cafe-demo.mp4?v=silent1",
-          "poster": "assets/cafe-video-poster.jpg"
         },
         {
           "type": "image",
@@ -1011,8 +962,9 @@
           "href": "products/glush.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:06:17.065Z"
     },
     {
       "slug": "creamicle",
@@ -1032,11 +984,6 @@
           "type": "image",
           "src": "assets/creamicle-lips.jpg",
           "alt": "Créamicle lip gloss before and after on lips"
-        },
-        {
-          "type": "video",
-          "src": "assets/creamicle-demo.mp4?v=silent1",
-          "poster": "assets/creamicle-video-poster.jpg"
         },
         {
           "type": "image",
@@ -1088,8 +1035,9 @@
           "href": "products/glush.html"
         }
       ],
+      "inStock": true,
       "createdAt": "",
-      "updatedAt": ""
+      "updatedAt": "2026-12-01T06:06:40.237Z"
     }
   ]
 }
