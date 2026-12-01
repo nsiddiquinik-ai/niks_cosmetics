@@ -680,6 +680,35 @@ function openProduct(slug) {
   renderEditor();
 }
 
+// Re-renders happen mid-edit (after an upload, or add/remove row) before the
+// admin has pressed Save. Those re-renders rebuild the form from `editing`,
+// so without this, anything typed into the text fields since the last
+// render would be lost. This pulls the live DOM values back into `editing`
+// first, for every field except slides/alsoViewed (which are mutated
+// directly in JS already, not read from the DOM here).
+function syncEditingFieldsFromDom() {
+  const nameEl = document.getElementById('fName');
+  if (!editing || !nameEl) return;
+  editing.type = document.getElementById('fType').value;
+  editing.name = nameEl.value;
+  editing.description = document.getElementById('fDesc').value;
+  editing.size = document.getElementById('fSize').value;
+  editing.price = document.getElementById('fPrice').value;
+  editing.taxNote = document.getElementById('fTax').value;
+  editing.shippingNote = document.getElementById('fShip').value;
+  editing.inStock = document.getElementById('fInStock').checked;
+  editing.benefits = document.getElementById('fBenefits').value.split('\n').map((line) => line.trim()).filter(Boolean);
+  editing.howToUse = document.getElementById('fHowto').value;
+  editing.cautions = document.getElementById('fCautions').value;
+  [...document.querySelectorAll('.av-row')].forEach((row) => {
+    const index = Number(row.dataset.index);
+    if (editing.alsoViewed && editing.alsoViewed[index]) {
+      editing.alsoViewed[index].name = row.querySelector('[data-av-name]').value;
+      editing.alsoViewed[index].price = row.querySelector('[data-av-price]').value;
+    }
+  });
+}
+
 function openNew() {
   editing = {
     slug: '', type: '', name: '', size: '', price: '', description: '', slides: [],
@@ -860,12 +889,14 @@ function growBenefits(el) {
 }
 
 function addAlsoViewed() {
+  syncEditingFieldsFromDom();
   editing.alsoViewed = editing.alsoViewed || [];
   editing.alsoViewed.push({ name: '', price: '', image: '', href: '' });
   renderEditor();
 }
 
 function removeAlsoViewed(index) {
+  syncEditingFieldsFromDom();
   editing.alsoViewed.splice(index, 1);
   renderEditor();
 }
@@ -931,6 +962,7 @@ async function uploadAlsoImage(input, index) {
   try {
     const data = await uploadFile(file);
     editing.alsoViewed[index].image = data.src;
+    syncEditingFieldsFromDom();
     renderEditor();
     const fresh = document.getElementById('editorStatus');
     fresh.textContent = 'Photo added. Remember to save.';
@@ -941,6 +973,7 @@ async function uploadAlsoImage(input, index) {
 }
 
 function removeSlide(index) {
+  syncEditingFieldsFromDom();
   editing.slides.splice(index, 1);
   renderEditor();
 }
@@ -962,6 +995,7 @@ async function uploadSlides(input) {
         if (poster) slide.poster = poster;
       }
       editing.slides.push(slide);
+      syncEditingFieldsFromDom();
       renderEditor();
       document.getElementById('uploadStatus').textContent = 'Added. Remember to save.';
     } catch (err) {

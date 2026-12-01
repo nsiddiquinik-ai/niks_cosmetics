@@ -141,7 +141,7 @@
 
     if (typeEl && product.type) typeEl.textContent = product.type;
     if (nameEl && product.name) nameEl.textContent = product.name;
-    if (descEl && product.description) descEl.textContent = product.description;
+    if (descEl) descEl.textContent = product.description || '';
     if (sizeEl && product.size) sizeEl.textContent = product.size;
     if (priceEl && product.price !== undefined && product.price !== '') priceEl.textContent = money(product.price);
     applyStock(info, product);
