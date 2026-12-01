@@ -1,15 +1,13 @@
-// NIKS Cosmetics — "Share" button on the product page.
+// NIKS Cosmetics — "Share" button under the product gallery.
 //
 // It is injected by this script instead of being written into every product
 // page, so a product added later from the admin dashboard (which opens
 // products/product.html?slug=...) gets the same button automatically, exactly
-// like the star row and the "Inclusive of all taxes" line — which is also
-// why it sits right where those do: directly under the price, above the
-// tax note / rating / shipping note group.
+// like the star row and the "Inclusive of all taxes" line.
 (function () {
   'use strict';
 
-  var col = document.querySelector('.product-detail .pdp-info-col');
+  var col = document.querySelector('.product-detail .pdp-gallery-col');
   if (!col || col.querySelector('.pdp-share')) return;
 
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2">' +
@@ -25,10 +23,9 @@
     '<button type="button" class="pdp-share-btn" aria-label="Share this product" title="Share this product">' + ICON + '</button>' +
     '<span class="pdp-share-note" role="status" aria-live="polite"></span>';
 
-  var price = col.querySelector('.shade-price');
-  if (price && price.nextSibling) col.insertBefore(wrap, price.nextSibling);
-  else if (price) col.appendChild(wrap);
-  else col.insertBefore(wrap, col.firstChild);
+  var gallery = col.querySelector('.hue-gallery');
+  if (gallery && gallery.nextSibling) col.insertBefore(wrap, gallery.nextSibling);
+  else col.appendChild(wrap);
 
   var btn = wrap.querySelector('.pdp-share-btn');
   var note = wrap.querySelector('.pdp-share-note');

@@ -426,8 +426,8 @@ html[data-theme="dark"] .pdp-shade-desc{ color:#ffffff; }
   }
 }
 
-/* ===== Share button, between the price and the tax/rating/shipping group =====
-   Injected by js/pdp-share.js into .pdp-info-col, so every product page
+/* ===== Share button, under the gallery slides =====
+   Injected by js/pdp-share.js into .pdp-gallery-col, so every product page
    (including ones added later from the admin dashboard) gets it automatically. */
 .pdp-share{
   display:flex;
