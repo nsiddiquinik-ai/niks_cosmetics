@@ -23,6 +23,20 @@ document.addEventListener('DOMContentLoaded', () => {
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMore();});
  document.querySelector('.admin-open')?.addEventListener('click',()=>{closeMore();window.location.href='admin/index.html';});
  document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelectorAll('.dialog-close,.dialog-dismiss,.bag-shop').forEach(button=>button.addEventListener('click',()=>dialog.close()));});
+ // Lock background scrolling while any <dialog> is open (native showModal() does not
+ // do this on its own), and restore it once every open dialog has closed.
+ (function(){
+  const lockClass='dialog-scroll-lock';
+  const sync=()=>{
+   const anyOpen=[...document.querySelectorAll('dialog[open]')].length>0;
+   document.documentElement.classList.toggle(lockClass,anyOpen);
+  };
+  document.querySelectorAll('dialog').forEach(dialog=>{
+   new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+   dialog.addEventListener('close',sync);
+  });
+  sync();
+ })();
  const nav=document.querySelector('.main-nav'), toggle=document.querySelector('.menu-toggle');
  if(nav && toggle) new MutationObserver(()=>toggle.setAttribute('aria-expanded',String(nav.classList.contains('open')))).observe(nav,{attributes:true,attributeFilter:['class']});
  // Both language pickers are handled by the shared localization controller.

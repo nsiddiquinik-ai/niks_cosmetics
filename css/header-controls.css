@@ -262,6 +262,9 @@ html[data-theme="dark"] .home-page .site-header .header-logo-photo{
 
 /* Clip sideways overflow without making body a separate scroll container. */
 body.home-page{overflow-x:clip}
+
+/* Lock background scrolling while a <dialog> (offer popup, cart, admin login, etc.) is open. */
+html.dialog-scroll-lock,html.dialog-scroll-lock body{overflow:hidden!important;overscroll-behavior:contain}
 .home-page .site-header{position:relative;z-index:500}
 #home,#offers,#shop,#ingredients,#about,#contact,#values,#faq{scroll-margin-top:122px}
 @media(max-width:860px){
