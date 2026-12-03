@@ -18,6 +18,7 @@ const footerRouter = require('./routes/footer');
 const heroRouter = require('./routes/hero');
 const customersRouter = require('./routes/customers');
 const reviewsRouter = require('./routes/reviews');
+const settingsRouter = require('./routes/settings');
 
 const app = express();
 const translations = require('./services/translations').createTranslationService();
@@ -63,6 +64,7 @@ app.use('/api/seasonal', seasonalRouter);
 app.use('/api/contact', contactRouter);
 app.use('/api/footer', footerRouter);
 app.use('/api/hero', heroRouter);
+app.use('/api/settings', settingsRouter);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
