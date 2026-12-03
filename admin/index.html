@@ -338,15 +338,6 @@
       </div>
     </section>
 
-    <section class="card">
-      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="effectPanel" onclick="togglePanel('effectPanel', this)">
-        <span>Festive site effect</span>
-        <span class="chev" aria-hidden="true">&plus;</span>
-      </button>
-      <div class="section-panel" id="effectPanel" hidden>
-        <div id="effectBody"></div>
-      </div>
-    </section>
 
     <section class="card">
       <button class="section-toggle" type="button" aria-expanded="false" aria-controls="ingredientsPanel" onclick="togglePanel('ingredientsPanel', this)">
@@ -385,6 +376,16 @@
       </button>
       <div class="section-panel" id="footerPanel" hidden>
         <div id="footerBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="effectPanel" onclick="togglePanel('effectPanel', this)">
+        <span>Festive site effect</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="effectPanel" hidden>
+        <div id="effectBody"></div>
       </div>
     </section>
 
@@ -1315,6 +1316,11 @@ function renderEffect() {
         <option value=""${opt('')}>None</option>
         <option value="snow"${opt('snow')}>Snow (Christmas)</option>
         <option value="crackers"${opt('crackers')}>Crackers (Diwali)</option>
+        <option value="confetti"${opt('confetti')}>Confetti (New Year)</option>
+        <option value="hearts"${opt('hearts')}>Floating hearts (Valentine's Day)</option>
+        <option value="colors"${opt('colors')}>Colour glow (Holi)</option>
+        <option value="stars"${opt('stars')}>Stars & crescent (Eid)</option>
+        <option value="petals"${opt('petals')}>Flower petals (Onam / Pongal / Spring)</option>
       </select>
     </div>
     <div class="editor-actions" style="margin-top:14px">
