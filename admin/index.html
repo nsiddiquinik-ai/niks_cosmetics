@@ -339,6 +339,16 @@
     </section>
 
     <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="effectPanel" onclick="togglePanel('effectPanel', this)">
+        <span>Festive site effect</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="effectPanel" hidden>
+        <div id="effectBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
       <button class="section-toggle" type="button" aria-expanded="false" aria-controls="ingredientsPanel" onclick="togglePanel('ingredientsPanel', this)">
         <span>Ingredients <span class="count" id="ingredientCount">4 items</span></span>
         <span class="chev" aria-hidden="true">&plus;</span>
@@ -484,6 +494,7 @@ function enterDashboard() {
   if (!contactData) loadContact();
   if (!footerData) loadFooter();
   if (!homeData) loadHome();
+  if (!effectData) loadEffect();
 }
 
 function togglePanel(panelId, btn) {
@@ -1271,6 +1282,72 @@ function renderOffer() {
       <span class="editor-status" id="offerStatus"></span>
     </div>
   `;
+}
+
+// Festive site effect: an admin on/off switch for a subtle full-site visual
+// (snow for Christmas, cracker sparkles for Diwali), stored as a setting so
+// every page can read it with one lightweight request.
+let effectData = null;
+
+function loadEffect() {
+  const body = document.getElementById('effectBody');
+  body.innerHTML = '<p class="section-note">Loading…</p>';
+  fetch(`${API_BASE}/api/settings`, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load settings'))))
+    .then((settings) => {
+      effectData = { value: String((settings && settings.seasonal_effect) || '') };
+      renderEffect();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load this setting. Start the backend (node server.js in /backend) or check your connection.</p>';
+    });
+}
+
+function renderEffect() {
+  const body = document.getElementById('effectBody');
+  const value = (effectData && effectData.value) || '';
+  const opt = (v) => value === v ? ' selected' : '';
+  body.innerHTML = `
+    <p class="section-note">Turns on a subtle full-site visual for a festive period. It shows on every page, is very light (small, slow, see-through), and never blocks clicks or scrolling. Switch it back to "None" once the season is over.</p>
+    <div>
+      <label for="effect-select">Effect</label>
+      <select id="effect-select">
+        <option value=""${opt('')}>None</option>
+        <option value="snow"${opt('snow')}>Snow (Christmas)</option>
+        <option value="crackers"${opt('crackers')}>Crackers (Diwali)</option>
+      </select>
+    </div>
+    <div class="editor-actions" style="margin-top:14px">
+      <button class="btn" type="button" onclick="saveEffect(this)">Save effect</button>
+      <span class="editor-status" id="effectStatus"></span>
+    </div>
+  `;
+}
+
+async function saveEffect(btn) {
+  const select = document.getElementById('effect-select');
+  const value = select ? select.value : '';
+  const status = document.getElementById('effectStatus');
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const res = await fetch(`${API_BASE}/api/settings/seasonal_effect`, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify({ value }),
+    });
+    if (!res.ok) throw new Error('Save failed');
+    effectData = { value };
+    status.textContent = 'Saved. It will show on the site within a minute.';
+    status.className = 'editor-status ok';
+  } catch (err) {
+    console.error(err);
+    status.textContent = 'Could not save. Try again.';
+    status.className = 'editor-status err';
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 async function saveOffer(btn) {

@@ -1,0 +1,11 @@
+/* Subtle full-site festive overlay (snow / crackers), toggled from the admin
+   panel. Fixed, behind content, never intercepts clicks or blocks scrolling. */
+#niks-seasonal-fx {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 450;
+  opacity: .55;
+}
