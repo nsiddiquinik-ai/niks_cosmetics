@@ -20,10 +20,22 @@
   // two can never say different things again.
   let SHIPPING_SETTINGS = { threshold: 999, fee: 80 };
   function applyShippingNote() {
+    // Product page strip: "Free shipping above X | Y shipping below X".
     const ship = document.querySelector('.pdp-shipping-note span') || document.querySelector('.pdp-shipping-note');
-    if (!ship) return;
-    ship.textContent = 'Free shipping above ' + money(SHIPPING_SETTINGS.threshold)
-      + ' | ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold);
+    if (ship) {
+      ship.textContent = 'Free shipping above ' + money(SHIPPING_SETTINGS.threshold)
+        + ' | ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold);
+    }
+    // Shop list bottom note (keeps its mobile line-break, so build it from
+    // nodes instead of one textContent string).
+    document.querySelectorAll('.shipping-note').forEach((note) => {
+      note.textContent = '';
+      note.appendChild(document.createTextNode('Free shipping above ' + money(SHIPPING_SETTINGS.threshold)));
+      const br = document.createElement('br');
+      br.className = 'mobile-shipping-break';
+      note.appendChild(br);
+      note.appendChild(document.createTextNode(' ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold)));
+    });
   }
   fetchJson(API_BASE + '/api/settings', 2500)
     .then((settings) => {
@@ -287,21 +299,14 @@
     if (sub && subtitle) sub.textContent = subtitle;
   }
 
-  // The shipping line saved from the admin Order section is the note under the
-  // home page shop list (the outside page), not the strip inside a product page.
-  // The text is shown exactly as typed, so "|" and any other punctuation survive.
-  function applyShipping(value) {
-    const text = String(value || '').replace(/\s+/g, ' ').trim();
-    if (!text) return;
-    document.querySelectorAll('.shipping-note').forEach((note) => {
-      note.textContent = text;
-    });
-  }
-
+  // The shop list's bottom shipping note is now always generated from the
+  // real Shipping settings (admin > Shipping settings) - see applyShippingNote()
+  // above - rather than the old free-typed "Shipping line" field, so it can
+  // never drift out of sync with what checkout actually charges.
   function applyCatalog(list) {
     const meta = (list && !Array.isArray(list)) ? list : {};
     if (meta.heading) applyHeading(meta.heading);
-    if (meta.shipping) applyShipping(meta.shipping);
+    applyShippingNote();
     if (Array.isArray(meta.products)) list = meta.products;
     if (!Array.isArray(list)) return;
 

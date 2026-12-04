@@ -548,41 +548,6 @@ function firstImage(product) {
 }
 
 let catalogHeading = { topic: '', subtitle: '' };
-let catalogShipping = '';
-
-async function saveShipping(btn) {
-  const status = document.getElementById('shipStatus');
-  const input = document.getElementById('shipLineInput');
-  const shipping = input.value.replace(/\s+/g, ' ').trim();
-  if (!shipping) {
-    status.textContent = 'Add the shipping line.';
-    status.className = 'editor-status err';
-    return;
-  }
-
-  btn.disabled = true;
-  status.textContent = 'Saving…';
-  status.className = 'editor-status';
-  try {
-    const res = await fetch(`${API_BASE}/api/catalog/shipping`, {
-      method: 'PUT',
-      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
-      body: JSON.stringify({ shipping }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Save failed');
-
-    catalogShipping = data.shipping;
-    input.value = data.shipping;
-    status.textContent = 'Saved — live on the site. Languages update automatically.';
-    status.className = 'editor-status ok';
-    btn.disabled = false;
-  } catch (err) {
-    status.textContent = err.message + ' (is the backend running on port 5000?)';
-    status.className = 'editor-status err';
-    btn.disabled = false;
-  }
-}
 
 async function saveHeading(btn) {
   const status = document.getElementById('headingStatus');
@@ -629,9 +594,6 @@ function loadCatalog() {
           topic: String(list.heading.topic || ''),
           subtitle: String(list.heading.subtitle || ''),
         };
-      }
-      if (list && !Array.isArray(list) && typeof list.shipping === 'string') {
-        catalogShipping = list.shipping;
       }
       if (list && !Array.isArray(list) && Array.isArray(list.products)) list = list.products;
       catalog = Array.isArray(list) ? list : [];
@@ -682,12 +644,7 @@ function renderList() {
       <button class="btn" type="button" onclick="openNew()">+ Add product</button>
     </div>
     <div class="product-list">${rows || '<p class="section-note" style="padding:14px">No products yet.</p>'}</div>
-    <div class="ship-row">
-      <span class="ship-label">Shipping line</span>
-      <input id="shipLineInput" value="${esc(catalogShipping)}" placeholder="Free shipping above &#8377;999 | &#8377;80 shipping below &#8377;999">
-      <button class="btn small" type="button" onclick="saveShipping(this)">Save line</button>
-      <span class="editor-status" id="shipStatus"></span>
-    </div>
+    <p class="section-note" style="padding:0 14px 14px">The shop list's shipping note is generated from the Shipping settings section below - no separate line to type here anymore.</p>
   `;
 }
 
