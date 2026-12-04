@@ -57,22 +57,25 @@
     .then(applySeasonalOfferData)
     .catch(function () { /* keep the default first-order offer */ });
 
-  /* Free-shipping threshold and flat fee: admin-editable (Shipping settings),
-     same /api/settings store the festive effect uses. Falls back to the
+  /* Free-shipping threshold/fee and the default first-order discount %:
+     all admin-editable (Shipping settings / Offer line panels), same
+     /api/settings store the festive effect uses. Falls back to the
      defaults above if the backend can't be reached. */
-  function applyShippingSettings(settings) {
+  function applySiteSettings(settings) {
     if (!settings) return;
     var threshold = Number(settings.free_shipping_threshold);
     var fee = Number(settings.shipping_fee);
+    var percent = Number(settings.first_order_percent);
     if (isFinite(threshold) && threshold > 0) FREE_SHIPPING_AT = threshold;
     if (isFinite(fee) && fee >= 0) SHIPPING_FEE = fee;
+    if (isFinite(percent) && percent >= 0) FIRST_ORDER_PERCENT = percent;
     renderPage();
     renderCheckout();
   }
 
   fetchSeasonalJson(SEASONAL_API_BASE + '/api/settings', 2500)
-    .then(applyShippingSettings)
-    .catch(function () { /* keep the built-in 999 / 80 defaults */ });
+    .then(applySiteSettings)
+    .catch(function () { /* keep the built-in 999 / 80 / 10 defaults */ });
 
   /* Cart lines are a snapshot taken when "Add to Cart" was clicked, so a
      product deleted (or renamed away) in the admin catalog would otherwise

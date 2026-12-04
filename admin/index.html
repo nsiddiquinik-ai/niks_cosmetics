@@ -718,7 +718,6 @@ function syncEditingFieldsFromDom() {
   editing.size = document.getElementById('fSize').value;
   editing.price = document.getElementById('fPrice').value;
   editing.taxNote = document.getElementById('fTax').value;
-  editing.shippingNote = document.getElementById('fShip').value;
   editing.inStock = document.getElementById('fInStock').checked;
   editing.benefits = document.getElementById('fBenefits').value.split('\n').map((line) => line.trim()).filter(Boolean);
   editing.howToUse = document.getElementById('fHowto').value;
@@ -736,7 +735,6 @@ function openNew() {
   editing = {
     slug: '', type: '', name: '', size: '', price: '', description: '', slides: [],
     taxNote: 'Inclusive of all taxes',
-    shippingNote: 'Free shipping above \u20b9999 | \u20b980 shipping below \u20b9999',
     benefits: [], howToUse: '', cautions: '', alsoViewed: [],
     inStock: true,
     isNew: true,
@@ -837,10 +835,6 @@ function renderEditor() {
           <label for="fTax">Tax note</label>
           <input id="fTax" value="${esc(p.taxNote || 'Inclusive of all taxes')}">
         </div>
-        <div>
-          <label for="fShip">Shipping note</label>
-          <input id="fShip" value="${esc(p.shippingNote || '')}">
-        </div>
       </div>
     </div>
 
@@ -895,7 +889,6 @@ function collectFields() {
     size: document.getElementById('fSize').value,
     price: document.getElementById('fPrice').value,
     taxNote: document.getElementById('fTax').value,
-    shippingNote: document.getElementById('fShip').value,
     inStock: document.getElementById('fInStock').checked,
     benefits: document.getElementById('fBenefits').value.split('\n').map((line) => line.trim()).filter(Boolean),
     howToUse: document.getElementById('fHowto').value,
@@ -1240,15 +1233,21 @@ let offerData = null;
 function loadOffer() {
   const body = document.getElementById('offerBody');
   body.innerHTML = '<p class="section-note">Loading the offer line…</p>';
-  fetch(`${API_BASE}/api/offer`, { cache: 'no-store' })
-    .catch(() => fetch('../data/offer.json', { cache: 'no-store' }))
-    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the offer line'))))
-    .then((data) => {
+  Promise.all([
+    fetch(`${API_BASE}/api/offer`, { cache: 'no-store' })
+      .catch(() => fetch('../data/offer.json', { cache: 'no-store' }))
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load the offer line')))),
+    fetch(`${API_BASE}/api/settings`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : {}))
+      .catch(() => ({})),
+  ])
+    .then(([data, settings]) => {
       offerData = {
         badgeLeft: String((data && data.badgeLeft) || ''),
         text: String((data && data.text) || ''),
         badgeRight: String((data && data.badgeRight) || ''),
         cta: String((data && data.cta) || ''),
+        firstOrderPercent: String((settings && settings.first_order_percent) || '10'),
       };
       renderOffer();
     })
@@ -1287,6 +1286,13 @@ function renderOffer() {
         <label for="offer-cta">Button</label>
         <input id="offer-cta" value="${esc(data.cta)}" placeholder="Shop now">
         <p class="upload-note">The arrow is added automatically.</p>
+      </div>
+    </div>
+    <p class="section-note" style="margin-top:14px">This is the real discount percentage actually applied at checkout (and shown in the welcome popup), separate from the badge text above. While a Seasonal offer is active and has its own percentage, that one takes over instead.</p>
+    <div class="grid2">
+      <div>
+        <label for="offer-firstOrderPercent">Discount applied at checkout (%)</label>
+        <input id="offer-firstOrderPercent" type="number" min="0" max="100" step="1" value="${esc(data.firstOrderPercent)}" placeholder="10">
       </div>
     </div>
     <div class="editor-actions" style="margin-top:14px">
@@ -1474,9 +1480,16 @@ async function saveOffer(btn) {
     badgeRight: String(offerData.badgeRight || '').trim(),
     cta: String(offerData.cta || '').trim(),
   };
+  const percentInput = document.getElementById('offer-firstOrderPercent');
+  const percentValue = percentInput ? percentInput.value : offerData.firstOrderPercent;
 
   if (!payload.badgeLeft && !payload.text && !payload.badgeRight && !payload.cta) {
     status.textContent = 'Add something to show in the offer line.';
+    status.className = 'editor-status err';
+    return;
+  }
+  if (percentValue === '' || Number(percentValue) < 0 || Number(percentValue) > 100) {
+    status.textContent = 'Enter a valid checkout discount percentage (0-100).';
     status.className = 'editor-status err';
     return;
   }
@@ -1485,19 +1498,27 @@ async function saveOffer(btn) {
   status.textContent = 'Saving…';
   status.className = 'editor-status';
   try {
-    const res = await fetch(`${API_BASE}/api/offer`, {
-      method: 'PUT',
-      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
-      body: JSON.stringify(payload),
-    });
+    const [res, percentRes] = await Promise.all([
+      fetch(`${API_BASE}/api/offer`, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify(payload),
+      }),
+      fetch(`${API_BASE}/api/settings/first_order_percent`, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify({ value: String(Number(percentValue)) }),
+      }),
+    ]);
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Save failed');
+    if (!res.ok || !percentRes.ok) throw new Error(data.error || 'Save failed');
 
     offerData = {
       badgeLeft: data.badgeLeft,
       text: data.text,
       badgeRight: data.badgeRight,
       cta: data.cta,
+      firstOrderPercent: String(Number(percentValue)),
     };
     renderOffer();
     const fresh = document.getElementById('offerStatus');

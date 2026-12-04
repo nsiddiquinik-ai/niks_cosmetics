@@ -13,6 +13,28 @@
   const ARROW_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
   const ARROW_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
 
+  // Shipping note shown on each product page ("Free shipping above X | Y
+  // shipping below X"). Always generated from the real Shipping settings
+  // (admin > Shipping settings), the same numbers that actually apply at
+  // checkout, rather than a separate per-product free-text field — so the
+  // two can never say different things again.
+  let SHIPPING_SETTINGS = { threshold: 999, fee: 80 };
+  function applyShippingNote() {
+    const ship = document.querySelector('.pdp-shipping-note span') || document.querySelector('.pdp-shipping-note');
+    if (!ship) return;
+    ship.textContent = 'Free shipping above ' + money(SHIPPING_SETTINGS.threshold)
+      + ' | ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold);
+  }
+  fetchJson(API_BASE + '/api/settings', 2500)
+    .then((settings) => {
+      const threshold = Number(settings && settings.free_shipping_threshold);
+      const fee = Number(settings && settings.shipping_fee);
+      if (isFinite(threshold) && threshold > 0) SHIPPING_SETTINGS.threshold = threshold;
+      if (isFinite(fee) && fee >= 0) SHIPPING_SETTINGS.fee = fee;
+      applyShippingNote();
+    })
+    .catch(() => { /* keep the built-in 999 / 80 defaults */ });
+
   function fetchJson(url, timeoutMs) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -161,8 +183,7 @@
     const tax = document.querySelector('.pdp-tax-note');
     if (tax && product.taxNote) tax.textContent = product.taxNote;
 
-    const ship = document.querySelector('.pdp-shipping-note span') || document.querySelector('.pdp-shipping-note');
-    if (ship && product.shippingNote) ship.textContent = product.shippingNote;
+    applyShippingNote();
 
     const benefitsList = document.querySelector('[id^="pdp-panel-benefits-"] ul');
     if (benefitsList && Array.isArray(product.benefits)) {

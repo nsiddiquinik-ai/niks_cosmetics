@@ -15,6 +15,53 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {
       setTimeout(() => welcomeDialog.showModal(), 900);
     }
+
+    /* Keep the popup's percentage in sync with the real offer: a live
+       seasonal offer's own percentage if one is running right now,
+       otherwise the first-order discount set in admin (Offer line panel) -
+       the same numbers checkout itself actually uses, so this popup can
+       never show a stale percentage again. */
+    const welcomeApiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://localhost:5000'
+      : 'https://niks-cosmetics.onrender.com';
+
+    function fetchWelcomeJson(url, timeoutMs) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      return fetch(url, { cache: 'no-store', signal: ctrl.signal })
+        .then(res => (res.ok ? res.json() : Promise.reject(new Error('bad status'))))
+        .finally(() => clearTimeout(timer));
+    }
+
+    function todayStr() {
+      const now = new Date();
+      return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    }
+
+    function applyWelcomeOffer(label, percent) {
+      if (!(percent > 0)) return;
+      const badge = welcomeDialog.querySelector('.welcome-offer-badge');
+      if (badge) badge.innerHTML = percent + '%<br>OFF';
+      const sub = welcomeDialog.querySelector('.welcome-sub');
+      if (sub) sub.textContent = label + ' - ' + percent + '% off';
+    }
+
+    Promise.all([
+      fetchWelcomeJson(welcomeApiBase + '/api/seasonal', 2500).catch(() => null),
+      fetchWelcomeJson(welcomeApiBase + '/api/settings', 2500).catch(() => ({})),
+    ]).then(([seasonal, settings]) => {
+      const date = todayStr();
+      const seasonalPercent = Number(String((seasonal && seasonal.percentage) || '').replace(/[^0-9.]/g, '')) || 0;
+      const seasonalActive = seasonalPercent > 0
+        && (!seasonal.from || date >= seasonal.from)
+        && (!seasonal.to || date <= seasonal.to);
+      if (seasonalActive) {
+        applyWelcomeOffer(seasonal.title || 'Seasonal offer', seasonalPercent);
+      } else {
+        const firstOrderPercent = Number(settings && settings.first_order_percent);
+        if (isFinite(firstOrderPercent) && firstOrderPercent >= 0) applyWelcomeOffer('First order', firstOrderPercent);
+      }
+    }).catch(() => { /* keep the built-in 10% shown in the HTML */ });
   }
 
   /* Animate the liquid geometry independently of the product. */
