@@ -1286,7 +1286,7 @@ function renderShipping() {
   const body = document.getElementById('shippingBody');
   const data = shippingData || {};
   body.innerHTML = `
-    <p class="section-note">This is the real threshold used at checkout, not just display text. The note you type on each product (under "Shipping note") is separate — update that too if you want the wording on product pages to match.</p>
+    <p class="section-note">This is the real threshold used at checkout. The shipping note shown on product pages and under the shop list is generated from these two numbers automatically — nothing else to update.</p>
     <div class="grid2">
       <div>
         <label for="shipping-threshold">Free shipping above (&#8377;)</label>
