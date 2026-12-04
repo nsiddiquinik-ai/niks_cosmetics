@@ -87,11 +87,29 @@
   function pruneRemovedProducts(data) {
     var products = (data && Array.isArray(data.products)) ? data.products : null;
     if (!products) return; // couldn't load the catalog — leave the cart alone
-    var slugs = {};
-    products.forEach(function (p) { if (p && p.slug) slugs[p.slug] = true; });
+    var bySlug = {};
+    products.forEach(function (p) { if (p && p.slug) bySlug[p.slug] = p; });
     var items = readItems();
-    var kept = items.filter(function (item) { return slugs[item.id]; });
-    if (kept.length !== items.length) {
+    var changed = false;
+    var kept = [];
+    items.forEach(function (item) {
+      var product = bySlug[item.id];
+      if (!product) { changed = true; return; } // product deleted — drop the line
+      // The price (and name, in case it was renamed) is never kept as a
+      // frozen snapshot — always refreshed to whatever admin has it set to
+      // right now, so an existing cart can never show an old price.
+      var livePrice = Number(product.price);
+      if (isFinite(livePrice) && livePrice >= 0 && livePrice !== item.price) {
+        item.price = livePrice;
+        changed = true;
+      }
+      if (product.name && product.name !== item.name) {
+        item.name = product.name;
+        changed = true;
+      }
+      kept.push(item);
+    });
+    if (changed) {
       saveItems(kept);
       renderPage();
       renderCheckout();
