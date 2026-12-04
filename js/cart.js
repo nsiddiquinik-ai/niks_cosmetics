@@ -71,6 +71,7 @@
     if (isFinite(percent) && percent >= 0) FIRST_ORDER_PERCENT = percent;
     renderPage();
     renderCheckout();
+    renderPayment();
   }
 
   fetchSeasonalJson(SEASONAL_API_BASE + '/api/settings', 2500)
@@ -794,6 +795,10 @@
       }
       setText('#checkout-shipping', order.shipping ? money(order.shipping) : 'Free');
       setText('#checkout-total', money(order.totalAmount));
+      // Same hint shown on the cart/checkout pages, generated from the real
+      // Shipping settings so it can't go stale here either.
+      setText('#payment-shipping-hint', 'Free shipping above ' + money(FREE_SHIPPING_AT)
+        + ' | ' + money(SHIPPING_FEE) + ' shipping below ' + money(FREE_SHIPPING_AT));
     })();
 
     payBtn.disabled = false;
