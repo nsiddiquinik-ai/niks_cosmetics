@@ -26,15 +26,12 @@
       ship.textContent = 'Free shipping above ' + money(SHIPPING_SETTINGS.threshold)
         + ' | ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold);
     }
-    // Shop list bottom note (keeps its mobile line-break, so build it from
-    // nodes instead of one textContent string).
+    // Shop list bottom note - same "X | Y" wording as the product-page
+    // strip (this element is always forced to a single nowrap line by CSS,
+    // so no line-break markup is needed here).
     document.querySelectorAll('.shipping-note').forEach((note) => {
-      note.textContent = '';
-      note.appendChild(document.createTextNode('Free shipping above ' + money(SHIPPING_SETTINGS.threshold)));
-      const br = document.createElement('br');
-      br.className = 'mobile-shipping-break';
-      note.appendChild(br);
-      note.appendChild(document.createTextNode(' ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold)));
+      note.textContent = 'Free shipping above ' + money(SHIPPING_SETTINGS.threshold)
+        + ' | ' + money(SHIPPING_SETTINGS.fee) + ' shipping below ' + money(SHIPPING_SETTINGS.threshold);
     });
   }
   fetchJson(API_BASE + '/api/settings', 2500)
