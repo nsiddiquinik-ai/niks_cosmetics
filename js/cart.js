@@ -533,6 +533,9 @@
     var discountEl = root.querySelector('#cart-discount');
     var offerLabelEl = root.querySelector('#cart-offer-label');
     var offerValueEl = root.querySelector('#cart-offer-value');
+    var shipFreeValueEl = root.querySelector('#cart-ship-free-value');
+    var shipBelowLabelEl = root.querySelector('#cart-ship-below-label');
+    var shipBelowValueEl = root.querySelector('#cart-ship-below-value');
     if (subtotalEl) subtotalEl.textContent = money(subtotal);
     if (shippingEl) shippingEl.textContent = subtotal === 0 ? '\u2014' : (shipping ? money(shipping) : 'Free');
     if (totalEl) totalEl.textContent = money(totalFor(subtotal));
@@ -541,6 +544,9 @@
     if (discountEl) discountEl.textContent = '\u2212' + money(discount);
     if (offerLabelEl) offerLabelEl.textContent = offer.label;
     if (offerValueEl) offerValueEl.textContent = offer.percent + '% OFF';
+    if (shipFreeValueEl) shipFreeValueEl.textContent = 'Free above ' + money(FREE_SHIPPING_AT);
+    if (shipBelowLabelEl) shipBelowLabelEl.textContent = 'Below ' + money(FREE_SHIPPING_AT);
+    if (shipBelowValueEl) shipBelowValueEl.textContent = money(SHIPPING_FEE) + ' flat shipping';
     if (hintEl) {
       if (subtotal === 0) hintEl.textContent = 'Free shipping on orders above ' + money(FREE_SHIPPING_AT) + '.';
       else if (shipping) hintEl.textContent = 'Add ' + money(FREE_SHIPPING_AT - subtotal) + ' more for free shipping.';
