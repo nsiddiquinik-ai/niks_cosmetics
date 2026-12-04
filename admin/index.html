@@ -380,6 +380,16 @@
     </section>
 
     <section class="card">
+      <button class="section-toggle" type="button" aria-expanded="false" aria-controls="shippingPanel" onclick="togglePanel('shippingPanel', this)">
+        <span>Shipping settings</span>
+        <span class="chev" aria-hidden="true">&plus;</span>
+      </button>
+      <div class="section-panel" id="shippingPanel" hidden>
+        <div id="shippingBody"></div>
+      </div>
+    </section>
+
+    <section class="card">
       <button class="section-toggle" type="button" aria-expanded="false" aria-controls="effectPanel" onclick="togglePanel('effectPanel', this)">
         <span>Festive site effect</span>
         <span class="chev" aria-hidden="true">&plus;</span>
@@ -496,6 +506,7 @@ function enterDashboard() {
   if (!footerData) loadFooter();
   if (!homeData) loadHome();
   if (!effectData) loadEffect();
+  if (!shippingData) loadShipping();
 }
 
 function togglePanel(panelId, btn) {
@@ -1285,6 +1296,89 @@ function renderOffer() {
   `;
 }
 
+// Shipping settings: the real free-shipping threshold and flat fee used at
+// checkout (same /api/settings store as the festive effect). Keeping this in
+// one admin-editable place means the number shown on product pages and the
+// number actually charged at checkout can never drift apart again.
+let shippingData = null;
+
+function loadShipping() {
+  const body = document.getElementById('shippingBody');
+  body.innerHTML = '<p class="section-note">Loading…</p>';
+  fetch(`${API_BASE}/api/settings`, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Could not load settings'))))
+    .then((settings) => {
+      shippingData = {
+        threshold: String((settings && settings.free_shipping_threshold) || '999'),
+        fee: String((settings && settings.shipping_fee) || '80'),
+      };
+      renderShipping();
+    })
+    .catch(() => {
+      body.innerHTML = '<p class="section-note">Could not load this setting. Start the backend (node server.js in /backend) or check your connection.</p>';
+    });
+}
+
+function renderShipping() {
+  const body = document.getElementById('shippingBody');
+  const data = shippingData || {};
+  body.innerHTML = `
+    <p class="section-note">This is the real threshold used at checkout, not just display text. The note you type on each product (under "Shipping note") is separate — update that too if you want the wording on product pages to match.</p>
+    <div class="grid2">
+      <div>
+        <label for="shipping-threshold">Free shipping above (&#8377;)</label>
+        <input id="shipping-threshold" type="number" min="0" step="1" value="${esc(data.threshold)}" placeholder="999">
+      </div>
+      <div>
+        <label for="shipping-fee">Shipping fee below that (&#8377;)</label>
+        <input id="shipping-fee" type="number" min="0" step="1" value="${esc(data.fee)}" placeholder="80">
+      </div>
+    </div>
+    <div class="editor-actions" style="margin-top:14px">
+      <button class="btn" type="button" onclick="saveShipping(this)">Save shipping settings</button>
+      <span class="editor-status" id="shippingStatus"></span>
+    </div>
+  `;
+}
+
+async function saveShipping(btn) {
+  const threshold = document.getElementById('shipping-threshold').value;
+  const fee = document.getElementById('shipping-fee').value;
+  const status = document.getElementById('shippingStatus');
+  if (!threshold || Number(threshold) <= 0 || fee === '' || Number(fee) < 0) {
+    status.textContent = 'Enter a valid threshold and fee.';
+    status.className = 'editor-status err';
+    return;
+  }
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+  status.className = 'editor-status';
+  try {
+    const [r1, r2] = await Promise.all([
+      fetch(`${API_BASE}/api/settings/free_shipping_threshold`, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify({ value: String(Number(threshold)) }),
+      }),
+      fetch(`${API_BASE}/api/settings/shipping_fee`, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify({ value: String(Number(fee)) }),
+      }),
+    ]);
+    if (!r1.ok || !r2.ok) throw new Error('Save failed');
+    shippingData = { threshold: String(Number(threshold)), fee: String(Number(fee)) };
+    status.textContent = 'Saved. It applies on the site within a minute.';
+    status.className = 'editor-status ok';
+  } catch (err) {
+    console.error(err);
+    status.textContent = 'Could not save. Try again.';
+    status.className = 'editor-status err';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 // Festive site effect: an admin on/off switch for a subtle full-site visual
 // (snow for Christmas, cracker sparkles for Diwali), stored as a setting so
 // every page can read it with one lightweight request.
@@ -1314,13 +1408,28 @@ function renderEffect() {
       <label for="effect-select">Effect</label>
       <select id="effect-select">
         <option value=""${opt('')}>None</option>
-        <option value="snow"${opt('snow')}>Snow (Christmas)</option>
-        <option value="crackers"${opt('crackers')}>Crackers (Diwali)</option>
-        <option value="confetti"${opt('confetti')}>Confetti (New Year)</option>
-        <option value="hearts"${opt('hearts')}>Floating hearts (Valentine's Day)</option>
-        <option value="colors"${opt('colors')}>Colour glow (Holi)</option>
-        <option value="stars"${opt('stars')}>Stars & crescent (Eid)</option>
-        <option value="petals"${opt('petals')}>Flower petals (Onam / Pongal / Spring)</option>
+        <optgroup label="Winter &amp; New Year">
+          <option value="snow"${opt('snow')}>Snow (Christmas)</option>
+          <option value="confetti"${opt('confetti')}>Confetti (New Year)</option>
+          <option value="sparkles"${opt('sparkles')}>Golden sparkles (any celebration)</option>
+          <option value="fireflies"${opt('fireflies')}>Fireflies (evening / winter nights)</option>
+        </optgroup>
+        <optgroup label="Indian festivals">
+          <option value="crackers"${opt('crackers')}>Crackers (Diwali)</option>
+          <option value="diyas"${opt('diyas')}>Diyas / lamps (Diwali, Karthigai Deepam)</option>
+          <option value="colors"${opt('colors')}>Colour glow (Holi)</option>
+          <option value="stars"${opt('stars')}>Stars &amp; crescent (Eid)</option>
+          <option value="petals"${opt('petals')}>Flower petals (Onam / Pongal)</option>
+        </optgroup>
+        <optgroup label="Spring &amp; summer">
+          <option value="hearts"${opt('hearts')}>Floating hearts (Valentine's Day)</option>
+          <option value="bubbles"${opt('bubbles')}>Bubbles (summer)</option>
+          <option value="rain"${opt('rain')}>Rain (monsoon)</option>
+          <option value="leaves"${opt('leaves')}>Falling leaves (autumn / harvest)</option>
+        </optgroup>
+        <optgroup label="Shop moments">
+          <option value="balloons"${opt('balloons')}>Balloons (birthday / anniversary)</option>
+        </optgroup>
       </select>
     </div>
     <div class="editor-actions" style="margin-top:14px">
