@@ -2,16 +2,40 @@ const express = require('express');
 const crypto = require('crypto');
 const { randomUUID } = require('crypto');
 const razorpay = require('../config/razorpay');
-const { getOrdersSheet } = require('../config/googleSheets');
+const { getOrdersSheet, getSettingsSheet } = require('../config/googleSheets');
 const catalogStore = require('../config/catalogStore');
 const { getSection } = require('../config/sectionStore');
 const requireAdmin = require('../middleware/adminAuth');
 
 const router = express.Router();
 
-const FIRST_ORDER_PERCENT = 10;
-const FREE_SHIPPING_AT = 999;
-const SHIPPING_FEE = 80;
+// Fallbacks only - the real numbers always come from the Settings sheet
+// (admin > Offer line / Shipping settings), the same ones /api/settings
+// serves to the frontend, so an order can never be priced on different
+// numbers than what the customer was shown on the cart/checkout page.
+const DEFAULT_FIRST_ORDER_PERCENT = 10;
+const DEFAULT_FREE_SHIPPING_AT = 999;
+const DEFAULT_SHIPPING_FEE = 80;
+
+async function readSiteSettings() {
+  try {
+    const sheet = await getSettingsSheet();
+    const rows = await sheet.getRows();
+    const settings = {};
+    rows.forEach((r) => { settings[r.get('key')] = r.get('value'); });
+    const firstOrderPercent = Number(settings.first_order_percent);
+    const freeShippingAt = Number(settings.free_shipping_threshold);
+    const shippingFee = Number(settings.shipping_fee);
+    return {
+      firstOrderPercent: Number.isFinite(firstOrderPercent) && firstOrderPercent >= 0 ? firstOrderPercent : DEFAULT_FIRST_ORDER_PERCENT,
+      freeShippingAt: Number.isFinite(freeShippingAt) && freeShippingAt > 0 ? freeShippingAt : DEFAULT_FREE_SHIPPING_AT,
+      shippingFee: Number.isFinite(shippingFee) && shippingFee >= 0 ? shippingFee : DEFAULT_SHIPPING_FEE,
+    };
+  } catch (err) {
+    console.error('settings read failed, using defaults:', err.message);
+    return { firstOrderPercent: DEFAULT_FIRST_ORDER_PERCENT, freeShippingAt: DEFAULT_FREE_SHIPPING_AT, shippingFee: DEFAULT_SHIPPING_FEE };
+  }
+}
 
 // The real product catalog — now the same Google Sheets "Products" tab the
 // admin dashboard edits (via catalogStore.js), not the local JSON file.
@@ -69,11 +93,11 @@ async function isFirstOrderMobile(mobile) {
   return !rows.some((r) => r.get('status') === 'paid' && normalizeMobile(r.get('phone')) === target);
 }
 
-async function resolveDiscount(mobile, subtotal) {
+async function resolveDiscount(mobile, subtotal, settings) {
   const seasonal = await activeSeasonalOffer();
   if (seasonal) return { label: seasonal.label, percent: seasonal.percent };
   const firstOrder = await isFirstOrderMobile(mobile);
-  if (firstOrder) return { label: 'First order', percent: FIRST_ORDER_PERCENT };
+  if (firstOrder) return { label: 'First order', percent: settings.firstOrderPercent };
   return { label: '', percent: 0 };
 }
 
@@ -107,9 +131,10 @@ router.post('/create', async (req, res) => {
       resolvedItems.push({ id: product.slug, name: product.name, price, qty });
     }
 
-    const discount = await resolveDiscount(mobile, subtotal);
+    const settings = await readSiteSettings();
+    const discount = await resolveDiscount(mobile, subtotal, settings);
     const discountAmount = subtotal > 0 ? Math.round(subtotal * discount.percent / 100) : 0;
-    const shipping = subtotal > 0 && subtotal < FREE_SHIPPING_AT ? SHIPPING_FEE : 0;
+    const shipping = subtotal > 0 && subtotal < settings.freeShippingAt ? settings.shippingFee : 0;
     const total = Math.max(0, subtotal - discountAmount) + shipping;
 
     const orderId = randomUUID();
@@ -226,7 +251,8 @@ router.get('/discount', async (req, res) => {
   try {
     const mobile = req.query.mobile || '';
     const subtotal = Number(req.query.subtotal) || 0;
-    const discount = await resolveDiscount(mobile, subtotal);
+    const settings = await readSiteSettings();
+    const discount = await resolveDiscount(mobile, subtotal, settings);
     const discountAmount = subtotal > 0 ? Math.round(subtotal * discount.percent / 100) : 0;
     res.json({ label: discount.label, percent: discount.percent, discountAmount });
   } catch (err) {
